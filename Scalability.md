@@ -1,6 +1,6 @@
 # Beiwe scalability
 
-We designed Beiwe planning for it to scale to tens of thousands of participants/users in months-long or years-long studies.  There are three basic parts of the Beiwe system: the mobile app, the data storage, and the server that sits between the two.  The mobile app and data storage inherently support massive scale.  Scaling the server is straightforward but does require the server to be resized as traffic increases.
+When we designed Beiwe, we planned for it to scale to tens or hundreds of thousands of participants/users in months-long or years-long studies.  There are three basic parts of the Beiwe system: the mobile app, the data storage, and the server that sits between the two.  The mobile app and data storage inherently support massive scale.  Scaling the server is straightforward but does require the server to be resized as traffic increases.
 
 ## Data storage
 
@@ -20,17 +20,29 @@ The current Beiwe data storage architecture (flat files on S3) can scale effecti
 
 ## Server architecture
 
-The server has several main functions, most of which interact with the data stored on S3:
+The server is the one part of the Beiwe platform that needs to be modified to handle increased scale.  The server has several main functions which are relatively independent of each other:
 
-* Receiving data uploads from the app and storing the data in S3.  This also involves decrypting the asymmetrically-encrypted app data and re-encrypting the data with symmetric encryption for storage on S3 (this will be explained in more detail in a dedicated documentation page on encryption).
+* **Receiving data uploads from the app and storing the data in S3**.  This also involves decrypting the asymmetrically-encrypted app data and re-encrypting the data with symmetric encryption for storage on S3 (this will be explained in more detail in a dedicated documentation page on encryption).  The scaling concern here is that the server needs to be able to handle all the simultaneous data uploads from the installed Beiwe mobile apps, or else the Beiwe mobile apps will experience a slower upload connection.
 
-* Consolidating raw data imported from the Beiwe app (which is imported in files covering varying durations) into standardized data files of uniform, one-hour length; we call this "_file chunking_"
+* **Consolidating raw data imported from the Beiwe app** (which is imported in files covering varying durations) into standardized data files of uniform, one-hour length; we call this _"file chunking"_.  The scaling concern here is that the server runs the file chunking operation every hour, and if file chunking takes longer than an hour, one chunking operation can delay the next.  When the server gets more new data every hour, file chunking takes longer.  The server's RAM and CPU need to increase to be able to run the hourly file chunking in less than an hour.
 
-* Enabling researchers to download and decrypt data stored on S3
+* **Enabling researchers to download and decrypt data stored on S3**.  The download functionality isn't directly affected by the number of study participants, but if enough researchers are simultaneously downloading data, it could consume resources that would otherwise be devoted to other functionality on the server.
 
-* Running the Beiwe researcher/administrator portal's web interface
+* **Running the Beiwe researcher/administrator portal's web interface**.  Running the web interface is much less resource-intensive than the other functionality, because there are many fewer researchers than study participants.  If there are ever more than a few hundred researchers simultaneously using the web interface, we may need to increase the size of the server to handle that traffic.
 
-The server is the one part of the Beiwe platform that needs to be modified to handle increased scale.  Most of this depends on
+Of these functions, the first two (Receiving app data uploads and consolidating data on S3) are the ones that most tax server resources, and that therefore determine how large the server needs to be.
+
+All server functionality is currently running on one Amazon Elastic Compute Cloud (EC2) server, which has a fixed size and number of resources.  It's relatively easy to increase the size (RAM, hard drive, and CPU) of the EC2 server by taking a _"snapshot"_ or _"machine image"_ of the EC2 server and copying it onto a larger server.
+
+At some point, Beiwe will become too large to run on a single EC2 server.  There are two ways to handle that:
+
+1. Run the Beiwe backend application on multiple, identical EC2 servers behind a Load Balancer (also an AWS product).  Every time a Beiwe mobile app tries to connect to the server, the Load Balancer chooses one of the EC2 servers and hands the connection to it.  We have previously configured an Amazon Load Balancer on another project unrelated to Beiwe.
+
+2. Run the Beiwe backend application on Amazon Elastic Beanstalk.  Elastic Beanstalk is an automatically-scaling server technology that we have previously used and configured on other projects unrelated to Beiwe.
+
+We may also separate out the data consolidation functionality so that we can run it on a separate server; this may make it easier to tailor the sizes of different servers to the needs each of them has.
+
+
 
 ## Mobile app
 
