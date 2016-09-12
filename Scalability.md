@@ -32,7 +32,7 @@ The server is the one part of the Beiwe platform that needs to be modified to ha
 
 Of these functions, the first two (receiving app data uploads and consolidating data on S3) are the ones that most tax server resources, and that therefore determine how large the server needs to be.
 
-All server functionality is currently running on one Amazon Elastic Compute Cloud (EC2) server, which has a fixed size and number of resources.  It's relatively easy to increase the size (RAM, hard drive, and CPU) of the EC2 server by taking a _"snapshot"_ or _"machine image"_ of the EC2 server and copying it onto a larger server.
+All server functionality is currently running on one Amazon Elastic Compute Cloud (EC2) server, which has a fixed size.  It's relatively easy to increase the size (RAM, hard drive, and CPU) of the EC2 server by taking a _"snapshot"_ or _"machine image"_ of the EC2 server and copying it onto a larger EC2 server; this creates a few seconds of server downtime.
 
 At some point, Beiwe will become too large to run on a single EC2 server.  There are two ways to handle that:
 
@@ -42,7 +42,7 @@ At some point, Beiwe will become too large to run on a single EC2 server.  There
 
 We may also separate out the data consolidation functionality so that we can run it on a separate server; this may make it easier to tailor the sizes of different servers to the needs each of them has.
 
-We have been monitoring server resources and handling small scale increases as necessary, and we will continue to do this.  But if a massive Beiwe scale increase is anticipated, a few weeks of advance planning would help us set up to handle a sudden spike.  Beiwe doesn't need any radical architectural changes to handle greater scale, but it does need to reconfigure parts of the server.
+We have been monitoring server resources and handling small scale increases as necessary, and we will continue to do so.  But if a massive Beiwe scale increase is anticipated, a few weeks of advance planning would help us set up to handle a sudden spike.  Beiwe doesn't need any radical architectural changes to handle greater scale, but it does need to reconfigure parts of the server.
 
 ## Mobile app
 
