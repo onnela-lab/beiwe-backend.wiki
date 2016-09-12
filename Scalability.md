@@ -42,7 +42,7 @@ At some point, Beiwe will become too large to run on a single EC2 server.  There
 
 We may also separate out the data consolidation functionality so that we can run it on a separate server; this may make it easier to tailor the sizes of different servers to the needs each of them has.
 
-
+We have been monitoring server resources and handling small scale increases as necessary, and we will continue to do this.  But if a massive Beiwe scale increase is anticipated, a few weeks of advance planning would help us set up to handle a sudden spike.  Beiwe doesn't need any radical architectural changes to handle greater scale, but it does need to reconfigure parts of the server.
 
 ## Mobile app
 
