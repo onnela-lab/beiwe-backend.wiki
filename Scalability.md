@@ -18,9 +18,19 @@ The current Beiwe data storage architecture (flat files on S3) can scale effecti
 
 ## Server architecture
 
+The server has several main functions:
+
+* Receiving data uploads from the app and storing the data in S3.  This also involves decrypting the asymmetrically-encrypted app data and re-encrypting the data with symmetric encryption for storage on S3 (this will be explained in more detail in a dedicated documentation page on encryption).
+
+* Enabling researchers to download and decrypt data stored on S3
+
+* Running the Beiwe researcher/administrator portal's web interface
+
 ## App
 
 The participant/user experience of using an individual Beiwe app should be relatively unaffected by the scale of the Beiwe system, or by nearly anything that happens on the server.
+
+#### Most app functionality is unaffected by server speed or scale
 
 Most of the app's (at least the Android app's) functionality is separate from any connection to the server.  Passive data collection (accelerometer, GPS, WiFi, etc., which the participant/user doesn't see or interact with) runs the same no matter how or whether the app is connected to the server; the data collection process is entirely disconnected from the data upload process.  Audio recordings and surveys are designed to run offline, so they happen purely locally on the phone; there's no back-and-forth with the server.  That means that if the server connection slows down, a participant/user won't notice any difference when taking a survey or making a voice recording.  The app's password login process also happens locally on the phone with no server interaction, so if the connection to the server is slow, a participant/user won't experience any slowdown when logging in to their app.
 
@@ -31,5 +41,7 @@ There are two app functions (in the Android app) that do depend on a real-time c
 2. Viewing past survey responses in the app.  For privacy and security reasons, survey response data are asymmetrically encrypted when they're stored on the phone, and even the app can't read its own data.  Because of this, when a participant/user views their own past survey answers, the app downloads (via an HTTPS connection) the data from the server.  If the server slows down, the graph of past survey responses will load more slowly.
 
 Because app functionality is so separate from the server's functionality, no significant part of the app needs to change to accommodate massive scale.
+
+#### How the app handles server downtime
 
 The app is also built to be able to handle server downtime; if the server goes offline for a few minutes or hours to undergo maintenance or upgrades, participants/users will not be able to register new phones or view past survey responses, but everything else will perform as normal for them.  During server downtime, Beiwe apps just hold on to their data until they're able to upload again, and then resume uploading as normal once the server is back online.
