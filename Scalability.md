@@ -1,5 +1,7 @@
 # Beiwe scalability
 
+We designed Beiwe planning for it to scale to tens of thousands of participants/users in months-long or years-long studies.  There are three basic parts of the Beiwe system: the mobile app, the data storage, and the server that sits between the two.  The mobile app and data storage inherently support massive scale.  Scaling the server is straightforward but does require the server to be resized as traffic increases.
+
 ## Data storage
 
 Beiwe app data are stored as flat files on Amazon Web Services' Simple Storage Service (S3), rather than in a conventional database.  The reason for this is that conventional databases run into scaling issues at certain sizes, specifically when the database grows too large to be stored on a single machine and needs to be "sharded" into multiple pieces that can be run on multiple machines.  Beiwe's flat file storage architecture avoids that problem.
@@ -28,9 +30,9 @@ The server has several main functions, most of which interact with the data stor
 
 * Running the Beiwe researcher/administrator portal's web interface
 
-The server is the one part of the Beiwe platform that needs to be modified to handle increased scale.  Most of this depends on 
+The server is the one part of the Beiwe platform that needs to be modified to handle increased scale.  Most of this depends on
 
-## App
+## Mobile app
 
 The participant/user experience of using an individual Beiwe app should be relatively unaffected by the scale of the Beiwe system, or by nearly anything that happens on the server.
 
