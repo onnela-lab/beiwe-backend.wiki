@@ -14,17 +14,21 @@ There are two downsides of storing the data in flat files on S3:
 
 2. Data retrieval from S3 is slower than from a conventional database.  Conventional databases are optimized for in/out data speeds, which are measured in milliseconds.  Pulling an individual file from S3 is closer to a whole second (when you download many gigabytes, it takes minutes, but the bottleneck there is the server, not S3).  When we decided to go with S3, we figured that storing massive amounts of data was more important than optimizing data read speeds.  Also, increasing the amount of Beiwe data stored in S3 should have no effect on data read speeds.
 
-The current Beiwe data storage architecture (flat files on S3) can scale effectively infinitely; we could dump petabytes of data onto S3 and it should behave the same as it does now.
+The current Beiwe data storage architecture (flat files on S3) can scale effectively infinitely; we could dump petabytes of data onto S3 and it should behave the same as it does now, without any necessary change in architecture.
 
 ## Server architecture
 
-The server has several main functions:
+The server has several main functions, most of which interact with the data stored on S3:
 
 * Receiving data uploads from the app and storing the data in S3.  This also involves decrypting the asymmetrically-encrypted app data and re-encrypting the data with symmetric encryption for storage on S3 (this will be explained in more detail in a dedicated documentation page on encryption).
+
+* Consolidating raw data imported from the Beiwe app (which is imported in files covering varying durations) into standardized data files of uniform, one-hour length; we call this "_file chunking_"
 
 * Enabling researchers to download and decrypt data stored on S3
 
 * Running the Beiwe researcher/administrator portal's web interface
+
+The server is the one part of the Beiwe platform that needs to be modified to handle increased scale.  Most of this depends on 
 
 ## App
 
