@@ -4,7 +4,7 @@ When we designed Beiwe, we planned for it to scale to tens or hundreds of thousa
 
 ## Data storage
 
-Beiwe app data are stored as flat files on Amazon Web Services' Simple Storage Service (S3), rather than in a conventional database.  The reason for this is that conventional databases run into scaling issues at certain sizes, specifically when the database grows too large to be stored on a single machine and needs to be "sharded" into multiple pieces that can be run on multiple machines.  Beiwe's flat file storage architecture avoids that problem.
+Beiwe app data are stored as flat files on Amazon Web Services' Simple Storage Service (S3), rather than in a conventional database.  The main reason for this is that a conventional database runs into scaling issues at certain sizes, specifically when the database grows too large to be stored on a single machine and needs to be "sharded" into multiple pieces that can be run on multiple machines.  Beiwe's flat file storage architecture avoids that problem.
 
 Beiwe generates a massive amount of data; a participant in a study with all data streams turned on could generate about 1 gigabyte of data per month.  Most of that is accelerometer data, since every accelerometer datapoint is about 50 bytes of data, and the accelerometer records about 5 to 100 datapoints per second.  (Other data streams produce less data simply because they record less frequently.)  This means that a study using the accelerometer data stream on 100 participants for 10 months could generate about 1 terabyte of data.
 
@@ -14,7 +14,7 @@ There are two downsides of storing the data in flat files on S3:
 
 1. You can't run complex queries, like you can with a SQL database.  You can only request blocks of data by date range, participant ID, and data stream type.  To run complex queries, you have to download data blocks from S3, put them in a new database, and run queries on that new database.
 
-2. Data retrieval from S3 is slower than from a conventional database.  Conventional databases are optimized for in/out data speeds, which are measured in milliseconds.  Pulling an individual file from S3 is closer to a whole second (when you download many gigabytes, it takes minutes, but the bottleneck there is the server, not S3).  When we decided to go with S3, we figured that storing massive amounts of data was more important than optimizing data read speeds.  Also, increasing the amount of Beiwe data stored in S3 should have no effect on data read speeds.
+2. Data retrieval from S3 is slower than from a conventional database.  Conventional databases are optimized for in/out data speeds, which are measured in milliseconds.  Pulling an individual file from S3 can be closer to a whole second (when you download many gigabytes, it takes minutes, but the bottleneck there is the server, not S3).  When we decided to go with S3, we figured that storing massive amounts of data was more important than optimizing data read speeds.  Also, increasing the amount of Beiwe data stored in S3 should have no effect on data read speeds.
 
 The current Beiwe data storage architecture (flat files on S3) can scale effectively infinitely; we could dump petabytes of data onto S3 and it should behave the same as it does now, without any necessary change in architecture.
 
@@ -24,13 +24,13 @@ The server is the one part of the Beiwe platform that needs to be modified to ha
 
 * **Receiving data uploads from the app and storing the data in S3**.  This also involves decrypting the asymmetrically-encrypted app data and re-encrypting the data with symmetric encryption for storage on S3 (this will be explained in more detail in a dedicated documentation page on encryption).  The scaling concern here is that the server needs to be able to handle all the simultaneous data uploads from the installed Beiwe mobile apps, or else the Beiwe mobile apps will experience a slower upload connection.
 
-* **Consolidating raw data imported from the Beiwe app** (which is imported in files covering varying durations) into standardized data files of uniform, one-hour length; we call this _"file chunking"_.  The scaling concern here is that the server runs the file chunking operation every hour, and if file chunking takes longer than an hour, one chunking operation can delay the next.  When the server gets more new data every hour, file chunking takes longer.  The server's RAM and CPU need to increase to be able to run the hourly file chunking in less than an hour.
+* **Consolidating raw data imported from the Beiwe app**.  Raw data are imported in files covering varying durations, and this process sorts the raw data into standardized data files of uniform, one-hour length; we call the process _"file chunking"_.  The scaling concern here is that the server runs the file chunking operation every hour, and if file chunking takes longer than an hour, one chunking operation can delay the next.  When the server gets more new data every hour, file chunking takes longer.  The server's RAM and CPU need to increase to be able to run the hourly file chunking in less than an hour.
 
 * **Enabling researchers to download and decrypt data stored on S3**.  The download functionality isn't directly affected by the number of study participants, but if enough researchers are simultaneously downloading data, it could consume resources that would otherwise be devoted to other functionality on the server.
 
-* **Running the Beiwe researcher/administrator portal's web interface**.  Running the web interface is much less resource-intensive than the other functionality, because there are many fewer researchers than study participants.  If there are ever more than a few hundred researchers simultaneously using the web interface, we may need to increase the size of the server to handle that traffic.
+* **Running the Beiwe researcher/administrator portal/web interface**.  Running the web interface is much less resource-intensive than the other functionality, because there are many fewer researchers than study participants.  If there are ever more than a few hundred researchers simultaneously using the web interface, we may need to increase the size of the server to handle that traffic.
 
-Of these functions, the first two (Receiving app data uploads and consolidating data on S3) are the ones that most tax server resources, and that therefore determine how large the server needs to be.
+Of these functions, the first two (receiving app data uploads and consolidating data on S3) are the ones that most tax server resources, and that therefore determine how large the server needs to be.
 
 All server functionality is currently running on one Amazon Elastic Compute Cloud (EC2) server, which has a fixed size and number of resources.  It's relatively easy to increase the size (RAM, hard drive, and CPU) of the EC2 server by taking a _"snapshot"_ or _"machine image"_ of the EC2 server and copying it onto a larger server.
 
