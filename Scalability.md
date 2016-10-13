@@ -32,7 +32,7 @@ The server is the one part of the Beiwe platform that needs to be modified to ha
 
 Of these functions, the first two (receiving app data uploads and consolidating data on S3) are the ones that most tax server resources, and that therefore determine how large the server needs to be.
 
-All server functionality is currently running on one Amazon Elastic Compute Cloud (EC2) server, which has a fixed size.  It's relatively easy to increase the size (RAM, hard drive, and CPU) of the EC2 server by taking a _"snapshot"_ or _"machine image"_ of the EC2 server and copying it onto a larger EC2 server; this creates a few seconds of server downtime.
+All server functionality is currently running on one Amazon Elastic Compute Cloud (EC2) server, which has a fixed size.  It's relatively easy to increase the size (RAM, hard drive, and CPU) of the EC2 server by taking a _"snapshot"_ or _"machine image"_ of the EC2 server and copying it onto a larger EC2 server; this creates a few minutes of server downtime.
 
 At some point, Beiwe will become too large to run on a single EC2 server.  There are two ways to handle that:
 
