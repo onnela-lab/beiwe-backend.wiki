@@ -23,5 +23,5 @@ As files are uploaded and re-encrypted for storage on AWS S3 they are added to a
 
 * While data processing executes new files will continue to be uploaded and added to the database of to-be-processed files. This effectively allows data processing to run off of a buffer, and so allows continuous operation until all the files have been processed.
 
-• Under situations of load, where more data is uploaded than can be processed in real time, the processing will complete during off-peak times of day.  This pattern is common during the early evening, when people in studies return home from work, where the app then uploads data that it may not have been able to upload throughout the course of the day.  This is one of the reasons it is difficult to guarantee when a given user's data will be processed and available for download.
+* Under situations of load, where more data is uploaded than can be processed in real time, the processing will complete during off-peak times of day.  This pattern is common during the early evening, when people in studies return home from work, where the app then uploads data that it may not have been able to upload throughout the course of the day.  This is one of the reasons it is difficult to guarantee when a given user's data will be processed and available for download.
 
