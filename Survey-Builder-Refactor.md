@@ -4,7 +4,7 @@ This page is a specification for refactoring the survey builder to support surve
 
 ### Jinja templates
 
-All the templates are in the directory frontend/templates.
+All the templates are in the directory `frontend/templates/`.
 
 * **`edit_survey.html`** is the main template.  It shows the questions in the survey.  There are two survey types: `audio_survey`s and `tracking_survey`s.  We're not changing anything about audio surveys; those surveys just have a "prompt" (something telling the respondent what to say).  We're only concerned with tracking surveys; those are surveys with questions that you answer on a screen.  The template `edit_survey.html` also includes three other templates:
 
@@ -20,7 +20,7 @@ All the templates are in the directory frontend/templates.
 
 ### JavaScript files
 
-All the relevant JS files are in frontend/static/javascript/survey-editor/
+All the relevant JS files are in `frontend/static/javascript/survey-editor/`:
 
 * **`handlebars-question-rendering.js`**  This file has helper functions for turning a question data object into a text representation of the question on the main survey page.
 
