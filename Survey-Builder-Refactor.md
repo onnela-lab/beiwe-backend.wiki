@@ -48,7 +48,7 @@ A survey is represented as JSON and currently stored as a string in MongoDB.  It
   * **`max`** and **`min`** (slider questions only): numbers that define the bottom and top of the slider's range
   * **`answers`** (radio_button and checkbox questions only): a list of answer options for a multiple-choice question
 
-* **`settings`**: currently, there are four attributes:
+* **`settings`**: currently, there are four attributes.  None of these need to change to support branching logic, but we may need to add an additional setting that says survey branching is active, and which overrules the `randomize` attribute:
   * **`randomize`**: `True` or `False`; if `True`, the survey questions should appear in random order.
   * **`number_of_random_questions`**: this only matters if `randomize == True`.  If it's `None`, then each survey the user takes should ask all the questions in the survey.  If it's set to an integer, then each survey should ask only that many questions, drawn at random from the questions in this survey.  For example, you could have a 30-question survey, but each time the survey gets asked, the user only sees a random 5 of those questions.
   * **`randomize_with_memory`**: `True` or `False`- if `True`, then the app remembers which questions were previously asked on a survey, and asks random questions without replacement, so it will go through the 30-question survey bank in 6 survey instances until it's asked all questions, and then start over.
