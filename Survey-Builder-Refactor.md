@@ -26,6 +26,6 @@ All the relevant JS files are in frontend/static/javascript/survey-editor/
 
 * **`schedule.js`**  You can probably ignore this file; it's all linked to the survey scheduling functionality in the `survey_schedule.html` template.
 
-* **`set-up-modal.js`**
+* **`set-up-modal.js`**  Most of this file is for parsing a question data object and populating the fields in the edit question modal form.  This is functionality that would probably be much cleaner to write in AngularJS.
 
-* **`survey-editor.js`**
+* **`survey-editor.js`**  This file has most of the functionality for the main survey editor page (i.e., not the edit question modal/popup).  It has functions to add new questions, edit questions, re-order questions, and delete questions.  It also has functions to read in an entire survey when you load the page, and to export the whole survey when you click "Save and Deploy."  This file references functions defined in some of the other files (for example, lines 171-172 call functions `clearModal()` and `populateEditQuestionModal()` which are defined in `set-up-modal.js`); I think it's the only JS file in this directory that does that, but I'm not totally sure.
