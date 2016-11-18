@@ -102,3 +102,13 @@ Here is an example JSON representation of a survey:
       [34320, 77520],
       [34320, 77520],
       [34320, 77520]]}
+
+
+# What we want changed
+
+### Rewrite/refactor the Handlebars.js components into AngularJS
+
+AngularJS is already used in one piece of the repo (a search filter, code for which is in `frontend/templates/navbar.html` and `frontend/static/javascript/search_filter.js`).  There's also a copy of the AngularJS code at `frontend/static/javascript/libraries/angular.min.js`.
+
+### Support branching logic
+
