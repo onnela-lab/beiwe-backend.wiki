@@ -33,3 +33,62 @@ All the relevant JS files are in frontend/static/javascript/survey-editor/
 * **`set-up-modal.js`**  Most of this file is for parsing a question data object and populating the fields in the edit question modal form.  This is functionality that would probably be much cleaner to write in AngularJS.
 
 * **`survey-editor.js`**  This file has most of the functionality for the main survey editor page (i.e., not the edit question modal/popup).  It has functions to add new questions, edit questions, re-order questions, and delete questions.  It also has functions to read in an entire survey when you load the page, and to export the whole survey when you click "Save and Deploy."  This file references functions defined in some of the other files (for example, lines 171-172 call functions `clearModal()` and `populateEditQuestionModal()` which are defined in `set-up-modal.js`); I think it's the only JS file in this directory that references other files, but I'm not totally sure.
+
+### Current JSON survey spec
+
+A survey is represented as JSON and currently stored as a blob in MongoDB.  Its top-level attributes are:
+
+* `_id`: a unique MongoDB ID
+
+* `content`: the list of questions
+
+* `settings`: 
+
+* `survey_type`: this is set to `tracking_survey` for a survey with questions, or `audio_survey` for a survey with a "Record" button and a voice prompt.  For this feature, we are only concerned with tracking surveys; you can ignore audio surveys.
+
+* `timings`: this is a list of the times during each week that the survey is supposed to be asked to the user.  It's a list of 7 lists (one for each day of the week), and each day list is a list of integers, where each integer is the time, in seconds past midnight, that the survey is supposed to send.  So for example, if you want to send a survey only once per week at 5pm on Mondays (5pm is (17 hours) * (3600 seconds/hour) = 61,200 seconds past midnight), your timings list-of-lists would look like this: `[[], [61200], [], [], [], [], []]`
+
+Here is an example JSON representation of a survey:
+
+    {u'_id': ObjectId('55f34e5f73cc0a25217215ce'),
+     u'content': [{u'question_id': u'5a0c14a3-7e7d-45df-ff71-7af4bff518e4',
+       u'question_text': u'What do you most fear?',
+       u'question_type': u'free_response',
+       u'text_field_type': u'SINGLE_LINE_TEXT'},
+      {u'answers': [{u'text': u'Cauliflower'},
+        {u'text': u'Chia seeds'},
+        {u'text': u'More cauliflower'},
+        {u'text': u'Just food in general'}],
+       u'question_id': u'92a9a918-b8c2-4535-e017-9c7cbd399a66',
+       u'question_text': u'How many of these would you eat?',
+       u'question_type': u'checkbox'},
+      {u'answers': [{u'text': u'Harry Potter'},
+        {u'text': u'Star Trek'},
+        {u'text': u'Red vs. Blue'}],
+       u'question_id': u'325519b7-92eb-47e1-cd70-49fe25ca21a2',
+       u'question_text': u'OK. Which is your favorite?',
+       u'question_type': u'radio_button'},
+      {u'max': u'7',
+       u'min': u'1',
+       u'question_id': u'737c838b-3cb7-4d69-e4cc-16e90b1e4ff4',
+       u'question_text': u'How much do you crave Chipotle today, on a scale of 1-7?',
+       u'question_type': u'slider'},
+      {u'question_id': u'c36ded54-bf41-45de-9bfe-240845fe87c2',
+       u'question_text': u'This is just a piece of information- nothing to answer here.  Please move on to the next question.',
+       u'question_type': u'info_text_box'},
+      {u'question_id': u'a135435a-6d0b-437d-9312-4de6f828b11f',
+       u'question_text': u'20',
+       u'question_type': u'free_response',
+       u'text_field_type': u'NUMERIC'}],
+     u'settings': {u'number_of_random_questions': 3,
+      u'randomize': False,
+      u'randomize_with_memory': True,
+      u'trigger_on_first_download': True},
+     u'survey_type': u'tracking_survey',
+     u'timings': [[34320, 77520],
+      [34320, 77520],
+      [34320, 77520],
+      [34320, 77520],
+      [34320, 77520],
+      [34320, 77520],
+      [34320, 77520]]}
