@@ -87,7 +87,7 @@ Here is an example JSON representation of a survey:
        u'question_text': u'This is just a piece of information- nothing to answer here.  Please move on to the next question.',
        u'question_type': u'info_text_box'},
       {u'question_id': u'a135435a-6d0b-437d-9312-4de6f828b11f',
-       u'question_text': u'20',
+       u'question_text': u'What do you think is the ideal number of surveys to take in a day?',
        u'question_type': u'free_response',
        u'text_field_type': u'NUMERIC'}],
      u'settings': {u'number_of_random_questions': 3,
@@ -112,3 +112,17 @@ AngularJS is already used in one piece of the repo (a search filter, code for wh
 
 ### Support branching logic
 
+This needs a few new features in the survey editor interface:
+
+* Each question can have attached to it one or several conditional statements
+
+* Each conditional statement can open a new branch of questions, which can themselves have conditionals, and other branches
+
+* Every question in the survey should have a visible number (starting from Q1, as in Q1, Q2, etc.) in the UI so that the researcher can reference that question in logical conditional statements.  The question number should not be affected by what branch the question is on; i.e., if the second and third questions in the survey are on branches, they're still numbered Q2 and Q3, even though they're not on the main branch.  When a user re-orders, deletes, adds, etc. a question, the randomly-generated `question_id`s don't change, but the `question_id`s are invisible to the user; the visible question numbers in the UI *should* change automatically.
+
+* The logic inside a conditional can reference the value of any previous question in the survey
+  * I think it's fine to allow a question to reference the value of *any* previous question in the survey, even if it was on a different branch.  Yes, there's the edge case where you're referencing a question that wasn't asked, but I think we can build something in on the app side to handle that case.
+  * Conditional logic should probably reference other questions by the unique IDs of those questions.
+  
+
+* The logic inside a conditional can include multiple logical expressions connected by `AND` and/or `OR` operators
