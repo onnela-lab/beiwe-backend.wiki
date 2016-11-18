@@ -36,11 +36,17 @@ All the relevant JS files are in frontend/static/javascript/survey-editor/
 
 ### Current JSON survey spec
 
-A survey is represented as JSON and currently stored as a blob in MongoDB.  Its top-level attributes are:
+A survey is represented as JSON and currently stored as a string in MongoDB.  Its top-level attributes are:
 
-* `_id`: a unique MongoDB ID
+* `_id`: a randomly-generated, unique MongoDB ID
 
-* `content`: the list of questions
+* `content`: the list of questions.  Each question has several attributes:
+  * `question_id`: a randomly-generated ID (currently it's generated in JavaScript in `question-from-modal.js`'s `generateUUID()` function
+  * `question_text`: the text that appears with the question
+  * `question_type`: allowed values are: `free_response`, `checkbox`, `radio_button`, `slider`, and `info_text_box`.
+  * `text_field_type` (free_response questions only): allowed values are: `NUMERIC`, `SINGLE_LINE_TEXT`, and `MULTI_LINE_TEXT`
+  * `max` and `min` (slider questions only): numbers that define the bottom and top of the slider's range
+  * `answers` (radio_button and checkbox questions only): a list of answer options for a multiple-choice question
 
 * `settings`: 
 
