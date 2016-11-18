@@ -131,4 +131,8 @@ This needs a few new features in the survey editor interface:
 * Conditional statements can only be attached to `slider`, `free_response`: `NUMERIC`, and `radio_button` questions.  You don't need to enforce this restriction in the UI, but if it's relatively easy to build something enforcing that restriction, go ahead and do it.
   * `radio_button` questions don't have numeric answers, but we're going to give the answer options numeric values.  You don't need to make any JSON spec changes to reflect this; we'll just assume that the first answer choice has value 0, the second choice has value 1, and so on.  Please make a UI change reflecting this, though: in the `radio_button` question modal, display numbers next to the answer options.  It's fine if both `radio_button` and `checkbox` questions have numbers next to the answer options; that's probably marginally easier to implement.
 
-* The logic inside a conditional can include multiple logical expressions connected by `AND` and/or `OR` operators
+* The logic inside a conditional can include multiple logical expressions connected by `AND` and/or `OR` operators.
+
+* Besides `AND` and `OR`, we only need to support 5 logical operators: `=`, `<`, `=<`, `>`, `>=`.
+
+* Each logical expression with one of the `=`, `<`, `=<`, `>`, `>=` operators can take only two operands.  A logical expression with `AND` or `OR` can take two or more operands.
