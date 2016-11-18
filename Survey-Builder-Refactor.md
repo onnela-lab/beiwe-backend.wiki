@@ -114,15 +114,17 @@ AngularJS is already used in one piece of the repo (a search filter, code for wh
 
 This needs a few new features in the survey editor interface:
 
-* Each question can have attached to it one or several conditional statements
+* Each question can have attached to it one or more conditional statements
 
-* Each conditional statement can open a new branch of questions, which can themselves have conditionals, and other branches
+* Each conditional statement can open a new branch of questions, which can themselves have conditionals with other branches attached
 
-* Every question in the survey should have a visible number (starting from Q1, as in Q1, Q2, etc.) in the UI so that the researcher can reference that question in logical conditional statements.  The question number should not be affected by what branch the question is on; i.e., if the second and third questions in the survey are on branches, they're still numbered Q2 and Q3, even though they're not on the main branch.  When a user re-orders, deletes, adds, etc. a question, the randomly-generated `question_id`s don't change, but the `question_id`s are invisible to the user; the visible question numbers in the UI *should* change automatically.
+* Every question in the survey should have a visible number (starting from Q1, as in Q1, Q2, etc.) in the UI so that the user can reference that question in conditional logic statements.  The question number should not be affected by what branch the question is on; i.e., if the second and third questions in the survey are on branches, they're still numbered Q2 and Q3, even though they're not on the main branch.  When a user re-orders, deletes, adds, etc. a question, the randomly-generated `question_id`s don't change, but the `question_id`s are invisible to the user; the visible question numbers in the UI *should* change automatically.
 
 * The logic inside a conditional can reference the value of any previous question in the survey
   * I think it's fine to allow a question to reference the value of *any* previous question in the survey, even if it was on a different branch.  Yes, there's the edge case where you're referencing a question that wasn't asked, but I think we can build something in on the app side to handle that case.
-  * Conditional logic should probably reference other questions by the unique IDs of those questions.
+  * Conditional logic should reference other questions by the unique IDs of those questions, but the user won't know that; the user will use the visible question number.
+    * So when the user edits the conditional logic attached to Question 5 in the survey, the user should see an HTML select/dropdown menu offering Q1, Q2, Q3, or Q4.  But if the user selects Q4, what gets written into the JSON is the unique `question_id` of Q4.
+    * And if after choosing Q4 in for the conditional logic statement, the user deletes Q2 from the survey, then the conditional logic statement automatically updates to say that it's based on Q3 (because the `question_id` of that question hasn't changed.
   
 
 * The logic inside a conditional can include multiple logical expressions connected by `AND` and/or `OR` operators
