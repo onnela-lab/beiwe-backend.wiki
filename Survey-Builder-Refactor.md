@@ -38,21 +38,25 @@ All the relevant JS files are in frontend/static/javascript/survey-editor/
 
 A survey is represented as JSON and currently stored as a string in MongoDB.  Its top-level attributes are:
 
-* `_id`: a randomly-generated, unique MongoDB ID
+* **`_id`**: a randomly-generated, unique MongoDB ID
 
-* `content`: the list of questions.  Each question has several attributes:
-  * `question_id`: a randomly-generated ID (currently it's generated in JavaScript in `question-from-modal.js`'s `generateUUID()` function
-  * `question_text`: the text that appears with the question
-  * `question_type`: allowed values are: `free_response`, `checkbox`, `radio_button`, `slider`, and `info_text_box`.
-  * `text_field_type` (free_response questions only): allowed values are: `NUMERIC`, `SINGLE_LINE_TEXT`, and `MULTI_LINE_TEXT`
-  * `max` and `min` (slider questions only): numbers that define the bottom and top of the slider's range
-  * `answers` (radio_button and checkbox questions only): a list of answer options for a multiple-choice question
+* **`content`**: the list of questions.  Each question has several attributes:
+  * **`question_id`**: a randomly-generated ID (currently it's generated in JavaScript in `question-from-modal.js`'s `generateUUID()` function
+  * **`question_text`**: the text that appears with the question
+  * **`question_type`**: allowed values are: `free_response`, `checkbox`, `radio_button`, `slider`, and `info_text_box`.
+  * **`text_field_type`** (free_response questions only): allowed values are: `NUMERIC`, `SINGLE_LINE_TEXT`, and `MULTI_LINE_TEXT`
+  * **`max`** and **`min`** (slider questions only): numbers that define the bottom and top of the slider's range
+  * **`answers`** (radio_button and checkbox questions only): a list of answer options for a multiple-choice question
 
-* `settings`: 
+* **`settings`**: currently, there are four attributes:
+  * **`randomize`**: `True` or `False`; if `True`, the survey questions should appear in random order.
+  * **`number_of_random_questions`**: this only matters if `randomize == True`.  If it's `None`, then each survey the user takes should ask all the questions in the survey.  If it's set to an integer, then each survey should ask only that many questions, drawn at random from the questions in this survey.  For example, you could have a 30-question survey, but each time the survey gets asked, the user only sees a random 5 of those questions.
+  * **`randomize_with_memory`**: `True` or `False`- if `True`, then the app remembers which questions were previously asked on a survey, and asks random questions without replacement, so it will go through the 30-question survey bank in 6 survey instances until it's asked all questions, and then start over.
+  * **`trigger_on_first_download`**: `True` or `False`.  If `True`, then as soon as the app downloads this survey for the first time (usually when the user installs and registers the app), the survey will appear.  If `False`, the survey won't appear until its first explicitly scheduled time.
 
-* `survey_type`: this is set to `tracking_survey` for a survey with questions, or `audio_survey` for a survey with a "Record" button and a voice prompt.  For this feature, we are only concerned with tracking surveys; you can ignore audio surveys.
+* **`survey_type`**: this is set to `tracking_survey` for a survey with questions, or `audio_survey` for a survey with a "Record" button and a voice prompt.  For this feature, we are only concerned with tracking surveys; you can ignore audio surveys.
 
-* `timings`: this is a list of the times during each week that the survey is supposed to be asked to the user.  It's a list of 7 lists (one for each day of the week), and each day list is a list of integers, where each integer is the time, in seconds past midnight, that the survey is supposed to send.  So for example, if you want to send a survey only once per week at 5pm on Mondays (5pm is (17 hours) * (3600 seconds/hour) = 61,200 seconds past midnight), your timings list-of-lists would look like this: `[[], [61200], [], [], [], [], []]`
+* **`timings`**: this is a list of the times during each week that the survey is supposed to be asked to the user.  It's a list of 7 lists (one for each day of the week), and each day list is a list of integers, where each integer is the time, in seconds past midnight, that the survey is supposed to send.  So for example, if you want to send a survey only once per week at 5pm on Mondays (5pm is (17 hours) * (3600 seconds/hour) = 61,200 seconds past midnight), your timings list-of-lists would look like this: `[[], [61200], [], [], [], [], []]`
 
 Here is an example JSON representation of a survey:
 
