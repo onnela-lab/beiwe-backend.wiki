@@ -20,11 +20,11 @@ All the relevant JS files are in frontend/static/javascript/survey-editor/
 
 * **`handlebars-question-rendering.js`**  This file has helper functions for turning a question data object into a text representation of the question on the main survey page.
 
-* **`question-from-modal.js`**  
+* **`question-from-modal.js`**  You edit questions in a modal/popup (there's no inline editing).  `questions-from-modal.js` has functions to take the input from the modal form and turn that into a question data object.
 
-* **`radiobutton-checkbox-questions.js`**
+* **`radiobutton-checkbox-questions.js`**  This file has functions for creating/editing radio button and checkbox questions in the modal/popup form.  Radio button and checkbox questions are similar in that they have an arbitrary number of answers, so these functions are for increasing or decreasing the number of answer fields in the create/edit question modal.  AngularJS could easily replace this functionality.
 
-* **`schedule.js`**  You can ignore this file; it's all linked to the survey scheduling functionality in the `survey_schedule.html` template.
+* **`schedule.js`**  You can probably ignore this file; it's all linked to the survey scheduling functionality in the `survey_schedule.html` template.
 
 * **`set-up-modal.js`**
 
