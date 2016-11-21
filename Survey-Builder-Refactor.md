@@ -1,4 +1,4 @@
-This page is a specification for refactoring the survey builder to support survey branching logic.
+This page is a specification for refactoring the survey builder to support survey skip logic.
 
 # Current state of the code
 
@@ -14,7 +14,7 @@ All the templates are in the directory `frontend/templates/`.
 
   * **`randomize_questions.html`**: This shows some checkboxes at the bottom of the screen about whether to randomize the questions in a survey.  We need two changes to this:
     1. Rewrite it to work in AngularJS instead of in Handlebars
-    2. A survey can have *either* branching logic *or* randomized questions, but not both.  This interface should reflect that.  One way of doing this is to create an additional checkbox (somewhere in `edit_survey.html`) for whether the survey uses branching logic, and if that checkbox is checked, then disable the Randomize Questions checkboxes using `<input disabled>`.
+    2. A survey can have *either* skip logic *or* randomized questions, but not both.  This interface should reflect that.  One way of doing this is to create an additional checkbox (somewhere in `edit_survey.html`) for whether the survey uses skip logic, and if that checkbox is checked, then disable the Randomize Questions checkboxes using `<input disabled>`.
 
 * **`edit_question.html`** is the template for the create/edit question popup/modal form.
 
@@ -48,7 +48,7 @@ A survey is represented as JSON and currently stored as a string in MongoDB.  It
   * **`max`** and **`min`** (slider questions only): numbers that define the bottom and top of the slider's range
   * **`answers`** (radio_button and checkbox questions only): a list of answer options for a multiple-choice question
 
-* **`settings`**: currently, there are four attributes.  None of these need to change to support branching logic, but we may need to add an additional setting that says survey branching is active, and which overrules the `randomize` attribute:
+* **`settings`**: currently, there are four attributes.  None of these need to change to support skip logic, but we may need to add an additional setting that says survey skip logic is active, and which overrules the `randomize` attribute:
   * **`randomize`**: `True` or `False`; if `True`, the survey questions should appear in random order.
   * **`number_of_random_questions`**: this only matters if `randomize == True`.  If it's `None`, then each survey the user takes should ask all the questions in the survey.  If it's set to an integer, then each survey should ask only that many questions, drawn at random from the questions in this survey.  For example, you could have a 30-question survey, but each time the survey gets asked, the user only sees a random 5 of those questions.
   * **`randomize_with_memory`**: `True` or `False`- if `True`, then the app remembers which questions were previously asked on a survey, and asks random questions without replacement, so it will go through the 30-question survey bank in 6 survey instances until it's asked all questions, and then start over.
@@ -104,15 +104,15 @@ Here is an example JSON representation of a survey:
       [34320, 77520]]}
 
 
-# What we want changed
+# Changes to support skip logic
 
 ### Rewrite/refactor the Handlebars.js components into AngularJS
 
-This is lower priority than supporting branching logic, but it's in the same task spec in case refactoring into AngularJS makes it easier to support branching logic.
+This is lower priority than supporting skip logic, but it's in the same task spec in case refactoring into AngularJS makes it easier to support skip logic.
 
 AngularJS is already used in one piece of the repo (a search filter, code for which is in `frontend/templates/navbar.html` and `frontend/static/javascript/search_filter.js`).  It references a copy of the AngularJS code at `frontend/static/javascript/libraries/angular.min.js`.
 
-### Support branching logic
+### New features to support skip logic
 
 This needs a few new features in the survey editor interface:
 
@@ -132,12 +132,26 @@ This needs a few new features in the survey editor interface:
 
 * The logic inside a conditional can include multiple logical expressions connected by `AND` and/or `OR` operators.
 
-* Besides `AND` and `OR`, we only need to support 5 logical operators: `=`, `<`, `<=`, `>`, `>=`.  As long as we're only doing numeric operations, it's not necessary to support the `NOT` operator.
+* Besides `AND` and `OR`, we only need to support 5 logical operators: `==`, `<`, `<=`, `>`, `>=`.  As long as we're only doing numeric operations, it's not necessary to support the `NOT` operator.
 
-* Each logical expression with one of the `=`, `<`, `<=`, `>`, `>=` operators can take only two operands.  A logical expression with `AND` or `OR` can take one or more operands.
+* Each logical expression with one of the `==`, `<`, `<=`, `>`, `>=` operators can take only two operands.  A logical expression with `AND` or `OR` can take one or more operands.
 
 
-### Example JSON of a survey with branching logic
+### JSON spec for a survey with skip logic
+
+The only change to the previous survey JSON spec is that each question object now has an optional attribute `display_if`.
+
+* If a question does not have a `display_if` attribute, always display that question.
+
+* The operators `==`, `<`, `<=`, `>`, `>=` take a list of two objects: the first object goes in front of the operator, and the second object goes after it.  So `{'>': [2, 1]}` encodes the expression `2 > 1`.
+
+* The operators `and` and `or` take a list of any number of objects.  `{'and': [ {'>': [2, 1]}, {'==': [5, 6]}, {'<=': [0, 1]} ]}` encodes the expression `(2 > 1) AND (5 == 6) AND (0 <= 1)`.
+
+* A string references a question by its unique ID.  `{'>': ['6695d6c4-916b-4225-8688-89b6089a24d1', 0]}` encodes the expression `([answer to Question with ID '6695d6c4-916b-4225-8688-89b6089a24d1'] > 0)`
+
+* Question randomization overrides skip logic; if `survey.settings.randomize == 'True'`, ignore the `display_if` attributes.
+
+### Example JSON
 
     {'_id': ObjectId('55f6d39e73cc0a0dbe13169a'),
      'content': [{'answers': [{'text': 'Never'},
