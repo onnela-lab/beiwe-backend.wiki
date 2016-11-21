@@ -108,6 +108,8 @@ Here is an example JSON representation of a survey:
 
 ### Rewrite/refactor the Handlebars.js components into AngularJS
 
+This is lower priority than supporting branching logic, but it's in the same task spec in case refactoring into AngularJS makes it easier to support branching logic.
+
 AngularJS is already used in one piece of the repo (a search filter, code for which is in `frontend/templates/navbar.html` and `frontend/static/javascript/search_filter.js`).  It references a copy of the AngularJS code at `frontend/static/javascript/libraries/angular.min.js`.
 
 ### Support branching logic
