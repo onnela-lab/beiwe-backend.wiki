@@ -114,25 +114,22 @@ AngularJS is already used in one piece of the repo (a search filter, code for wh
 
 This needs a few new features in the survey editor interface:
 
-* Each question can have attached to it one or more conditional statements
+* Each question can have attached to it a conditional statement about whether to display the question
 
-* Each conditional statement can open a new branch of questions, which can themselves have conditionals with other branches attached
-
-* Every question in the survey should have a visible number (starting from Q1, as in Q1, Q2, etc.) in the UI so that the user can reference that question in conditional logic statements.  The question number should not be affected by what branch the question is on; i.e., if the second and third questions in the survey are on branches, they're still numbered Q2 and Q3, even though they're not on the main branch.  When a user re-orders, deletes, adds, etc. a question, the randomly-generated `question_id`s don't change, but the `question_id`s are invisible to the user; the visible question numbers in the UI *should* change automatically.
+* Every question in the survey should have a visible number (starting from Q1, as in Q1, Q2, etc.) in the UI so that the user can reference that question in conditional logic statements.  When a user re-orders, deletes, adds, etc. a question, the randomly-generated `question_id`s don't change, but the `question_id`s are invisible to the user; the visible question numbers in the UI *should* change automatically.
 
 * The logic inside a conditional can reference the value of the answer to any previous question in the survey.
-  * I think it's fine to allow a question to reference the value of *any* previous question in the survey, even if it was on a different branch.  Yes, there's the edge case where you're referencing a question that wasn't asked, but I think we can build something in on the app side to handle that case.
   * Conditional logic should reference other questions by the unique IDs of those questions, but the user won't know that; the user will only see the visible question number.
     * So when the user edits the conditional logic attached to Question 5 in the survey, the user should see an HTML select/dropdown menu offering Q1, Q2, Q3, or Q4.  But if the user selects Q4, what gets written into the JSON is the unique `question_id` of Q4.
     * And if after choosing Q4 in for the conditional logic statement, the user deletes Q2 from the survey, then the conditional logic statement automatically updates to say that it's based on Q3 (because the `question_id` of that question hasn't changed.
   
 * Conditional logic does not need to take into account any information outside the current survey.  The only variables it can use are the answers to previous questions in the current survey.
 
-* Conditional statements can only be attached to `slider`, `free_response`: `NUMERIC`, and `radio_button` questions.  You don't need to enforce this restriction in the UI, but if it's relatively easy to build something enforcing that restriction, go ahead and do it.
-  * `radio_button` questions don't have numeric answers, but we're going to give the answer options numeric values.  You don't need to make any JSON spec changes to reflect this; we'll just assume that the first answer choice has value 0, the second choice has value 1, and so on.  Please make a UI change reflecting this, though: in the `radio_button` question modal, display numbers next to the answer options.  It's fine if both `radio_button` and `checkbox` questions have numbers next to the answer options; that's probably marginally easier to implement.
+* Conditional logic can only operate on answers with numeric values, i.e., the answers to `slider`, `free_response`: `NUMERIC`, and `radio_button` questions.  You don't need to enforce this restriction in the UI, but if it's relatively easy to build something enforcing that restriction, go ahead and do it.
+  * `radio_button` questions don't have numeric answers, but we're going to give the answer options numeric values.  You don't need to make any JSON spec changes to reflect this; we'll just assume that the first answer choice has value 0, the second choice has value 1, and so on.  Please make a UI change reflecting this, though: in the `radio_button` question modal, the answer options should have numbers 0, 1, 2, etc. displayed next to them.  It's fine if both `radio_button` and `checkbox` questions have numbers next to the answer options (even though logical statements shouldn't be able to operate on checkbox answers); that's probably marginally easier to implement.
 
 * The logic inside a conditional can include multiple logical expressions connected by `AND` and/or `OR` operators.
 
-* Besides `AND` and `OR`, we only need to support 5 logical operators: `=`, `<`, `=<`, `>`, `>=`.
+* Besides `AND` and `OR`, we only need to support 5 logical operators: `=`, `<`, `=<`, `>`, `>=`.  As long as we're only doing numeric operations, it's not necessary to support the `NOT` operator.
 
-* Each logical expression with one of the `=`, `<`, `=<`, `>`, `>=` operators can take only two operands.  A logical expression with `AND` or `OR` can take two or more operands.
+* Each logical expression with one of the `=`, `<`, `=<`, `>`, `>=` operators can take only two operands.  A logical expression with `AND` or `OR` can take one or more operands.
