@@ -1,5 +1,7 @@
 # Beiwe skip logic spec
 
+[Documentation of the current front-end code](https://github.com/onnela-lab/beiwe-backend/wiki/Survey-Builder-current-state)
+
 ### New features to support skip logic
 
 This needs a few new features in the survey editor interface:
