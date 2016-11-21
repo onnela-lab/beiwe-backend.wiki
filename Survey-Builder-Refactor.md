@@ -151,11 +151,11 @@ The only change to the previous survey JSON spec is that each question object no
 
 * A string references a question by its unique ID.  `{'>': ['6695d6c4-916b-4225-8688-89b6089a24d1', 0]}` encodes the expression `([answer to Question with ID '6695d6c4-916b-4225-8688-89b6089a24d1'] > 0)`
 
-* If a logical expression references a question that wasn't answered, treat that expression as False.  For example, if you're evaluating (Q3 < 1) and Q3 wasn't answered (it's `Null`/`None`/`nil` etc.), it should evaluate as False.
+* If a logical expression references a question that wasn't answered, treat that expression as False.  For example, if you're evaluating `(Q3 < 1) AND (4 > 3)` and Q3 wasn't answered (it's `Null`/`None`/`nil` etc.), it should evaluate as `(False) AND (4 > 3)`.
 
 * Question randomization overrides skip logic; if `survey.settings.randomize == 'True'`, ignore the `display_if` attributes.
 
-### Example JSON
+### Example JSON for a survey with skip logic
 
     {'_id': ObjectId('55f6d39e73cc0a0dbe13169a'),
      'content': [{'answers': [{'text': 'Never'},
