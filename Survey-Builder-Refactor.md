@@ -132,9 +132,9 @@ This needs a few new features in the survey editor interface:
 
 * The logic inside a conditional can include multiple logical expressions connected by `AND` and/or `OR` operators.
 
-* Besides `AND` and `OR`, we only need to support 5 logical operators: `=`, `<`, `=<`, `>`, `>=`.  As long as we're only doing numeric operations, it's not necessary to support the `NOT` operator.
+* Besides `AND` and `OR`, we only need to support 5 logical operators: `=`, `<`, `<=`, `>`, `>=`.  As long as we're only doing numeric operations, it's not necessary to support the `NOT` operator.
 
-* Each logical expression with one of the `=`, `<`, `=<`, `>`, `>=` operators can take only two operands.  A logical expression with `AND` or `OR` can take one or more operands.
+* Each logical expression with one of the `=`, `<`, `<=`, `>`, `>=` operators can take only two operands.  A logical expression with `AND` or `OR` can take one or more operands.
 
 
 ### Example JSON of a survey with branching logic
