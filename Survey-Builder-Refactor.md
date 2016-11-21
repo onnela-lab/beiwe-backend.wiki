@@ -143,11 +143,15 @@ The only change to the previous survey JSON spec is that each question object no
 
 * If a question does not have a `display_if` attribute, always display that question.
 
+* If the `display_if` logical expression evaluates as True, display the question.  If it evaluates as False, skip to the next question.
+
 * The operators `==`, `<`, `<=`, `>`, `>=` take a list of two objects: the first object goes in front of the operator, and the second object goes after it.  So `{'>': [2, 1]}` encodes the expression `2 > 1`.
 
 * The operators `and` and `or` take a list of any number of objects.  `{'and': [ {'>': [2, 1]}, {'==': [5, 6]}, {'<=': [0, 1]} ]}` encodes the expression `(2 > 1) AND (5 == 6) AND (0 <= 1)`.
 
 * A string references a question by its unique ID.  `{'>': ['6695d6c4-916b-4225-8688-89b6089a24d1', 0]}` encodes the expression `([answer to Question with ID '6695d6c4-916b-4225-8688-89b6089a24d1'] > 0)`
+
+* If a logical expression references a question that wasn't answered, treat that expression as False.  For example, if you're evaluating (Q3 < 1) and Q3 wasn't answered (it's `Null`/`None`/`nil` etc.), it should evaluate as False.
 
 * Question randomization overrides skip logic; if `survey.settings.randomize == 'True'`, ignore the `display_if` attributes.
 
