@@ -47,8 +47,10 @@ The only change to the previous survey JSON spec is that each question object no
 
 ### Example JSON for a survey with skip logic
 
-    {'_id': ObjectId('55f6d39e73cc0a0dbe13169a'),
-     'content': [{'answers': [{'text': 'Never'},
+    {
+     'content': [
+      {'answers': [
+        {'text': 'Never'},
         {'text': 'Rarely'},
         {'text': 'Occasionally'},
         {'text': 'Frequently'},
@@ -56,7 +58,8 @@ The only change to the previous survey JSON spec is that each question object no
        'question_id': '6695d6c4-916b-4225-8688-89b6089a24d1',
        'question_text': 'In the last 7 days, how OFTEN did you EAT BROCCOLI?',
        'question_type': 'radio_button'},
-      {'answers': [{'text': 'None'},
+      {'answers': [
+        {'text': 'None'},
         {'text': 'Mild'},
         {'text': 'Moderate'},
         {'text': 'Severe'},
@@ -65,7 +68,8 @@ The only change to the previous survey JSON spec is that each question object no
        'question_id': '41d54793-dc4d-48d9-f370-4329a7bc6960',
        'question_text': 'In the last 7 days, what was the SEVERITY of your CRAVING FOR BROCCOLI?',
        'question_type': 'radio_button'},
-      {'answers': [{'text': 'Not at all'},
+      {'answers': [
+        {'text': 'Not at all'},
         {'text': 'A little bit'},
         {'text': 'Somewhat'},
         {'text': 'Quite a bit'},
@@ -80,16 +84,16 @@ The only change to the previous survey JSON spec is that each question object no
       {'display_if': {'or': [
                              {'and': [
                                       {'<=': ['6695d6c4-916b-4225-8688-89b6089a24d1', 3]},
-                                      {'=': ['41d54793-dc4d-48d9-f370-4329a7bc6960', 2]},
+                                      {'==': ['41d54793-dc4d-48d9-f370-4329a7bc6960', 2]},
                                       {'<': ['5cfa06ad-d907-4ba7-a66a-d68ea3c89fba', 3]}
                                      ]},
                              {'and': [
                                       {'<=': ['6695d6c4-916b-4225-8688-89b6089a24d1', 3]},
                                       {'<': ['41d54793-dc4d-48d9-f370-4329a7bc6960', 3]},
-                                      {'=': ['5cfa06ad-d907-4ba7-a66a-d68ea3c89fba', 2]}
+                                      {'==': ['5cfa06ad-d907-4ba7-a66a-d68ea3c89fba', 2]}
                                      ]},
                              {'and': [
-                                      {'=': ['6695d6c4-916b-4225-8688-89b6089a24d1', 4]},
+                                      {'==': ['6695d6c4-916b-4225-8688-89b6089a24d1', 4]},
                                       {'<=': ['41d54793-dc4d-48d9-f370-4329a7bc6960', 1]},
                                       {'<=': ['5cfa06ad-d907-4ba7-a66a-d68ea3c89fba', 1]}
                                      ]},
@@ -99,7 +103,7 @@ The only change to the previous survey JSON spec is that each question object no
        'question_type': 'info_text_box'},
       {'display_if': {'or': [
                              {'and': [
-                                      {'=': ['6695d6c4-916b-4225-8688-89b6089a24d1', 4]},
+                                      {'==': ['6695d6c4-916b-4225-8688-89b6089a24d1', 4]},
                                       {'or': [
                                                {'>=': ['41d54793-dc4d-48d9-f370-4329a7bc6960', 2]},
                                                {'>=': ['5cfa06ad-d907-4ba7-a66a-d68ea3c89fba', 2]}
@@ -147,3 +151,4 @@ The only change to the previous survey JSON spec is that each question object no
       'trigger_on_first_download': False},
      'survey_type': 'tracking_survey',
      'timings': [[], [67500], [], [], [], [], []]}
+    
