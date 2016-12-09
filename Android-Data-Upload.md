@@ -10,21 +10,23 @@ The App Settings page for each study has two checkboxes titled "Create new data 
 
     This setting doesn't affect audio recordings, survey answers, or survey timings files, because those are created when the participant starts an audio recording or survey, and they're closed when a participant ends the audio recording or survey.  This setting also doesn't affect the WiFi log, because the WiFi logger just creates a new WiFi log file every time Beiwe runs a WiFi scan; so the separate setting "WiFi log frequency" controls how often new WiFi log files are created.
 
-* **Upload data files frequency** controls how often Beiwe tries to upload completed data files.  Beiwe basically has a recurring timer that runs on this frequency, and every time the timer goes off, it checks to see if there are closed data files, and if there are, it uploads them.  If this timer goes off while an accelerometer log file is open and being written, that accelerometer log file doesn't get uploaded; likewise, if the timer goes off during a survey, the survey timings file doesn't get uploaded- both will wait until the next time the upload timer goes off.
+* **Upload data files frequency** controls how often Beiwe tries to upload completed data files.  Beiwe basically has a recurring timer that runs on this frequency, and every time the timer goes off, it checks to see if there are completed data files, and if there are, it uploads them.  If this timer goes off while an accelerometer log file is open and being written, that accelerometer log file doesn't get uploaded; likewise, if the timer goes off during a survey, the survey timings file doesn't get uploaded- both will wait until the next time the upload timer goes off.
+
+_**Do not set any frequencies to 0, to a negative number, or to anything less than 1 second.  Beiwe uses the frequency number to tell how far in the future to run the next operation.  If you set upload data files to anything less than 1 second, Beiwe may set the next upload for a time that has already passed, in which case Beiwe will never upload data files.**_
 
 #### Example
 
-Let's say the create new files frequency is set to 10 minutes, and the upload frequency is set to 5 minutes.  Here's an example of how this could go in a study that uploads only over WiFi (the default behavior).  We'll only discuss two types of data files, accelerometer and survey timings:
+Let's say the create new files frequency is set to 10 minutes, and the upload frequency is set to 5 minutes.  Here's an example of how this would look in a study that uploads only over WiFi (the default behavior).  We'll only discuss two types of data files, accelerometer and survey timings:
 
 * At 0 minutes, Beiwe opens a new accelerometer data file ("A1") and starts writing to it.
 
-* At 5 minutes, Beiwe checks if there are data files to upload, but doesn't find any, because accelerometer data file A1 is still open.
+* At 5 minutes, Beiwe checks for data files to upload, but it doesn't find any because accelerometer data file A1 is still open.
 
 * At 10 minutes, Beiwe closes accelerometer data file A1 after writing 10 minutes of data to it, and opens a new accelerometer file, A2.  Beiwe checks if there are data files to upload, finds A1 and uploads it, and doesn't upload A2 because A2 is still being written.
 
 * At 12 minutes, the participant starts a survey, which creates survey timings file "S1" to track how long the participant takes to answer each question.
 
-* At 15 minutes, Beiwe checks if there are data files to upload, doesn't find any: A2 is still being written, and S1 is still being written because the survey is still open.
+* At 15 minutes, Beiwe checks if there are data files to upload, and doesn't find any: A2 is still being written, and S1 is still being written because the survey is still open.
 
 * At 18 minutes, the participant finishes and submits the survey, which closes survey timings file S1.  For some unrelated reason, the phone loses its WiFi connection.
 
