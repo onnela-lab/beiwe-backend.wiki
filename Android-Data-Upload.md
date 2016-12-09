@@ -4,8 +4,13 @@ The App Settings page for each study has two checkboxes titled "Create new data 
 
 *   **Create new data files frequency**: most of the passive data streams (GPS, accelerometer, power state, phone calls, text messages, Bluetooth, and the debug log) are written to open log files, and this setting controls how frequently the current log files are closed and new log files are created.
 
+    This setting was more important when Beiwe was first created, because back then, researchers would download the raw data files created by the phone, so this setting controlled the duration of the log files that the researchers saw.  But now that the backend repackages raw data files into hour-long chunks for researchers to download, this setting doesn't affect the data the researchers see.
+
+    It's probably best to set this to some value between 5 minutes (300s) and 1 hour (3600s).  Below 5 minutes, there would be so many files created that it may slow down the data upload.  Above 1 hour, the delay in uploading data starts to become significant, because data files only get uploaded after they're closed.
+
     This setting doesn't affect audio recordings, survey answers, or survey timings files, because those are created when the participant starts an audio recording or survey, and they're closed when a participant ends the audio recording or survey.  This setting also doesn't affect the WiFi log, because the WiFi logger just creates a new WiFi log file every time Beiwe runs a WiFi scan; so the separate setting "WiFi log frequency" controls how often new WiFi log files are created.
 
+* **Upload data files frequency** controls how often Beiwe tries to upload
 
 ## Allowing data upload over a cellular data plan
 
