@@ -1,4 +1,9 @@
-### Allowing data upload over a cellular data plan
+## File creation frequency and data upload frequency
+
+The App Settings page for each study has two checkboxes titled "Create new data files frequency" and "Upload data files frequency."
+
+
+## Allowing data upload over a cellular data plan
 
 On the App Settings page for each study, there's a checkbox titled "Allow data upload over a cellular data plan."
 
