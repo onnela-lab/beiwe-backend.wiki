@@ -1,12 +1,18 @@
 ## What parts of Beiwe support Markdown formatting?
 
-The Android app supports Markdown formatting in two places:
+#### Android
+
+The Beiwe Android app supports Markdown formatting in two places:
 
 * **The text of a survey question**, but not the answer choices (for radio button and checkbox questions).  If a researcher wants a survey to contain a long page of formatted informational text, the researcher can include an Informational Text question in the survey, and format that question's question text using Markdown.
 
 * **The voice recording prompt for an audio survey**.  However, voice recording prompts are currently limited to a single line.  We can change them to support multi-line prompts; this should be very easy.
 
-iOS does not currently (as of April, 2017) support Markdown.  If a researcher creates Markdown-formatted questions in the survey builder for a study that has both Android and iOS participants, the Android participants will see formatted text, while the iOS participants will probably see the raw text, i.e., the characters like '#', '_', '**', etc. that Markdown uses to denote formatting.
+The Android app doesn't currently (as of April, 2017) support Markdown formatting in other places that have customizable text, for example, the app's About Page or Consent Form.  It should be pretty easy to add Markdown formatting support to these other places as well, since we've already written the Android code necessary for this to work on survey questions.
+
+#### iOS
+
+The Beiwe iOS app does not currently (as of April, 2017) support Markdown.  If a researcher creates Markdown-formatted questions in the survey builder for a study that has both Android and iOS participants, the Android participants will see formatted text, while the iOS participants will probably see the raw text, i.e., the characters like '#', '_', '**', etc. that Markdown uses to denote formatting.
 
 ## What subset of Markdown is supported?
 
