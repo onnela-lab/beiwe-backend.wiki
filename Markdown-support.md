@@ -49,3 +49,11 @@ then a space.  Each item must also be followed by a double newline:
 
 • Item three
 ```
+#### Paragraph breaks:
+```
+You should always put two new lines between separate paragraphs.
+
+This is paragraph 2.
+
+This is paragraph 3.
+This will show as part of paragraph 3.
