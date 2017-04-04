@@ -17,7 +17,7 @@ __bold__ or **bold**
 ```
 #### Blockquotes:
 ```
-> Everything on the line beginning with this caret is indented as a block quote.
+> Everything on the line beginning with this caret is indented as a block quote, even if it's a really long line and it wraps around.
 ```
 #### Bulleted lists:
 ```
