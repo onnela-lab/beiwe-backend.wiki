@@ -1,14 +1,16 @@
 # What parts of Beiwe support Markdown formatting?
 
-The Android app uses the [AndDown library](https://github.com/commonsguy/cwac-anddown) and supports Markdown formatting in two places:
+The Android app supports Markdown formatting in two places:
 
-* **The text of a survey question**, but not the answer choices (for radio button and checkbox questions).  If a researcher wants a survey to contain a long page of formatted informational text, the researcher can include an Info Text Box question in the survey, and format that question's question text using Markdown.
+* **The text of a survey question**, but not the answer choices (for radio button and checkbox questions).  If a researcher wants a survey to contain a long page of formatted informational text, the researcher can include an Informational Text question in the survey, and format that question's question text using Markdown.
 
 * **The voice recording prompt for an audio survey**.  However, voice recording prompts are currently limited to a single line.  We can change them to support multi-line prompts; this should be very easy.
 
-iOS does not currently (as of April, 2017) support Markdown.  If a researcher creates survey questions 
+iOS does not currently (as of April, 2017) support Markdown.  If a researcher creates Markdown-formatted questions in the survey builder for a study that has both Android and iOS participants, the Android participants will see formatted text, while the iOS participants will probably see the raw text, i.e., the characters like '#', '_', '**', etc. that Markdown uses to denote formatting.
 
 # What subset of Markdown is supported?
+
+The Android app uses the [AndDown library](https://github.com/commonsguy/cwac-anddown).  Based on our testing, _the Android app does NOT support all formatting options in the [Markdown spec](http://daringfireball.net/projects/markdown/syntax)_, specifically nested lists, tables, and horizontal lines.  This is the subset of format options that the Android app supports:
 
 #### Headings: H1 is the biggest, and H6 is the smallest
 ```
