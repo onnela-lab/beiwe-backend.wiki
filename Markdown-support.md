@@ -21,7 +21,9 @@ __bold__ or **bold**
 ```
 #### Bulleted lists:
 ```
-You can bullet lists. Each list item must be preceded by the bullet character (Unicode 2022) and a space.  And each item must be followed by a double newline:
+You can create bullet lists. Each list item must be preceded by the bullet character
+(Unicode U+2022, which you can copy-paste from Microsoft Word's bullet lists) and
+then a space.  Each item must also be followed by a double newline:
 
 • Item one
 
