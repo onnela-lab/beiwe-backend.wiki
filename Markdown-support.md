@@ -10,7 +10,7 @@ iOS does not currently (as of April, 2017) support Markdown.  If a researcher cr
 
 # What subset of Markdown is supported?
 
-The Android app uses the [AndDown library](https://github.com/commonsguy/cwac-anddown).  Based on our testing, _the Android app does NOT support all formatting options in the [Markdown spec](http://daringfireball.net/projects/markdown/syntax)_, specifically nested lists, tables, and horizontal lines.  This is the subset of format options that the Android app supports:
+The Android app uses the [AndDown library](https://github.com/commonsguy/cwac-anddown).  Based on our testing, _the Android app does NOT support all formatting options in the [Markdown spec](http://daringfireball.net/projects/markdown/syntax)_; specifically, it does not support nested lists, tables, and horizontal lines.  This is the subset of format options that the Android app supports:
 
 #### Headings: H1 is the biggest, and H6 is the smallest
 ```
