@@ -19,3 +19,13 @@ __bold__ or **bold**
 ```
 > Everything on the line beginning with this caret is indented as a block quote.
 ```
+#### Bulleted lists:
+```
+You can bullet lists. Each list item must be preceded by the bullet character (Unicode 2022) and a space.  And each item must be followed by a double newline:
+
+• Item one
+
+• Item two
+
+• Item three
+```
