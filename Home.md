@@ -5,3 +5,5 @@
 [Data Processing Details](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Processing-Details)
 
 [Scalability Notes](https://github.com/onnela-lab/beiwe-backend/wiki/Scalability)
+
+[Markdown Support](https://github.com/onnela-lab/beiwe-backend/wiki/Markdown-support)
