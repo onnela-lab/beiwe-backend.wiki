@@ -7,3 +7,5 @@
 [Scalability Notes](https://github.com/onnela-lab/beiwe-backend/wiki/Scalability)
 
 [Markdown Support](https://github.com/onnela-lab/beiwe-backend/wiki/Markdown-support)
+
+[Survey Scheduling Enhancements & Push Notifications Spec](https://github.com/onnela-lab/beiwe-backend/wiki/Survey-Scheduling-Enhancements-&-Push-Notifications-Spec)
