@@ -1,5 +1,3 @@
-### Why we're doing this
-
 ### Architecture plan
 
 ### What schedules we'll support
@@ -9,12 +7,18 @@
 * **Date ranges** on weekly recurring surveys: only allow a weekly recurring survey to be asked during a particular date range.  For example, a Monday/Wednesday/Friday schedule ["Mondays at 9:45am", "Wednesdays at 9:45am", "Fridays at 9:45am"] that only runs between May 5, 2017 and May 15, 2017 (inclusive), or between day 15 and day 25 after enrollment.  Outside of that range, the survey doesn't get asked.  For example, since May 5, 2017 is a Friday, this survey won't appear on Wednesday, May 3, but it will appear on Friday, May 5.
 * **The ability to combine all of the above.** For example, one survey could send at 7:35pm on Thursdays between days 45 and 90 of the study, and also at 9:15pm on May 26th, 2017.
 
+### Ensuring compatibility with older app versions
+
+All studies that are on the server *before* the push notification architecture change is rolled out will be considered "old style" (current architecture: survey scheduling logic happens on the phone).  All studies created *after* the push notification architecture change is rolled out will be considered "new style" (survey scheduling logic is on the server, with push notifications sent to the app).
+
+Nothing will change for old style studies: their surveys will continue to operate as usual, and researchers will be able to add or edit surveys to the old style studies, and those surveys will continue to use the old style survey JSON spec.  Participants also need to be able to use *new* versions of the Beiwe iOS and Android apps in an *old* style study.  So the new versions of the iOS and Android apps must support both old style and new style surveys.
+
+To enroll in a new style study, a participant must have a new version of the Android or iOS app; at registration, the app must upload a push notification token along with the username and registration password.
+
 ### Handling time zones
 
 **Each study would have a single, editable, study-wide time zone**.  For example, lets say "Study 1" (which has a daily 6pm survey) is with a research collaborator in Chicago, so the researchers set Study 1's time zone to "US/Central".  The Beiwe server would assume that all participants enrolled in "Study 1" were on Central time, and would send notifications to all participants at 6pm Central (automatically adjusted for Daylight Savings Time).  If one of the participants traveled to Los Angeles, Beiwe wouldn't know that the participant's time zone had changed, so that participant would continue receiving survey notifications on Chicago time, i.e., 4pm Los Angeles time.
 
 (This is our proposal for a simple and straightforward implementation; if it's important to be more sensitive to time zone changes, let me know, and we'll see what we can do.)
-
-### Ensuring compatibility with older app versions
 
 ### What the app will have to do
