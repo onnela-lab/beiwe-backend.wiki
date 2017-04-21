@@ -11,9 +11,17 @@
 
 All studies that are on the server *before* the push notification architecture change is rolled out will be considered "old style" (current architecture: survey scheduling logic happens on the phone).  All studies created *after* the push notification architecture change is rolled out will be considered "new style" (survey scheduling logic is on the server, with push notifications sent to the app).
 
-Nothing will change for old style studies: their surveys will continue to operate as usual, and researchers will be able to add or edit surveys to the old style studies, and those surveys will continue to use the old style survey JSON spec.  Participants also need to be able to use *new* versions of the Beiwe iOS and Android apps in an *old* style study.  So the new versions of the iOS and Android apps must support both old style and new style surveys.
+Nothing will change for old style studies: their surveys will continue to operate as usual, and researchers will be able to add/edit/delete surveys on the old style studies, and those surveys will continue to use the old style survey JSON spec.  Participants also need to be able to use *new* versions of the Beiwe iOS and Android apps in an *old* style study.  So the new versions of the iOS and Android apps must support both old style and new style surveys.  When a new style phone 
 
 To enroll in a new style study, a participant must have a new version of the Android or iOS app; at registration, the app must upload a push notification token along with the username and registration password.
+
+At registration, the server will send the app a variable that says whether the study is new style or old style.  Here's a summary of how compatibility will work:
+
+|  | Old study on server | New study on server |
+| ------------- |-------------|------|
+| **Old app version** | Works: nothing needs changing | Won't work (app can't upload push notification token, so server won't allow it to register) |
+| **New app version** (app uploads push notification token at registration) | Works: at registration, app sees that study is old-style, and app reverts to old-style (downloading survey JSON files and running survey scheduling logic on the phone) | Works |
+
 
 ### Handling time zones
 
