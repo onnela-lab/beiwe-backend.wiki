@@ -1,5 +1,17 @@
 ### Architecture plan
 
+**We're changing the architecture so that survey scheduling logic will run on the server (not on the phone), and the server will send a push notification to the app when it's time for the app to display a survey notification.**
+
+* This change is to be effective for both regular surveys and audio (voice recording) surveys.
+
+* At registration, the app will upload a unique push notification token (along with the username and registration password that it already uploads).
+
+* The server will run scheduling logic and determine when it's time to send a survey to each participant.  When it's time for a participant to take a survey, the server will use that participant's unique push notification token to send the participant's app a push notification.
+
+* When the app receives the push notification, it will display a notification in the 
+
+* These push notifications
+
 ### What schedules we'll support
 * **Weekly recurring** surveys (what we currently support): schedule a survey for a certain time on a certain weekday, and the survey gets asked at that time every week.  You can add as many of these as you like to a single survey, for example: ["Mondays at 1:23pm", "Mondays at 6:15pm", "Tuesdays at 1:23pm",...]
 * **Relative and absolute dates**: all dates can be either absolute dates (e.g. "May 1, 2017") or dates relative to the date that the participant registered their phone in that study (e.g. "25 days after registration").
