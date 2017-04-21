@@ -4,8 +4,16 @@
 
 ### What schedules we'll support
 * **Weekly recurring** surveys (what we currently support): schedule a survey for a certain time on a certain weekday, and the survey gets asked at that time every week.  You can add as many of these as you like to a single survey, for example: ["Mondays at 1:23pm", "Mondays at 6:15pm", "Tuesdays at 1:23pm",...]
-* **Specific-time** surveys: schedule a survey for a certain time and a certain date.  You'll be able to add as many of these as you like to a single survey, for example: ["May 1, 2017, 5:16pm", "May 3, 2017, 5:16pm", "May 5, 2017, 5:16pm",...]
-* 
+* **Relative and absolute dates**: all dates can be either absolute dates (e.g. "May 1, 2017") or dates relative to the date that the participant registered their phone in that study (e.g. "25 days after registration").
+* **Specific-time** surveys: schedule a survey for a certain time (precision of one minute) and a certain date.  You'll be able to add as many of these as you like to a single survey, for example: ["May 1, 2017, 5:16pm", "May 3, 2017, 5:16pm", "May 5, 2017, 5:16pm",...] or ["Day 21, 5:16pm", "Day 23, 5:16pm",...]
+* **Date ranges** on weekly recurring surveys: only allow a weekly recurring survey to be asked during a particular date range.  For example, a Monday/Wednesday/Friday schedule ["Mondays at 9:45am", "Wednesdays at 9:45am", "Fridays at 9:45am"] that only runs between May 5, 2017 and May 15, 2017 (inclusive), or between day 15 and day 25 after enrollment.  Outside of that range, the survey doesn't get asked.  For example, since May 5, 2017 is a Friday, this survey won't appear on Wednesday, May 3, but it will appear on Friday, May 5.
+* **The ability to combine all of the above.** For example, you could have 
+
+### Handling time zones
+
+Each study would have a single, editable, study-wide time zone.  For example, lets say "Study 1" (which has a daily 6pm survey) is with a research collaborator in Chicago, so the researchers set Study 1's time zone to "US/Central".  The Beiwe server would assume that all participants enrolled in "Study 1" were on Central time, and would send notifications to all participants at 6pm Central (automatically adjusted for Daylight Savings Time).  If one of the participants traveled to Los Angeles, Beiwe wouldn't know that the participant's time zone had changed, so that participant would continue receiving survey notifications on Chicago time, i.e., 4pm Los Angeles time.
+
+(This is our proposal for a simple and straightforward implementation; if it's important to be more sensitive to time zone changes, let me know, and we'll see what we can do.)
 
 ### Ensuring compatibility with older app versions
 
