@@ -2,15 +2,19 @@
 
 **We're changing the architecture so that survey scheduling logic will run on the server (not on the phone), and the server will send a push notification to the app when it's time for the app to display a survey notification.**
 
-* This change is to be effective for both regular surveys and audio (voice recording) surveys.
+* This change is to be effective for **both regular surveys and audio (voice recording) surveys.**
 
-* At registration, the app will upload a unique push notification token (along with the username and registration password that it already uploads).
+* **At registration, the app will upload a unique push notification token** (along with the username and registration password that it already uploads).
 
-* The server will run scheduling logic and determine when it's time to send a survey to each participant.  When it's time for a participant to take a survey, the server will use that participant's unique push notification token to send the participant's app a push notification.
+* **The server will run scheduling logic** and determine when it's time to send a survey to each participant.  When it's time for a participant to take a survey, the server will use that participant's unique push notification token to **send the participant's app a push notification**.
 
-* When the app receives the push notification, it will display a notification in the 
+* When the app receives the push notification, it will **display a notification icon** that looks the same as the old local notification icons.
 
-* These push notifications
+* The old architecture has the app store the survey questions JSON spec on the phone, and on some frequency check for updates to the question set.  **The new architecture will have the app ask for a new survey question JSON spec for each survey**.  The app should request the survey question JSON spec from the server as soon as possible after receiving the push notification.  There are two reasons for having a new survey question JSON spec for each survey:
+  * This gives us confidence that the most up-to-date survey was actually delivered to the participant
+  * This enables future architectural changes like sending different surveys based on the answers to previous surveys
+
+* These push notifications and the subsequent request for the survey JSON spec **will work over mobile data as well as over WiFi**.  A push notifications is a negligibly small packet of data, and a JSON survey file is about 1 kilobyte; this should consume at most a small fraction of a megabyte of data per month.
 
 ## What schedules we'll support
 * **Weekly recurring** surveys (what we currently support): schedule a survey for a certain time on a certain weekday, and the survey gets asked at that time every week.  You can add as many of these as you like to a single survey, for example: ["Mondays at 1:23pm", "Mondays at 6:15pm", "Tuesdays at 1:23pm",...]
