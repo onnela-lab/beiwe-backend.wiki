@@ -14,7 +14,27 @@
   * This gives us confidence that the most up-to-date survey was actually delivered to the participant
   * This enables future architectural changes like sending different surveys based on the answers to previous surveys
 
-* These push notifications and the subsequent request for the survey JSON spec **will work over mobile data as well as over WiFi**.  A push notifications is a negligibly small packet of data, and a JSON survey file is about 1 kilobyte; this should consume at most a small fraction of a megabyte of data per month.
+* These push notifications and the subsequent request for the survey questions JSON spec **will work over mobile data as well as over WiFi**.  A push notifications is a negligibly small packet of data, and a JSON survey file is about 1 kilobyte; this should consume at most a small fraction of a megabyte of data per month.
+
+* **Each study will be marked as either old** (existing architecture: survey scheduling logic runs on the phone) **or new** (survey scheduling logic runs on the server, which sends push notifications).  At registration (in the server's response to the `/register_user` or `/register_user/ios/` call), the server will tell the app whether the app is registered on a new study or an old study.  If the app is registered on a new study, it'll use the architecture described; if it's on an old study, it'll use the old survey scheduling architecture.
+
+* **The only change to the survey questions JSON spec will be the removal of the `timings` attribute**.  The current survey questions JSON spec looks like this:
+```
+{
+   'content': [],
+   'settings': {},
+   'survey_type': 'tracking_survey'|'audio_survey',
+   'timings': []
+}
+```
+The new survey questions JSON spec will look like this:
+```
+{
+   'content': [],
+   'settings': {},
+   'survey_type': 'tracking_survey'|'audio_survey'
+}
+```
 
 ## What schedules we'll support
 * **Weekly recurring** surveys (what we currently support): schedule a survey for a certain time on a certain weekday, and the survey gets asked at that time every week.  You can add as many of these as you like to a single survey, for example: ["Mondays at 1:23pm", "Mondays at 6:15pm", "Tuesdays at 1:23pm",...]
@@ -27,7 +47,7 @@
 
 All studies that are on the server *before* the push notification architecture change is rolled out will be considered "old style" (current architecture: survey scheduling logic happens on the phone).  All studies created *after* the push notification architecture change is rolled out will be considered "new style" (survey scheduling logic is on the server, with push notifications sent to the app).
 
-Nothing will change for old studies: their surveys will continue to operate as usual, researchers will be able to add/edit/delete surveys on the old studies, and those surveys will continue to use the old survey JSON spec.  Participants also need to be able to use *new* versions of the Beiwe iOS and Android apps in an *old* study.  So the new versions of the iOS and Android apps must support both old and new surveys, and at registration, figure out which type of study it's in and determine which style of survey to use.
+Nothing will change for old studies: their surveys will continue to operate as usual, researchers will be able to add/edit/delete surveys on the old studies, and those surveys will continue to use the old survey JSON spec.  Participants also need to be able to use *new* versions of the Beiwe iOS and Android apps in an *old* study.  So the new versions of the iOS and Android apps must support both old and new surveys, and at registration, figure out which type of study they're in and determine which style of survey to use.
 
 To enroll in a new study, a participant must have a new version of the Android or iOS app; at registration, the app must upload a push notification token along with the username and registration password.
 
@@ -38,11 +58,23 @@ At registration, the server will send the app a variable that says whether the s
 | **Old app version** | Works: nothing needs changing | Won't work (app can't upload push notification token, so server won't allow it to register) |
 | **New app version** (app uploads push notification token at registration) | Works: at registration, app sees that study is old-style, and app reverts to old-style (downloading survey JSON files and running survey scheduling logic on the phone) | Works |
 
+When all old-architecture real studies (not counting the test studies) have finished, we can remove this compatibility code from the apps and just assume that participants will no longer register their phones in an old study.
 
 ## Handling time zones
 
-**Each study would have a single, editable, study-wide time zone**.  For example, lets say "Study 1" (which has a daily 6pm survey) is with a research collaborator in Chicago, so the researchers set Study 1's time zone to "US/Central".  The Beiwe server would assume that all participants enrolled in "Study 1" were on Central time, and would send notifications to all participants at 6pm Central (automatically adjusted for Daylight Savings Time).  If one of the participants traveled to Los Angeles, Beiwe wouldn't know that the participant's time zone had changed, so that participant would continue receiving survey notifications on Chicago time, i.e., 4pm Los Angeles time.
+**Each study would have a single, editable, study-wide time zone**.  For example, lets say "Study 42" (which has a daily 6pm survey) is with a research collaborator in Chicago, so the researchers set Study 42's time zone to "US/Central".  The Beiwe server would assume that all participants enrolled in "Study 42" were on Central time, and would send notifications to all participants at 6pm Central (automatically adjusted for Daylight Savings Time).  If one of the participants traveled to Los Angeles, Beiwe wouldn't know that the participant's time zone had changed, so that participant would continue receiving survey notifications on Chicago time, i.e., 4pm Los Angeles time.
 
 (This is our proposal for a simple and straightforward implementation; if it's important to be more sensitive to time zone changes, let me know, and we'll see what we can do.)
 
 ## What the app will have to do
+
+* Generate a push notification token and submit it at registration
+
+* At registration, detect whether it's on an old or new study, and which version of the survey scheduling architecture to enable as a result
+
+* If it's registered in a new study, receive push notifications from the server, and when it receives a notification:
+  * Display a survey icon in the notifications bar
+  * Request the survey questions JSON spec from the server
+  * Store the survey questions JSON spec until the participant takes and submits that survey
+
+* If it's registered in an old study, use the old architecture, i.e., run all the scheduling logic on the phone, use timers and local notifications, and periodically ask the server for updated survey JSON.
