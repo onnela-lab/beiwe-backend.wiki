@@ -78,3 +78,7 @@ When all old-architecture real studies (not counting the test studies) have fini
   * Store the survey questions JSON spec until the participant takes and submits that survey
 
 * If it's registered in an old study, use the old architecture, i.e., run all the scheduling logic on the phone, use timers and local notifications, and periodically ask the server for updated survey JSON.
+
+* * *
+
+Also see: [Additional AURORA Group Requirements](https://github.com/onnela-lab/beiwe-backend/wiki/%5BDevelopers%5D-Additional-AURORA-Requirements)
