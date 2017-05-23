@@ -62,9 +62,19 @@ When all old-architecture real studies (not counting the test studies) have fini
 
 ## Handling time zones
 
-**Each study would have a single, editable, study-wide time zone**.  For example, lets say "Study 42" (which has a daily 6pm survey) is with a research collaborator in Chicago, so the researchers set Study 42's time zone to "US/Central".  The Beiwe server would assume that all participants enrolled in "Study 42" were on Central time, and would send notifications to all participants at 6pm Central (automatically adjusted for Daylight Savings Time).  If one of the participants traveled to Los Angeles, Beiwe wouldn't know that the participant's time zone had changed, so that participant would continue receiving survey notifications on Chicago time, i.e., 4pm Los Angeles time.
+The Aurora study is taking place in different time zones within the US.  We'll assume that the participant's time zone stays the same for the duration of the study; even if someone moves or travels, they'll still get notifications based on the time zone their phone was in when they registered the app.
 
-(This is our proposal for a simple and straightforward implementation; if it's important to be more sensitive to time zone changes, let me know, and we'll see what we can do.)
+At registration (when the Android app calls the `/register_user` API endpoint, or the iOS app calls `/register_user/ios`), along with all the other data in that request (username, password, etc.), the app will submit the name of the time zone it's in, with the key `timezone`.  The time zone name will be based on the tz database format.  The time zones we care about supporting are:
+
+`America/New_York`
+`America/Chicago`
+`America/Denver`
+`America/Phoenix`
+`America/Los_Angeles`
+`America/Anchorage`
+`Pacific/Honolulu`
+
+If the app can't detect its own time zone, it can upload "null" or "none" or whatever; if the server can't parse it as a valid time zone, it'll default that participant to `America/New_York`.
 
 ## What the app will have to do
 
