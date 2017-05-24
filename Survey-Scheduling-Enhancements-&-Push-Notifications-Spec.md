@@ -64,7 +64,7 @@ When all old-architecture real studies (not counting the test studies) have fini
 
 The Aurora study is taking place in different time zones within the US.  We'll assume that the participant's time zone stays the same for the duration of the study; even if someone moves or travels, they'll still get notifications based on the time zone their phone was in when they registered the app.
 
-At registration (when the Android app calls the `/register_user` API endpoint, or the iOS app calls `/register_user/ios`), along with all the other data in that request (username, password, etc.), the app will submit the name of the time zone it's in, with the key `timezone`.  The time zone name will be based on the tz database format.  The time zones we care about supporting are:
+At registration (when the Android app calls the `/register_user` API endpoint, or the iOS app calls `/register_user/ios`), along with all the other data in that request (username, password, etc.), the app will submit the name of the time zone it's in, with the key `timezone`.  The time zone name will be based on the [tz database format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).  The time zones we care about supporting are:
 
 `America/New_York`
 `America/Chicago`
