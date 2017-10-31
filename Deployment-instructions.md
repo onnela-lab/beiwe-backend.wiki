@@ -23,7 +23,9 @@
 1. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
 2. In the left sidebar, under "Network & Security", click "Key Pairs"
 3. Click the "Create Key Pair" button, give it a name of your choice, and click "Create".  Your browser should automatically download the private key as a .PEM file.
-4. Store the private key in an appropriate location on your local computer; on a Linux or MacOS machine, a good default location is `~/.ssh/`
+4. Store the private key in an appropriate location on your local computer; on a Linux or MacOS machine, a good default location is the `~/.ssh/` directory.
+5. If you're on Linux, `chmod 600` the private key.
+
 
 ### Create a Sentry account
 *Beiwe needs to be linked to a Sentry.io account to monitor errors and stack traces.*
@@ -41,9 +43,11 @@
     "AWS_SECRET_ACCESS_KEY" : ""   # Replace this value with your IAM "Secret access key"
     ```
 3. Copy the file `global_configuration.example.json` to create a new file called `global_configuration.example.json`.  Open the new `global_configuration.json` file and fill in the appropriate values from earlier steps.  You'll need to know:
-    * The name and local filepath of the deployment key you generated above
-    * Your Virtual Private Cloud (VPC) ID.  When you select an AWS region, AWS automatically creates one VPC for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
-    * AWS's abbreviation for the region you're using.
+    * `DEPLOYMENT_KEY_NAME`: The name of the deployment key you generated above (don't include the ".pem" filename extention).
+    * `DEPLOYMENT_KEY_FILE_PATH` The absolute filepath (including the filename and ".pem" extension) for where the deployment key is stored on your local computer.  If you're deciding where to store it, a good default location on Linux and MacOS systems is the `~/.ssh/` directory.
+    * `VPC_ID`: when you select an AWS region, AWS automatically creates one Virtual Private Cloud (VPC) for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
+    * `AWS_REGION` is Amazon's lowercase, hyphenated name for the region you're using.  For example, if your region is "US East (Ohio)", this value should be `us-east-2`; if your region is "Asia Pacific (Sydney)", this value should be `ap-southeast-2`.  You can look up the lowercase, hyphenated names here: http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region
+    * System 
     ```
     "DEPLOYMENT_KEY_NAME": "",      # (don't include the ".pem" filename extension)
     "DEPLOYMENT_KEY_FILE_PATH": "", # Absolute filepath for where the deployment key is
