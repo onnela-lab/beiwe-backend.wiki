@@ -1,7 +1,5 @@
 ### Set up an IAM user with sufficient permissions
-*Before you can do anything in the AWS Command-Line Interface (CLI), you need to use the AWS web interface to create an Identity and Access Management (IAM) user with the `AdministratorAccess` policy attached.*
-
-Here's how to do that:
+*Before you can do anything in the AWS Command-Line Interface (CLI), you need to use the AWS web interface to create an Identity and Access Management (IAM) user with the `AdministratorAccess` policy attached.  Here's how to do that:*
 1. Log in to the AWS web GUI (https://signin.aws.amazon.com/console)
 2. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
 3. Click "Create individual IAM users" > "Manage Users"
@@ -13,16 +11,14 @@ Here's how to do that:
 9. Download or copy the generated credentials ("User", "Access key ID", and "Secret access key") and save them; you will need them in a later step!
 
 ### Generate a deployment key
-*You need a deployment key so that you can SSH from your local machine into the AWS servers you're setting up.*
-
-Here's how to generate one:
+*You need a deployment key so that you can SSH from your local machine into the AWS servers you're setting up.  Here's how to generate one:*
 1. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
 2. In the left sidebar, under "Network & Security", click "Key Pairs"
 3. Click the "Create Key Pair" button, give it a name of your choice, and click "Create".  Your browser should automatically download the private key as a .PEM file.
 
+### More steps
 * Fill in correct values in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/aws_credentials.example.json and https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/global_configuration.example.json
 
-### More steps
 * cd into cluster_management
 * pip install requirements.txt
 * Run python launch_script -help-setup-new-environment
