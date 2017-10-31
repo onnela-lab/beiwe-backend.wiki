@@ -16,6 +16,14 @@
 2. In the left sidebar, under "Network & Security", click "Key Pairs"
 3. Click the "Create Key Pair" button, give it a name of your choice, and click "Create".  Your browser should automatically download the private key as a .PEM file.
 
+### Create a Sentry account
+*Beiwe needs to be linked to a Sentry.io account for monitoring errors and stack traces.*
+1. Create an account on [Sentry.io](https://sentry.io/).  You can use the free tier; the primary limitation of that tier is that it only lets you create one login account.
+2. Create a project
+3. Once you have created or selected a project, click "Project Settings" in the top right corner, then in the left side menu, under "Data", click "Client Keys (DSN)".
+4. Save these values ("DSN", "DSN (Public)", and "CSP Endpoint")- you'll need them in a later step.
+5. You'll paste them into one of those two files that got created first.  You can actually provide the same Sentry endpoint for all four variables.
+
 ### More steps
 * Fill in correct values in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/aws_credentials.example.json and https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/global_configuration.example.json
 
@@ -23,7 +31,7 @@
 * pip install requirements.txt
 * Run python launch_script -help-setup-new-environment
 * That creates two files in cluster_management/environment_configuration; those have default settings in them for server types, etc.; you can open those and change the defaults
-* Go create a Sentry account, grab the DSNs, and paste them into one of those two files that got created.  You can actually provide the same Sentry endpoint for all four variables.
+* 
 * You also need the domain of your server; you've gotta paste that into one of those two auto-generated files.
 
 * Call the remaining three commands in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/launch_script.py ; these are '-create-environment', '-create-manager', '-create-worker'.  This automatically generates 2 or 3 more files.
