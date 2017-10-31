@@ -1,5 +1,7 @@
 ### Create an Amazon Web Services (AWS) account
 1. Go to https://aws.amazon.com and click "Create an AWS account"
+2. Choose an AWS region that offers the services you need (comparison table: https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/), is relatively close to the patients in your studies, and is relatively cheap.
+3. You'll need to grab your "AWS Region" and your "VPC ID".
 
 ### Obtain a domain name
 *You'll need to run your Beiwe deployment at a domain name; you can either buy one (like example.com) or obtain one from your organization (e.g., beiwe.myresearchcenter.myuniversity.edu).*
@@ -21,6 +23,7 @@
 1. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
 2. In the left sidebar, under "Network & Security", click "Key Pairs"
 3. Click the "Create Key Pair" button, give it a name of your choice, and click "Create".  Your browser should automatically download the private key as a .PEM file.
+4. Store the private key in an appropriate location on your local computer; on a Linux or MacOS machine, a good default location is `~/.ssh/`
 
 ### Create a Sentry account
 *Beiwe needs to be linked to a Sentry.io account to monitor errors and stack traces.*
@@ -31,14 +34,23 @@
 5. You'll paste them into one of those two files that got created first.  You can actually provide the same Sentry endpoint for all four variables.
 
 ### Configure your application
-1. In the `beiwe-backend` repository, open the `cluster-management/general_configuration` directory.
+1. `git clone` the `beiwe-backend` repository to your local computer, and navigate to its `cluster-management/general_configuration` directory.
 2. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the relevant values from the IAM user you created in the step above.
     ```
     "AWS_ACCESS_KEY_ID" : "",      # Replace this value with your IAM "Access key ID"
     "AWS_SECRET_ACCESS_KEY" : ""   # Replace this value with your IAM "Secret access key"
     ```
-
-2. Fill in correct values in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/aws_credentials.example.json and https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/global_configuration.example.json
+3. Copy the file `global_configuration.example.json` to create a new file called `global_configuration.example.json`.  Open the new `global_configuration.json` file and fill in the appropriate values from earlier steps.  You'll need to know:
+    * The name and local filepath of the deployment key you generated above
+    * Your Virtual Private Cloud (VPC) ID.  When you select an AWS region, AWS automatically creates one VPC for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
+    * AWS's abbreviation for the region you're using.
+    ```
+    "DEPLOYMENT_KEY_NAME": "",      # (don't include the ".pem" filename extension)
+    "DEPLOYMENT_KEY_FILE_PATH": "", # Absolute filepath for where the deployment key is
+                                    # stored on your local computer
+    "VPC_ID": "",                   # 
+    "AWS_REGION": "something like us-east-2",
+    "SYSTEM_ADMINISTRATOR_EMAIL": "example@example.com"
 
 * cd into cluster_management
 * pip install requirements.txt
