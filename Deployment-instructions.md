@@ -34,8 +34,8 @@
 1. In the `beiwe-backend` repository, open the `cluster-management/general_configuration` directory.
 2. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the relevant values from the IAM user you created in the step above.
     ```
-    "AWS_ACCESS_KEY_ID" : "",    # Replace this value with your IAM "Access key ID"
-    "AWS_SECRET_ACCESS_KEY" : "" # Replace this value with your IAM "Secret access key"
+    "AWS_ACCESS_KEY_ID" : "",      # Replace this value with your IAM "Access key ID"
+    "AWS_SECRET_ACCESS_KEY" : ""   # Replace this value with your IAM "Secret access key"
     ```
 
 2. Fill in correct values in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/aws_credentials.example.json and https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/global_configuration.example.json
