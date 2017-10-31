@@ -92,3 +92,4 @@ These instructions assume that you have a local computer running Linux, MacOS, o
     * [Using the EB CLI with Git](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-cli-git.html)
     * [Configure the EB CLI](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-configuration.html)
     * [Managing Elastic Beanstalk Environments with the EB CLI](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-getting-started.html)
+6. Note: in order to run EB CLI commands like `eb deploy`, you should be in the root directory of the repo (*not* in the `cluster_management/` directory.  You need to be in a directory that contains the `.ebextensions/` and `.elasticbeanstalk/` directories.
