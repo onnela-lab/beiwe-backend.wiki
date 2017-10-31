@@ -25,3 +25,5 @@ Here's how you do that:
 * You also need the domain of your server; you've gotta paste that into one of those two auto-generated files.
 
 * Call the remaining three commands in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/launch_script.py ; these are '-create-environment', '-create-manager', '-create-worker'.  This automatically generates 2 or 3 more files.
+
+* Set up EB CLI, configure the repo's EB config YAML file, and run `eb deploy`
