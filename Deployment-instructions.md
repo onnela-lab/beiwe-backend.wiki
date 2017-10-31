@@ -23,3 +23,5 @@ Here's how you do that:
 * That creates two files in cluster_management/environment_configuration; those have default settings in them for server types, etc.; you can open those and change the defaults
 * Go create a Sentry account, grab the DSNs, and paste them into one of those two files that got created.  You can actually provide the same Sentry endpoint for all four variables.
 * You also need the domain of your server; you've gotta paste that into one of those two auto-generated files.
+
+* Call the remaining three commands in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/launch_script.py ; these are '-create-environment', '-create-manager', '-create-worker'
