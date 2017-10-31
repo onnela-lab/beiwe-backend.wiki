@@ -1,8 +1,12 @@
-### Set up an IAM user
-Before you can do anything in the AWS Command-Line Interface (CLI), you need to use the AWS web interface to create an IAM user with `AdministratorAccess` permission.  Here's how you do that:
+### Set up an IAM user with sufficient permissions
+*Before you can do anything in the AWS Command-Line Interface (CLI), you need to use the AWS web interface to create an Identity and Access Management (IAM) user with the `AdministratorAccess` policy attached.*
+
+Here's how you do that:
 1. Log in to the AWS web GUI (https://signin.aws.amazon.com/console)
 2. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
 3. Click "Create individual IAM users" > "Manage Users"
 4. Click "Add User"
-
-"IAM and Access Management", create an IAM user, click "Attach existing policy", and add the `AdministratorAccess` permission.
+5. Fill in "User name" with a value of your choice, and save this for later
+6. Under "Access type", select "Programmatic access", and click "Next"
+7. On the next screen, click "Attach existing policies directly", and check the box next to "AdministratorAccess"
+8. Click "Next" and continue to finish creating the user
