@@ -11,7 +11,7 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 ### Set up an IAM user with sufficient permissions
 *Before you can do anything in the AWS Command-Line Interface (CLI), you need to use the AWS web interface to create an Identity and Access Management (IAM) user with the `AdministratorAccess` policy attached.  Here's how to do that:*
 1. Log in to the AWS web GUI (https://signin.aws.amazon.com/console)
-2. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
+2. Go to "Services" > "Security, Identity, & Compliance" > "IAM"
 3. Click "Create individual IAM users" > "Manage Users"
 4. Click "Add User"
 5. Fill in "User name" with a value of your choice
@@ -22,7 +22,7 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 
 ### Generate a deployment key
 *You need a deployment key so that you can SSH from your local machine into the AWS servers you're setting up.  Here's how to generate one:*
-1. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
+1. Go to "Services" > "Compute" > "EC2"
 2. In the left sidebar, under "Network & Security", click "Key Pairs"
 3. Click the "Create Key Pair" button, give it a name of your choice, and click "Create".  Your browser should automatically download the private key as a .PEM file.
 4. Store the private key in an appropriate location on your local computer; on a Linux or MacOS machine, a good default location is the `~/.ssh/` directory.
