@@ -17,6 +17,28 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 5. Fill in "User name" with a value of your choice
 6. Under "Access type", select "Programmatic access", and click "Next"
 7. On the next screen, click "Attach existing policies directly", and check the box next to "AdministratorAccess"
+8. Add this JSON policy:
+    ```
+    {
+       "Version": "2012-10-17",
+       "Statement": [
+           {
+               "Effect": "Allow",
+               "Action": [
+                   "autoscaling:*",
+                   "cloudwatch:*",
+                   "ec2:*",
+                   "elasticloadbalancing:*",
+                   "elasticbeanstalk:*",
+                   "iam:*",
+                   "rds:*",
+                   "s3:*"
+               ],
+               "Resource": "*"
+           }
+       ]
+   }
+   ```
 8. Click "Next", then review, and click "Create User"
 9. Download or copy the generated credentials ("User", "Access key ID", and "Secret access key") and save them; you will need them in a later step!
 
