@@ -50,16 +50,16 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 4. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
     ```
     $ pip install -r launch_requirements.txt
-    $ python launch_script -help-setup-new-environment
+    $ python launch_script.py -help-setup-new-environment
     ```
     That creates two more files in cluster_management/environment_configuration; those have default settings in them for server types, etc.; you can open those and change the defaults
     * You need to paste your domain name into one of those two auto-generated files.
 
 5. Call the remaining three commands in `cluster_management/launch_script.py`:
     ```
-    $ python launch_script -create-environment
-    $ python launch_script -create-manager
-    $ python launch_script -create-worker
+    $ python launch_script.py -create-environment
+    $ python launch_script.py -create-manager
+    $ python launch_script.py -create-worker
     ```
     This automatically generates 2 or 3 more files.
 
