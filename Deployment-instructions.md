@@ -66,6 +66,7 @@ These instructions assume that you have a local computer running Linux, MacOS, o
     $ python launch_script -create-environment
     $ python launch_script -create-manager
     $ python launch_script -create-worker
+    ```
     This automatically generates 2 or 3 more files.
 
 5. Set up EB CLI, configure the repo's EB config YAML file, and run `eb deploy`
