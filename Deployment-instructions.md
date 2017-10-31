@@ -56,7 +56,7 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 5. In the directory `cluster_management/environment_configuration`, edit both files:
     * In the file `[YOUR-ENV-NAME]_beiwe_environment_variables.json`:
         * `SENTRY_JAVASCRIPT_DSN`: this should be a `DSN (Public)` value from your Sentry.io account.
-        * `SENTRY_ANDROID_DSN`, `SENTRY_ELASTIC_BEANSTALK_DSN`, `SENTRY_DATA_PROCESSING_DSN`: these should all be non-public `DSN` values from your Sentry.io account.  A DSN identifies which Sentry project errors get submitted to.  If you want to Android errors, Elastic Beanstalk errors, and Data Processing errors all lumped together in the same project, you can provide the same DSN for each of those.  If you want the errors grouped in different projects, you can create different projects and give them different DSNs.
+        * `SENTRY_ANDROID_DSN`, `SENTRY_ELASTIC_BEANSTALK_DSN`, `SENTRY_DATA_PROCESSING_DSN`: these should all be non-public `DSN` values from your Sentry.io account.  A DSN identifies which Sentry project errors get submitted to.  If you want Android errors, Elastic Beanstalk errors, and Data Processing errors all lumped together in the same project, you can provide the same DSN for each of those.  If you want the errors grouped in different projects, you can give each one a DSN for a different Sentry project.
         * `DOMAIN`: this is 
 ; those have default settings in them for server types, etc.; you can open those and change the defaults
     * You need to paste your domain name into one of those two auto-generated files.
