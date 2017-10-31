@@ -1,3 +1,9 @@
+### Create an Amazon Web Services (AWS) account
+1. Go to https://aws.amazon.com and click "Create an AWS account"
+
+### Obtain a domain name
+*You'll need to run your Beiwe deployment at a domain name; you can either buy one (like example.com) or obtain one from your organization (e.g., beiwe.myresearchcenter.myuniversity.edu).*
+
 ### Set up an IAM user with sufficient permissions
 *Before you can do anything in the AWS Command-Line Interface (CLI), you need to use the AWS web interface to create an Identity and Access Management (IAM) user with the `AdministratorAccess` policy attached.  Here's how to do that:*
 1. Log in to the AWS web GUI (https://signin.aws.amazon.com/console)
@@ -17,15 +23,22 @@
 3. Click the "Create Key Pair" button, give it a name of your choice, and click "Create".  Your browser should automatically download the private key as a .PEM file.
 
 ### Create a Sentry account
-*Beiwe needs to be linked to a Sentry.io account for monitoring errors and stack traces.*
+*Beiwe needs to be linked to a Sentry.io account to monitor errors and stack traces.*
 1. Create an account on [Sentry.io](https://sentry.io/).  You can use the free tier; the primary limitation of that tier is that it only lets you create one login account.
 2. Create a project
 3. Once you have created or selected a project, click "Project Settings" in the top right corner, then in the left side menu, under "Data", click "Client Keys (DSN)".
 4. Save these values ("DSN", "DSN (Public)", and "CSP Endpoint")- you'll need them in a later step.
 5. You'll paste them into one of those two files that got created first.  You can actually provide the same Sentry endpoint for all four variables.
 
-### More steps
-* Fill in correct values in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/aws_credentials.example.json and https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/global_configuration.example.json
+### Configure your application
+1. In the `beiwe-backend` repository, open the `cluster-management/general_configuration` directory.
+2. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the relevant values from the IAM user you created in the step above.
+    ```
+    "AWS_ACCESS_KEY_ID" : "FILL ME IN!",      # Replace this value with your IAM "Access key ID"
+    "AWS_SECRET_ACCESS_KEY" : "AND ME TOO!"   # Replace this value with your IAM "Secret access key"
+    ```
+
+2. Fill in correct values in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/aws_credentials.example.json and https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/global_configuration.example.json
 
 * cd into cluster_management
 * pip install requirements.txt
