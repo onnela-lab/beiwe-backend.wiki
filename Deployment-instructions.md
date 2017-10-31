@@ -47,21 +47,15 @@ These instructions assume that you have a local computer running Linux, MacOS, o
     * `VPC_ID`: when you select an AWS region, AWS automatically creates one Virtual Private Cloud (VPC) for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
     * `AWS_REGION` is Amazon's lowercase, hyphenated name for the region you're using.  For example, if your region is "US East (Ohio)", this value should be `us-east-2`; if your region is "Asia Pacific (Sydney)", this value should be `ap-southeast-2`.  You can look up the lowercase, hyphenated names here: http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region
     * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that AWS will send error messages, alarm notifications, and other alert emails to.  This can be whatever you choose, but it should be an email address that the engineer running the Beiwe deployment checks regularly.
-
-### Further steps
-1. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer
-2. In your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
+4. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
     ```
     $ pip install -r launch_requirements.txt
-    ```
-3. Run:
-    ```
     $ python launch_script -help-setup-new-environment
     ```
     That creates two more files in cluster_management/environment_configuration; those have default settings in them for server types, etc.; you can open those and change the defaults
     * You need to paste your domain name into one of those two auto-generated files.
 
-4. Call the remaining three commands in `cluster_management/launch_script.py`:
+5. Call the remaining three commands in `cluster_management/launch_script.py`:
     ```
     $ python launch_script -create-environment
     $ python launch_script -create-manager
@@ -69,4 +63,10 @@ These instructions assume that you have a local computer running Linux, MacOS, o
     ```
     This automatically generates 2 or 3 more files.
 
-5. Set up EB CLI, configure the repo's EB config YAML file, and run `eb deploy`
+### Set up the AWS Elastic Beanstalk Command-Line Interface (EB CLI)
+5. Set up EB CLI, configure the repo's EB config YAML file, and run `eb deploy`.  Use Amazon's documentation here:
+    * [The Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html)
+    * [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
+    * [Using the EB CLI with Git](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-cli-git.html)
+    * [Configure the EB CLI](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-configuration.html)
+    * [Managing Elastic Beanstalk Environments with the EB CLI](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-getting-started.html)
