@@ -1,0 +1,1 @@
+Before you can do anything in the AWS CLI, you need to create an IAM user like that on line 56 in `server_configuration.txt`.
