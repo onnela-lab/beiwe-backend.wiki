@@ -15,3 +15,9 @@ Here's how you do that:
 ### Next steps
 * Go to EC2 and generate a key pair; download that to your local machine
 * Fill in correct values in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/aws_credentials.example.json and https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/global_configuration.example.json
+
+### More steps
+* cd into cluster_management
+* pip install requirements.txt
+* Run python launch_script -help-setup-new-environment
+* That creates two files in cluster_management/environment_configuration; those have default settings in them for server types, etc.; you can open those and change the defaults
