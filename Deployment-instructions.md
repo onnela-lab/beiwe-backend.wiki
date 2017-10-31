@@ -61,7 +61,7 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 ; those have default settings in them for server types, etc.; you can open those and change the defaults
     * The file `[YOUR-ENV-NAME]_beiwe_environment_variables.json` contains default server types for your Beiwe deployment.  You don't *need* to edit this in any way, but you are welcome to do so.
 
-5. Call the remaining three commands in `cluster_management/launch_script.py`:
+5. `cd` back into `cluster_management/` and call the remaining three commands in `cluster_management/launch_script.py`:
     ```
     $ python launch_script.py -create-environment
     $ python launch_script.py -create-manager
