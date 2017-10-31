@@ -1,7 +1,9 @@
+# Beiwe setup and deployment instructions
+These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.
+
 ### Create an Amazon Web Services (AWS) account
 1. Go to https://aws.amazon.com and click "Create an AWS account"
 2. Choose an AWS region that offers the services you need (comparison table: https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/), is relatively close to the patients in your studies, and is relatively cheap.
-3. You'll need to grab your "AWS Region" and your "VPC ID".
 
 ### Obtain a domain name
 *You'll need to run your Beiwe deployment at a domain name; you can either buy one (like example.com) or obtain one from your organization (e.g., beiwe.myresearchcenter.myuniversity.edu).*
@@ -26,7 +28,6 @@
 4. Store the private key in an appropriate location on your local computer; on a Linux or MacOS machine, a good default location is the `~/.ssh/` directory.
 5. If you're on Linux, `chmod 600` the private key.
 
-
 ### Create a Sentry account
 *Beiwe needs to be linked to a Sentry.io account to monitor errors and stack traces.*
 1. Create an account on [Sentry.io](https://sentry.io/).  You can use the free tier; the primary limitation of that tier is that it only lets you create one login account.
@@ -48,14 +49,23 @@
     * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that AWS will send error messages, alarm notifications, and other alert emails to.  This can be whatever you choose, but it should be an email address that the engineer running the Beiwe deployment checks regularly.
 
 ### Further steps
+1. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer
+2. In your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
+    ```
+    $ pip install -r launch_requirements.txt
+    ```
+3. Run:
+    ```
+    $ python launch_script -help-setup-new-environment
+    ```
+    That creates two more files in cluster_management/environment_configuration; those have default settings in them for server types, etc.; you can open those and change the defaults
+    * You need to paste your domain name into one of those two auto-generated files.
 
-* cd into cluster_management
-* pip install requirements.txt
-* Run python launch_script -help-setup-new-environment
-* That creates two files in cluster_management/environment_configuration; those have default settings in them for server types, etc.; you can open those and change the defaults
-* 
-* You also need the domain of your server; you've gotta paste that into one of those two auto-generated files.
+4. Call the remaining three commands in `cluster_management/launch_script.py`:
+    ```
+    $ python launch_script -create-environment
+    $ python launch_script -create-manager
+    $ python launch_script -create-worker
+    This automatically generates 2 or 3 more files.
 
-* Call the remaining three commands in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/launch_script.py ; these are '-create-environment', '-create-manager', '-create-worker'.  This automatically generates 2 or 3 more files.
-
-* Set up EB CLI, configure the repo's EB config YAML file, and run `eb deploy`
+5. Set up EB CLI, configure the repo's EB config YAML file, and run `eb deploy`
