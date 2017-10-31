@@ -22,3 +22,4 @@ Here's how you do that:
 * Run python launch_script -help-setup-new-environment
 * That creates two files in cluster_management/environment_configuration; those have default settings in them for server types, etc.; you can open those and change the defaults
 * Go create a Sentry account, grab the DSNs, and paste them into one of those two files that got created.  You can actually provide the same Sentry endpoint for all four variables.
+* You also need the domain of your server; you've gotta paste that into one of those two auto-generated files.
