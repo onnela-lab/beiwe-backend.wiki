@@ -37,14 +37,12 @@
 
 ### Configure your application
 1. `git clone` the `beiwe-backend` repository to your local computer, and navigate to its `cluster-management/general_configuration` directory.
-2. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the relevant values from the IAM user you created in the step above.
-    ```
-    "AWS_ACCESS_KEY_ID" : "",      # Replace this value with your IAM "Access key ID"
-    "AWS_SECRET_ACCESS_KEY" : ""   # Replace this value with your IAM "Secret access key"
-    ```
-3. Copy the file `global_configuration.example.json` to create a new file called `global_configuration.example.json`.  Open the new `global_configuration.json` file and fill in the appropriate values:
-    * `DEPLOYMENT_KEY_NAME`: The name of the deployment key you generated above (don't include the ".pem" filename extension).
-    * `DEPLOYMENT_KEY_FILE_PATH` The absolute filepath (including the filename and ".pem" extension) for where the deployment key is stored on your local computer.
+2. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the appropriate values:
+    * `AWS_ACCESS_KEY_ID` is the "Access key ID" from the IAM user you created in the step above.
+    * `AWS_SECRET_ACCESS_KEY` is the "Secret access key" from the IAM user you created in the step above.
+3. Copy the file `global_configuration.example.json` to create a new file called `global_configuration.json`.  Open the new `global_configuration.json` file and fill in the appropriate values:
+    * `DEPLOYMENT_KEY_NAME` is the name of the deployment key you generated above (don't include the ".pem" filename extension).
+    * `DEPLOYMENT_KEY_FILE_PATH` is the absolute filepath (including the filename and ".pem" extension) for where the deployment key is stored on your local computer.
     * `VPC_ID`: when you select an AWS region, AWS automatically creates one Virtual Private Cloud (VPC) for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
     * `AWS_REGION` is Amazon's lowercase, hyphenated name for the region you're using.  For example, if your region is "US East (Ohio)", this value should be `us-east-2`; if your region is "Asia Pacific (Sydney)", this value should be `ap-southeast-2`.  You can look up the lowercase, hyphenated names here: http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region
     * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that AWS will send error messages, alarm notifications, and other alert emails to.  This can be whatever you choose, but it should be an email address that the engineer running the Beiwe deployment checks regularly.
