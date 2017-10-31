@@ -13,7 +13,7 @@ Here's how to do that:
 9. Download or copy the generated credentials ("User", "Access key ID", and "Secret access key") and save them; you will need them in a later step!
 
 ### Generate a deployment key
-* You need a deployment key so that you can SSH from your local machine into the AWS servers you're setting up.*
+*You need a deployment key so that you can SSH from your local machine into the AWS servers you're setting up.*
 
 Here's how to generate one:
 1. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
