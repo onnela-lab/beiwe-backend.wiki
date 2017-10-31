@@ -11,3 +11,7 @@ Here's how you do that:
 7. On the next screen, click "Attach existing policies directly", and check the box next to "AdministratorAccess"
 8. Click "Next", then review, and click "Create User"
 9. Download or copy the generated credentials ("User", "Access key ID", and "Secret access key") and save them; you will need them in a later step!
+
+### Next steps
+* Go to EC2 and generate a key pair; download that to your local machine
+* Fill in correct values in https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/aws_credentials.example.json and https://github.com/onnela-lab/beiwe-backend/blob/django/cluster_management/general_configuration/global_configuration.example.json
