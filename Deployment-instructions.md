@@ -6,7 +6,8 @@ Here's how you do that:
 2. Go to "AWS services" > "All services" > "Security, Identity, & Compliance" > "IAM"
 3. Click "Create individual IAM users" > "Manage Users"
 4. Click "Add User"
-5. Fill in "User name" with a value of your choice, and save this for later
+5. Fill in "User name" with a value of your choice
 6. Under "Access type", select "Programmatic access", and click "Next"
 7. On the next screen, click "Attach existing policies directly", and check the box next to "AdministratorAccess"
-8. Click "Next" and continue to finish creating the user
+8. Click "Next", then review, and click "Create User"
+9. Download or copy the generated credentials ("User", "Access key ID", and "Secret access key") and save them; you will need them in a later step!
