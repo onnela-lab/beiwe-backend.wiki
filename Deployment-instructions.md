@@ -72,9 +72,9 @@ These instructions assume that you have a local computer running Linux, MacOS, o
         environment: [YOUR-ENV-NAME]
     global:
       application_name: beiwe-application
-      default_ec2_keyname: []
+      default_ec2_keyname: [DEPLOYMENT_KEY_NAME]  # Same as in global_configuration.json
       default_platform: 64bit Amazon Linux 2016.09 v2.3.0 running Python 2.7
-      default_region: []
+      default_region: [AWS_REGION]                # Same as in global_configuration.json
       profile: eb-cli
       sc: git
     ```
