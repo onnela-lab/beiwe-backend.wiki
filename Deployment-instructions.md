@@ -16,8 +16,7 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 
 ### Generate a deployment key
 *You need a deployment key so that you can SSH from your local machine into the AWS servers you're setting up.  Here's how to generate one:*
-1. Go to "Services" > "Compute" > "EC2"
-2. In the left sidebar, under "Network & Security", click "Key Pairs"
+1. Go to "Services" > "Compute" > "EC2".  Then in the left sidebar, under "Network & Security", click "Key Pairs".
 3. Click the "Create Key Pair" button, give it a name of your choice, and click "Create".  Your browser should automatically download the private key as a .PEM file.
 4. Store the private key in an appropriate location on your local computer; on a Linux or MacOS machine, a good default location is the `~/.ssh/` directory.
 5. If you're on Linux, `chmod 600` the private key.
@@ -27,8 +26,7 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 1. Create an account on [Sentry.io](https://sentry.io/).  You can use the free tier; the primary limitation of that tier is that it only lets you create one login account.
 2. Create a project
 3. Once you have created or selected a project, click "Project Settings" in the top right corner, then in the left side menu, under "Data", click "Client Keys (DSN)".
-4. Save these values ("DSN", "DSN (Public)", and "CSP Endpoint")- you'll need them in a later step.
-5. You'll paste them into one of those two files that got created first.  You can actually provide the same Sentry endpoint for all four variables.
+4. Save the "DSN" and "DSN (Public)" values- you'll need them in a later step.
 
 ### Configure your application
 1. `git clone` the `beiwe-backend` repository to your local computer, and navigate to its `cluster-management/general_configuration` directory.
@@ -49,13 +47,12 @@ These instructions assume that you have a local computer running Linux, MacOS, o
     ```
     $ python launch_script.py -help-setup-new-environment
     ```
-    Give a name for your environment when prompted to do so; from here on, we'll refer to that name you provide as `[YOUR-ENV-NAME]`.  The script will then automatically create two more configuration files in `cluster_management/environment_configuration`.
+    Give a name for your environment when prompted to do so; from here on, we'll refer to that name you provided as `[YOUR-ENV-NAME]`.  The script will then automatically create two more configuration files in `cluster_management/environment_configuration`.
 5. In the directory `cluster_management/environment_configuration`, edit both files:
     * In the file `[YOUR-ENV-NAME]_beiwe_environment_variables.json`:
         * `SENTRY_JAVASCRIPT_DSN`: this should be a `DSN (Public)` value from your Sentry.io account.
-        * `SENTRY_ANDROID_DSN`, `SENTRY_ELASTIC_BEANSTALK_DSN`, `SENTRY_DATA_PROCESSING_DSN`: these should all be non-public `DSN` values from your Sentry.io account.  A DSN identifies which Sentry project errors get submitted to.  If you want Android errors, Elastic Beanstalk errors, and Data Processing errors all lumped together in the same project, you can provide the same DSN for each of those.  If you want the errors grouped in different projects, you can give each one a DSN for a different Sentry project.
-        * `DOMAIN`: this is 
-; those have default settings in them for server types, etc.; you can open those and change the defaults
+        * `SENTRY_ANDROID_DSN`, `SENTRY_ELASTIC_BEANSTALK_DSN`, `SENTRY_DATA_PROCESSING_DSN`: these should all be non-public DSN values from your Sentry.io account.  A DSN identifies which Sentry project errors get submitted to.  If you want Android errors, Elastic Beanstalk errors, and Data Processing errors all lumped together in the same project, you can provide the same DSN for each of those.  If you want the errors grouped in different projects, you can give each one a DSN for a different Sentry project.
+        * `DOMAIN`: this is your server's domain name, including subdomains.  (Don't include the http:// or https:// prefix.)
     * The file `[YOUR-ENV-NAME]_beiwe_environment_variables.json` contains default server types for your Beiwe deployment.  You don't *need* to edit this in any way, but you are welcome to do so.
 
 5. `cd` back into `cluster_management/` and enter the commands below.  Each command will prompt you to `Enter the name of the Elastic Beanstalk Environment you want to run this operation on`; provide it with exactly the same environment name you used in the previous step.
@@ -71,13 +68,13 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 2. In the `beiwe-backend` repo, configure the file `.elasticbeanstalk/config.yml`:
     ```
     branch-defaults:
-      master:
-        environment: [[]]
+      master:                            # You can change "master" to any branch name
+        environment: [YOUR-ENV-NAME]
     global:
       application_name: beiwe-application
-      default_ec2_keyname: [[]]
+      default_ec2_keyname: []
       default_platform: 64bit Amazon Linux 2016.09 v2.3.0 running Python 2.7
-      default_region: [[]]
+      default_region: []
       profile: eb-cli
       sc: git
     ```
