@@ -64,6 +64,15 @@ These instructions assume that you have a local computer running Linux, MacOS, o
     This automatically generates 2 or 3 more files.
 
 ### Set up the AWS Elastic Beanstalk Command-Line Interface (EB CLI)
+1. Install the EB CLI; follow the instructions on this page: [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
+2. In the `beiwe-backend` repo, configure the file `.elasticbeanstalk/config.yml`
+3. `cd` into the root directory of the `beiwe-backend` repo, and run
+    ```
+    $ eb init
+    ```
+    When asked to provide your credentials, use the same IAM user credentials you pasted into `cluster_management/general_configuration/aws_credentials.json`.  If it prompts you to add AWS CodeCommit, you can answer "`n`".
+
+***
 5. Set up EB CLI, configure the repo's EB config YAML file, and run `eb deploy`.  Use Amazon's documentation here:
     * [The Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html)
     * [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
