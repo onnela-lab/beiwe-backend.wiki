@@ -1,4 +1,4 @@
-# Beiwe setup and deployment instructions
+# Beiwe AWS setup and deployment instructions
 These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.
 
 ### Create an Amazon Web Services (AWS) account
