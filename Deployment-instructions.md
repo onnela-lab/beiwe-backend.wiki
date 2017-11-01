@@ -83,12 +83,13 @@ These instructions assume that you have a local computer running Linux, MacOS, o
     $ eb init
     ```
     When asked to provide your credentials, use the same IAM user credentials you pasted into `cluster_management/general_configuration/aws_credentials.json`.  If it prompts you to add AWS CodeCommit, you can answer "`n`".
-
-***
-5. Set up EB CLI, configure the repo's EB config YAML file, and run `eb deploy`.  Use Amazon's documentation here:
-    * [The Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html)
-    * [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
-    * [Using the EB CLI with Git](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-cli-git.html)
-    * [Configure the EB CLI](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-configuration.html)
-    * [Managing Elastic Beanstalk Environments with the EB CLI](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-getting-started.html)
-6. Note: in order to run EB CLI commands like `eb deploy`, you should be in the root directory of the repo (*not* in the `cluster_management/` directory.  You need to be in a directory that contains the `.ebextensions/` and `.elasticbeanstalk/` directories.
+4. From the root directory of the `beiwe-backend` repo, run:
+    ```
+    $ eb deploy
+    ```
+    Any time you want to update your deployment to the current version of the code, you can just run:
+    ```
+    $ git pull
+    $ eb deploy
+    ```
+    For more information on using Elastic Beanstalk with Git, read [Using the EB CLI with Git](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-cli-git.html).
