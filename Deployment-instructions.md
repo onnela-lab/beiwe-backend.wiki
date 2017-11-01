@@ -44,9 +44,12 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 4. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
     ```
     $ pip install -r launch_requirements.txt
+    ```
+5. Still in the `cluster_management/` directory, run:
+    ```
     $ python launch_script.py -help-setup-new-environment
     ```
-    Give a name for your environment when prompted to do so, and two more configuration files will be automatically created in `cluster_management/environment_configuration`.
+    Give a name for your environment when prompted to do so; from here on, we'll refer to that name you provide as `[YOUR-ENV-NAME]`.  The script will then automatically create two more configuration files in `cluster_management/environment_configuration`.
 5. In the directory `cluster_management/environment_configuration`, edit both files:
     * In the file `[YOUR-ENV-NAME]_beiwe_environment_variables.json`:
         * `SENTRY_JAVASCRIPT_DSN`: this should be a `DSN (Public)` value from your Sentry.io account.
@@ -57,15 +60,27 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 
 5. `cd` back into `cluster_management/` and enter the commands below.  Each command will prompt you to `Enter the name of the Elastic Beanstalk Environment you want to run this operation on`; provide it with exactly the same environment name you used in the previous step.
     ```
-    $ python launch_script.py -create-environment   # Takes several minutes to run
+    $ python launch_script.py -create-environment
     $ python launch_script.py -create-manager
     $ python launch_script.py -create-worker
     ```
-    This automatically generates 2 or 3 more files.
+    All three of these commands take several minutes to run, because they all involve waiting for AWS to spin up servers.
 
 ### Set up the AWS Elastic Beanstalk Command-Line Interface (EB CLI)
 1. Install the EB CLI; follow the instructions on this page: [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
-2. In the `beiwe-backend` repo, configure the file `.elasticbeanstalk/config.yml`
+2. In the `beiwe-backend` repo, configure the file `.elasticbeanstalk/config.yml`:
+    ```
+    branch-defaults:
+      master:
+        environment: [[]]
+    global:
+      application_name: beiwe-application
+      default_ec2_keyname: [[]]
+      default_platform: 64bit Amazon Linux 2016.09 v2.3.0 running Python 2.7
+      default_region: [[]]
+      profile: eb-cli
+      sc: git
+    ```
 3. `cd` into the root directory of the `beiwe-backend` repo, and run
     ```
     $ eb init
