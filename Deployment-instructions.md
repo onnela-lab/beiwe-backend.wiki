@@ -11,30 +11,8 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 ### Set up an IAM user with sufficient permissions
 *Before you can do anything in the AWS Command-Line Interface (CLI), you need to use the AWS web interface to create an Identity and Access Management (IAM) user with the `AdministratorAccess` policy attached.  Here's how to do that:*
 1. Log in to the AWS web GUI (https://signin.aws.amazon.com/console), and go to "Services" > "Security, Identity, & Compliance" > "IAM"
-2. *Create a new policy*: On the left sidebar, click "Policies", and then click the "Create policy" button.  Name the policy whatever you like, paste the JSON below into the "Policy Document" field, and then click "Create policy".
-    ```
-    {
-        "Version": "2012-10-17",
-        "Statement": [
-            {
-                "Effect": "Allow",
-                "Action": [
-                    "autoscaling:*",
-                    "cloudwatch:*",
-                    "ec2:*",
-                    "elasticloadbalancing:*",
-                    "elasticbeanstalk:*",
-                    "iam:*",
-                    "rds:*",
-                    "s3:*"
-                ],
-                "Resource": "*"
-            }
-        ]
-    }
-    ```
-3. *Create a new user*: back on the left sidebar, click "Users" and then the "Add User" button.  Fill in "User name" with a value of your choice, select "Programmatic access", and click "Next".  On the next screen, select "Attach existing policies directly", and check the boxes next to both `AdministratorAccess` and the policy you created in the step above.  Click "Next", then review, and click "Create User"
-4. Download or copy the generated credentials ("User", "Access key ID", and "Secret access key") and save them; you will need them in a later step!
+2. On the left sidebar, click "Users" and then the "Add User" button.  Fill in "User name" with a value of your choice, select "Programmatic access", and click "Next".  On the next screen, select "Attach existing policies directly", and check the box next to `AdministratorAccess`.  Click "Next", then review, and click "Create User".
+3. Download or copy the generated credentials ("User", "Access key ID", and "Secret access key") and save them; you will need them in a later step!
 
 ### Generate a deployment key
 *You need a deployment key so that you can SSH from your local machine into the AWS servers you're setting up.  Here's how to generate one:*
