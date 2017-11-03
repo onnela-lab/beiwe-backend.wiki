@@ -93,3 +93,29 @@ These instructions assume that you have a local computer running Linux, MacOS, o
     $ eb deploy
     ```
     For more information on using Elastic Beanstalk with Git, read [Using the EB CLI with Git](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-cli-git.html).
+
+
+### Configuring SSL
+*Because Beiwe often deals with sensitive data covered under HIPAA, it's important to add an SSL certificate so that web traffic is encrypted with HTTPS.*
+
+1. You can use your own SSL certificate, or one provided by your organization, or a free SSL certificate from Amazon Certificate Manager (ACM).  If using ACM, use the web interface to request an SSL certificate for your deployment ([see documentation here](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request.html)).  Amazon Certificate Manager [will check that you control the domain by sending verification emails](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate.html) to the email addresses in the domain's WHOIS listing, so make sure you can receive emails from at least one of those addresses.
+
+2. Once you have an SSL certificate attached to your domain, force all HTTP traffic to be redirected to HTTPS.  In the `beiwe-backend` repo, uncomment the last several lines of `.ebextensions/01.config`:
+    ```
+    # uncomment this section to force SSL connections
+    files:
+    "/etc/httpd/conf.d/ssl_rewrite.conf":
+        mode: "000644"
+        owner: root
+        group: root
+        content: |
+            RewriteEngine On
+            <If "-n '%{HTTP:X-Forwarded-Proto}' && %{HTTP:X-Forwarded-Proto} != 'https'">
+            RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R,L]
+            </If>
+    ```
+
+3. To push the changes you've made in `.ebextensions/01.config`, run:
+    ```
+    $ eb deploy
+    ```
