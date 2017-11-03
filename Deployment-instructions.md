@@ -3,7 +3,7 @@ These instructions assume that you have a local computer running Linux, MacOS, o
 
 ### Create an Amazon Web Services (AWS) account
 1. Go to https://aws.amazon.com and click "Create an AWS account"
-2. Choose an AWS region that offers the services you need (comparison table: https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/), is relatively close to the patients in your studies, and is relatively cheap.
+2. Choose an AWS region that offers the services you need (comparison table: https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/), is relatively close to the patients in your studies, and is relatively cheap.  *There is currently a [bug in the `boto` library](https://github.com/boto/boto/issues/2741) which may prevent connection to S3 in regions other than us-east-1 (N. Virginia).  We're looking for a workaround, but in the meantime, we recommend using us-east-1.*
 
 ### Obtain a domain name
 *You'll need to run your Beiwe deployment at a domain name; you can either buy one (like example.com) or obtain one from your organization (e.g., beiwe.myresearchcenter.myuniversity.edu).*
