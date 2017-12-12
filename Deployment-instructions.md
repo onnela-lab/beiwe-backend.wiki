@@ -17,7 +17,7 @@ There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://g
     ```
 5. **Replace Flask's secret key with a random string**.  On the server, run this command:
     ```
-    $ run("sed -i -r 's/replace_with_random_string/'$(cat /dev/random | tr -dc \"a-zA-Z0-9\" | fold -w 32 | head -n 1)'/g' ami_env_config.py")
+    $ sed -i -r 's/replace_with_random_string/'$(cat /dev/random | tr -dc \"a-zA-Z0-9\" | fold -w 32 | head -n 1)'/g' ~/beiwe-backend/config/remote_db_env.py
     ```
 
 ## Robust setup (configuring a server cluster)
