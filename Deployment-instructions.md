@@ -3,8 +3,11 @@
 There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#quick-setup-single-server-ami), and the [durable way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#durable-setup-configuring-a-server-cluster).
 
 ## Quick setup (single-server AMI)
-1. If you don't have an Amazon Web Services account, go to https://aws.amazon.com and click "Create an AWS account".
-2. Click this link to launch the most recent Beiwe AMI: [Beiwe_v0.1- ami-e570149f](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-e570149f).
+1. Log in to your Amazon Web Services account, or create one by going to https://aws.amazon.com and clicking "Create an AWS account".
+2. Click this link to launch the most recent Beiwe AMI: [Beiwe_v0.1- ami-e570149f](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-e570149f). This will take you through a series of screens to launch an AWS EC2 server in Amazon's data center in Virginia:
+    1. This should take you to a screen in the AWS web console titled "Step 2: Choose an Instance Type".  You can see the cost and specs for instance types at [ec2instances.info](https://ec2instances.info/?region=us-east-1&cost_duration=monthly).  We recommend using a `c5.large`.
+    2. On steps 3-5 ("Configure Instance", "Add Storage", and "Add Tags"), you don't need to make any changes from the defaults, but you can if you wish.
+    3. On step 6, "Configure Security Group", you need to add two rules: allow HTTP from anywhere, and allow HTTPS from anywhere.
 
 ## Durable setup (configuring a server cluster)
 *These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.*
