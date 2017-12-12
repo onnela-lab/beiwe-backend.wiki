@@ -1,6 +1,6 @@
 # Beiwe AWS setup and deployment instructions
 
-There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#quick-setup-single-server-ami), and the [durable way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#durable-setup-configuring-a-server-cluster).
+There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#quick-setup-single-server-ami), and the [robust way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#robust-setup-configuring-a-server-cluster).
 
 ## Quick setup (single-server AMI)
 1. Log in to your Amazon Web Services account, or create one by going to https://aws.amazon.com and clicking "Create an AWS account".
@@ -12,7 +12,7 @@ There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://g
     5. Launch your instance.
 3. At this point, you should be able to see your server and log into it.  In the AWS web console, go to [the table of EC2 instances in the `us-east-1` region](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:sort=instanceId), find the instance you just started, and copy the IPv4 Public IP- this is your server's IP address.  Enter that IP address in your browser's address bar, and you should see a login page.  You can log in with the username `admin` and password `admin`.
 
-## Durable setup (configuring a server cluster)
+## Robust setup (configuring a server cluster)
 *These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.*
 
 ### Create an Amazon Web Services (AWS) account
