@@ -15,6 +15,10 @@ There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://g
     ```
     $ ssh ubuntu@[Your server's IPv4 address] -i [Filepath of your SSH key]
     ```
+5. **Replace Flask's secret key with a random string**.  On the server, run this command:
+    ```
+    $ run("sed -i -r 's/replace_with_random_string/'$(cat /dev/random | tr -dc \"a-zA-Z0-9\" | fold -w 32 | head -n 1)'/g' ami_env_config.py")
+    ```
 
 ## Robust setup (configuring a server cluster)
 *These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.*
