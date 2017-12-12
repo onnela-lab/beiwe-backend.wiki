@@ -1,8 +1,9 @@
 # Beiwe AWS setup and deployment instructions
 
-There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#quick-setup-single-server-ami), and the [robust way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#robust-setup-configuring-a-server-cluster).
+There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine Image, or "AMI")](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#quick-setup-single-server-ami), and the [robust way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#robust-setup-configuring-a-server-cluster).
 
-## Quick setup (single-server AMI)
+# Quick setup (single-server AMI)
+### Launch your server from the public Beiwe AMI
 1. **Log in to your Amazon Web Services account, or create one** by going to https://aws.amazon.com and clicking "Create an AWS account".
 2. **Click this link to launch the most recent Beiwe AMI: [Beiwe_v0.1 (ami-e570149f)](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-e570149f)**. This will take you through a series of screens to launch an AWS EC2 server in Amazon's data center in Virginia:
     1. This should take you to a screen in the AWS web console titled "Step 2: Choose an Instance Type".  You should choose `c5.large`; the AMI may not run on other instance types.  A `c5.large` server should cost about $62/month according to [ec2instances.info](https://ec2instances.info/?region=us-east-1&cost_duration=monthly).
@@ -11,16 +12,22 @@ There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://g
     4. On step 6, "Configure Security Group", you need to add two rules: allow HTTP from your IP address, and allow HTTPS from your IP address.
     5. Launch your instance- this will take a few minutes.
 3. **At this point, you should be able to see and log in to the web interface on your new Beiwe server.**  In the AWS web console, go to [the table of EC2 instances in the `us-east-1` region](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:sort=instanceId), find the instance you just started, and copy the IPv4 Public IP- this is your server's IP address.  Enter that IP address into your browser's address bar, and you should see a login page.  You can log in with the username `admin` and password `admin`.  You can test all the features in the Beiwe web interface, but it's not secure yet, you can't create study participants, study participants can't upload data, and you can't download data.  To fix those issues, follow the next steps.
-4. **SSH into your instance** from your local computer, using the key you selected during the launch process:
+
+### Configure security and data storage on your server
+1. **Reset the password** for the user with username `admin`.  Once you've logged in on your server's web interface, click "Manage Credentials" in the top navigation bar, and reset your password to something secure.
+2. **SSH into your instance** from your local computer, using the key you selected during the launch process:
     ```
     $ ssh ubuntu@[Your server's IPv4 address] -i [Filepath of your SSH key]
     ```
-5. **Replace Flask's secret key with a random string**.  On the server, run this command:
+3. **Replace Flask's secret key with a random string**.  On the server, run this command:
     ```
     $ sed -i -r 's/replace_with_random_string/'$(cat /dev/random | tr -dc \"a-zA-Z0-9\" | fold -w 32 | head -n 1)'/g' ~/beiwe-backend/config/remote_db_env.py
     ```
+4. **Point your domain name to this server**.  (This is a prerequisite for adding an SSL certificate).  In your DNS provider, point an A record to the IPv4 address (labeled "IPv4 Public IP" in the AWS web console's EC2 instances table), or point a CNAME record to the address labeled "Public DNS (IPv4)" in the EC2 instances table.
 
-## Robust setup (configuring a server cluster)
+***
+
+# Robust setup (configuring a server cluster)
 *These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.*
 
 ### Create an Amazon Web Services (AWS) account
