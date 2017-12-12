@@ -10,7 +10,7 @@ There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://g
     3. On steps 4 and 5 ("Add Storage" and "Add Tags"), you don't need to make any changes from the defaults, but you can if you wish.
     4. On step 6, "Configure Security Group", you need to add two rules: allow HTTP from your IP address, and allow HTTPS from your IP address.
     5. Launch your instance.
-3. At this point, you should be able to see your server and log into it.  In the AWS web console, go to [the table of EC2 instances in the `us-east-1` region](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:sort=instanceId), find the instance you just started, and copy the IPv4 Public IP- this is your server's IP address.
+3. At this point, you should be able to see your server and log into it.  In the AWS web console, go to [the table of EC2 instances in the `us-east-1` region](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:sort=instanceId), find the instance you just started, and copy the IPv4 Public IP- this is your server's IP address.  Enter that IP address in your browser's address bar, and you should see a login page.  You can log in with the username `admin` and password `admin`.
 
 ## Durable setup (configuring a server cluster)
 *These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.*
