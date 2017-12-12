@@ -1,6 +1,6 @@
 # Beiwe AWS setup and deployment instructions
 
-There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine Image, or "AMI")](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#quick-setup-single-server-ami), and the [robust way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#robust-setup-configuring-a-server-cluster).
+There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine Image, or "AMI")](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#quick-setup-single-server-ami), and the [robust way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#robust-setup-configuring-a-server-cluster).
 
 # Quick setup (single-server AMI)
 ### Launch your server from the public Beiwe AMI
