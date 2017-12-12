@@ -1,8 +1,16 @@
 # Beiwe AWS setup and deployment instructions
-These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.
+
+There are two ways to set up Beiwe: [the easy way (single-server AMI)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#quick-setup-single-server-ami), and the [durable way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/_edit#durable-setup-configuring-a-server-cluster).
+
+## Quick setup (single-server AMI)
+1. If you don't have an Amazon Web Services account, go to https://aws.amazon.com and click "Create an AWS account".
+2. Click this link to launch the most recent Beiwe AMI: [Beiwe_v0.1- ami-e570149f](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-e570149f).
+
+## Durable setup (configuring a server cluster)
+*These instructions assume that you have a local computer running Linux, MacOS, or Windows Subsystem for Linux.*
 
 ### Create an Amazon Web Services (AWS) account
-1. Go to https://aws.amazon.com and click "Create an AWS account"
+1. If you don't have an Amazon Web Services account, go to https://aws.amazon.com and click "Create an AWS account".
 2. Choose an AWS region that offers the services you need (comparison table: https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/), is relatively close to the patients in your studies, and is relatively cheap.  *There is currently a [bug in the `boto` library](https://github.com/boto/boto/issues/2741) which may prevent connection to S3 in regions other than us-east-1 (N. Virginia).  We're looking for a workaround, but in the meantime, we recommend using us-east-1.*
 
 ### Obtain a domain name
