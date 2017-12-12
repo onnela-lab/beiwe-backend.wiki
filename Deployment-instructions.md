@@ -24,6 +24,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
     $ sed -i -r 's/replace_with_random_string/'$(cat /dev/random | tr -dc \"a-zA-Z0-9\" | fold -w 32 | head -n 1)'/g' ~/beiwe-backend/config/remote_db_env.py
     ```
 4. **Point your domain name to this server**.  (This is a prerequisite for adding an SSL certificate).  In your DNS provider, point an A record to the IPv4 address (labeled "IPv4 Public IP" in the AWS web console's EC2 instances table), or point a CNAME record to the address labeled "Public DNS (IPv4)" in the EC2 instances table.
+5. **Add an SSL Certificate**.  We recommend using Certbot [(follow the documentation here)](https://certbot.eff.org/#ubuntuxenial-apache).
 
 ***
 
