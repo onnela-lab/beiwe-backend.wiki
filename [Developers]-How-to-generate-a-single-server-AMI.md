@@ -7,3 +7,13 @@
     3. In "Configure Security Group", set it to accept SSH, HTTP, and HTTPS connections from "My IP".
 
     4. Launch the server, and get its public IP address from the table of EC2 instances.
+
+2. On your local machine:
+
+    1. `cd` into `beiwe-backend/cluster_management`, open an `ipython` shell, and run this:
+        ```
+        > from launch_script import do_create_single_server_ami
+        > do_create_single_server_ami([IP_ADDRESS], [KEY_FILENAME])
+        ```
+
+    2. 
