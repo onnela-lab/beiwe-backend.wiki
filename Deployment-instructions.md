@@ -46,26 +46,30 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 5. **Reset the password** for the user with username `admin`.  Once you've logged in on your server's web interface, click "Manage Credentials" in the top navigation bar, and reset your password to something secure.
 
-6. **Attach an S3 bucket**: use the AWS web console to create an S3 bucket.  Then:
+6. **Attach an S3 bucket**:
 
-    1. Create an IAM user with this policy attached:
+    1. Create an S3 bucket in the AWS web console.
+
+    2. Also in the AWS web console, create an IAM user with this policy attached:
         ```
         {
             "Version": "2012-10-17",
             "Statement": [
                 {
-                    "Sid": "statement1",
                     "Effect": "Allow",
                     "Action": "s3:*",
-                    "Resource": [
-                        "arn:aws:s3:::[[YOUR_S3_BUCKET_NAME_HERE]]*"
-                    ]
+                    "Resource": "arn:aws:s3:::[Your S3 bucket name]*"
                 }
             ]
         }
         ```
 
-    2. Paste that IAM user's credentials into beiwe-backend/config/remote_db_env.py
+    2. On your server, in the file `~/beiwe-backend/config/remote_db_env.py`, update these three values:
+        ```
+        os.environ['S3_BUCKET'] = ''                   # Replace with your S3 bucket's name
+        os.environ['S3_ACCESS_CREDENTIALS_USER'] = ''  # Replace with your IAM user's Access Key
+        os.environ['S3_ACCESS_CREDENTIALS_KEY'] = ''   # Replace with your IAM user's Secret Key
+        ```
 
 ***
 
