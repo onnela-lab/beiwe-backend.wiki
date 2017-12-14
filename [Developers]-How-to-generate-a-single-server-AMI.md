@@ -16,4 +16,4 @@
         > do_create_single_server_ami([IP_ADDRESS], [KEY_FILENAME])
         ```
 
-    2. 
+3. Back in the AWS EC2 instances table, select the instance, and click "Actions" -> "Image" -> "Create Image"
