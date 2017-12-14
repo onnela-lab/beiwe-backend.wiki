@@ -36,7 +36,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 3. **Point your domain name to this server**.  (This is a prerequisite for adding an SSL certificate).  In your DNS provider, point an A record to the IPv4 address (labeled "IPv4 Public IP" in the AWS web console's EC2 instances table), or point a CNAME record to the address labeled "Public DNS (IPv4)" in the EC2 instances table.
 
-    * Once you've set up a domain name, open the Apache config file, find the two lines beginning with `ServerName`, and replace `beiwe.org` with your domain name.  Then restart Apache.
+    * Once you've set up a domain name, open the Apache config file, find the line beginning with `ServerName`, and replace `beiwe.org` with your domain name.  Then restart Apache.
         ```
         $ sudo nano /etc/apache2/sites-enabled/000-default.conf
         $ sudo service apache2 restart
