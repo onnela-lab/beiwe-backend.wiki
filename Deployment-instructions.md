@@ -64,12 +64,14 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
         }
         ```
 
-    2. On your server, in the file `~/beiwe-backend/config/remote_db_env.py`, update these three values:
+    3. On your server, in the file `~/beiwe-backend/config/remote_db_env.py`, update these three values:
         ```
         os.environ['S3_BUCKET'] = ''                   # Replace with your S3 bucket's name
         os.environ['S3_ACCESS_CREDENTIALS_USER'] = ''  # Replace with your IAM user's Access Key
         os.environ['S3_ACCESS_CREDENTIALS_KEY'] = ''   # Replace with your IAM user's Secret Key
         ```
+
+7. **Remove any SSH keys you don't recognize** from the file `~/.ssh/authorized_keys`.  (There may be an authorized SSH keys left in that file as part of the AMI generation process.)  But don't delete the key you *do* use to SSH into your server, or you won't be able to get back in!
 
 ***
 
