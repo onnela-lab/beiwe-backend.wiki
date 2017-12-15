@@ -10,7 +10,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 1. **Log in to your Amazon Web Services account, or create one** by going to https://aws.amazon.com and clicking "Create an AWS account".
 
-2. **Click this link to launch the most recent Beiwe AMI: [Beiwe_v0.1 (ami-b16016cb)](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-b16016cb)**. This will take you through a series of screens to launch an AWS EC2 server in Amazon's data center in Virginia:
+2. **Click this link to launch the most recent Beiwe AMI: [Beiwe_v0.1 (ami-c985f3b3)](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-c985f3b3)**. This will take you through a series of screens to launch an AWS EC2 server in Amazon's data center in Virginia:
 
     1. This should take you to a screen in the AWS web console titled "Step 2: Choose an Instance Type".  You should choose `c5.large`; the AMI may not run on other instance types.  A `c5.large` server should cost about $62/month according to [ec2instances.info](https://ec2instances.info/?region=us-east-1&cost_duration=monthly).
 
