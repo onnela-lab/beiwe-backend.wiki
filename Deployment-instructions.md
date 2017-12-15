@@ -52,7 +52,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
     1. Create an S3 bucket in the AWS web console.
 
-    2. Also in the AWS web console, create an IAM user with this policy attached:
+    2. Also in the AWS web console, create an IAM user with "Programmatic access" and with this policy attached:
         ```
         {
             "Version": "2012-10-17",
