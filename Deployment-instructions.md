@@ -16,7 +16,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
     3. On steps 4 and 5 ("Add Storage" and "Add Tags"), you don't need to make any changes from the defaults, but you can if you wish.
 
-    4. On step 6, "Configure Security Group", you need to add two rules: allow HTTP from your IP address, and allow HTTPS from your IP address.
+    4. On step 6, "Configure Security Group", add two rules: allow HTTP from your IP address, and allow HTTPS from your IP address.
 
     5. Launch your instance- this will take a few minutes.
 
