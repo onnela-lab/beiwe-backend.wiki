@@ -4,6 +4,8 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 # Quick setup (single-server AMI)
 
+*This sets up a Beiwe deployment on a single Amazon EC2 server.  The setup process is comparatively simple, but the deployment doesn't scale well and may not run reliably for an extended time without maintenance.  This is a good way to evaluate the Beiwe platform, but if you're using a single-server Beiwe deployment, we don't recommend supporting more than 20 total study participants or running the server for more than a month.  For a more robust and scalable deployment, see the more involved option: [setting up a Beiwe server cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#robust-scalable-setup-configuring-a-server-cluster).*
+
 ### Launch your server from the public Beiwe AMI
 
 1. **Log in to your Amazon Web Services account, or create one** by going to https://aws.amazon.com and clicking "Create an AWS account".
