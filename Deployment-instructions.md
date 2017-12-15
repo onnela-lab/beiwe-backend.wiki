@@ -207,4 +207,4 @@ Note: a Load Balancer *doesn't* have an IP address; it only has a URL that's for
 
 ### Configuring the Data Analysis Pipeline
 
-Follow the instructions on this Wiki page: [Data Analysis Pipeline setup and update instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions)
+Follow the instructions on this Wiki page: [Data Analysis Pipeline setup and update instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions).
