@@ -63,12 +63,12 @@
         sudo yum install -y gcc git
         git clone https://github.com/onnela-lab/beiwe-backend.git --branch pipeline
         ```
-    1.  Enter your github username and password at the prompts.
+    1.  Enter your github username and password at the prompts.  [Note: this step will be dropped once the code is made open-source]
     1.  When that has completed, run the following line of code:
         ```bash
         sudo pip install -r beiwe-backend/Requirements.txt
         ```
-    1.  The next step takes several minutes to run to completion. You will have to enter your git credentials again towards the beginning.
+    1.  The next step takes several minutes to run to completion. You will have to enter your git credentials again towards the beginning. [Note: this will be false once the code is made open-source]
     1.  If you are setting up your Beiwe Data Pipeline for the first time:
         1.  Run the following line of code:
             ```bash
