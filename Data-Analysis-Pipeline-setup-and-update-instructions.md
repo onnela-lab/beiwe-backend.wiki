@@ -40,7 +40,7 @@
     1.  Go to <https://[YOUR-REGION-NAME].console.aws.amazon.com/ec2>, where `[YOUR-REGION-NAME]` is replaced with the name of a region you use (e.g. `us-east-2`).
     1.  Click _Launch instance_ (about halfway down the page).
     1.  Select the first _Amazon Linux AMI_ option.
-    1.  Select the box to the left of _Compute optimized | c4.large_.
+    1.  Select the box to the left of _Compute optimized | c4.large_. You will need to scroll down for it to appear.
     1.  Click _Next: Configure Instance Details_.
     1.  Set IAM role to be the name of the role you created in the previous step.
     1.  Click _Review and Launch_.
