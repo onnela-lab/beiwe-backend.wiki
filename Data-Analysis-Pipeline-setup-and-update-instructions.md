@@ -63,7 +63,7 @@
     1.  Run the following code in the shell, one line at a time:
         ```bash
         sudo yum install -y gcc git
-        git clone https://github.com/onnela-lab/beiwe-backend.git --branch pipeline
+        git clone https://github.com/onnela-lab/beiwe-backend.git --branch development
         ```
     1.  Enter your github username and password at the prompts.  [Note: this step will be dropped once the code is made open-source]
     1.  When that has completed, run the following line of code:
