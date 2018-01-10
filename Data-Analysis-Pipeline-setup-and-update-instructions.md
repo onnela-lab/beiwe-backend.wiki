@@ -33,7 +33,8 @@
         ```
     1.  Click _Review policy_.
     1.  Enter a name and click _Create policy_.
-    1.  Go to <https://console.aws.amazon.com/iam/home?#/roles$new?step=permissions&selectedService=EC2&selectedUseCase=EC2>.
+    1.  Go to <https://console.aws.amazon.com/iam/home?#/roles$new?step=type&selectedService=EC2&selectedUseCase=EC2>.
+    1.  Click _Next: Permissions_.
     1.  Select the box to the left of the name of the policy you just created. You may need to type the name in the search bar for it to show up.
     1.  Click _Next: Review_.
     1.  Enter a role name and click _Create role_.
