@@ -80,7 +80,7 @@
     1.  If you already have the Beiwe Data Pipeline set up, and you want to update the code it is executing: 
         1.  Run the following line of code:
             ```bash
-            python beiwe-backend/pipeline/update-docker.py
+            python beiwe-backend/pipeline/update_docker.py
             ```
         1.  When that has completed, you should see the line `Docker pushed` printed.
     1.  You can now exit the SSH session by typing `logout` and pressing enter.
