@@ -65,9 +65,6 @@
         ```bash
         sudo yum install -y gcc git
         git clone https://github.com/onnela-lab/beiwe-backend.git --branch development
-        ```
-    1.  When that has completed, run the following line of code:
-        ```bash
         sudo pip install -r beiwe-backend/Requirements.txt
         ```
     1.  If you are setting up your Beiwe Data Pipeline for the first time:
