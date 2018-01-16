@@ -1,3 +1,5 @@
+_**Note: this spec has not been implemented.  It was for a project that didn't come through.**_
+
 ## Architecture plan
 
 **We're changing the architecture so that survey scheduling logic will run on the server (not on the phone), and the server will send a push notification to the app when it's time for the app to display a survey notification.**
