@@ -1,14 +1,16 @@
 # Beiwe Documentation
 
-### [Deployment instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions)
+* [**Deployment instructions**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions):
 How to set up your own Beiwe deployment on Amazon Web Services, either as a single server (easier, but not scalable), or as a cluster of servers (complicated, but scalable).
 
-### [Data Analysis Pipeline setup and update instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions)
+* [**Data Analysis Pipeline setup and update instructions**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions):
 How to update the code that gets run automatically or manually as part of the Data Analysis Pipeline.  The code is based on the code in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis).
 
-[Android Data Upload](https://github.com/onnela-lab/beiwe-backend/wiki/Android-Data-Upload)
+* [**Android Data Upload**](https://github.com/onnela-lab/beiwe-backend/wiki/Android-Data-Upload):
+Details on how the Beiwe Android app creates data files and uploads them to the server.
 
-[Data Processing Details](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Processing-Details)
+* [**Data batching and indexing details**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-batching-and-indexing-details):
+Description of what Beiwe does to raw data files (uploaded from the Android and iOS apps) to sort data by timestamp, reformat columns, etc.  This happens _before_ the Data Analysis Pipeline runs.
 
 [Scalability Notes](https://github.com/onnela-lab/beiwe-backend/wiki/Scalability)
 
