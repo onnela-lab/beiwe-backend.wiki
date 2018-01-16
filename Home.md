@@ -12,8 +12,8 @@ Details on how the Beiwe Android app creates data files and uploads them to the 
 * [**Data batching and indexing details**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-batching-and-indexing-details):
 Description of what Beiwe does to raw data files (uploaded from the Android and iOS apps) to sort data by timestamp, reformat columns, etc.  This happens _before_ the Data Analysis Pipeline runs.
 
-[Scalability Notes](https://github.com/onnela-lab/beiwe-backend/wiki/Scalability)
+* [**Scalability**](https://github.com/onnela-lab/beiwe-backend/wiki/Scalability):
+Description of Beiwe's server architecture and how that architecture is designed for scalability and downtime tolerance.
 
-[Markdown Support](https://github.com/onnela-lab/beiwe-backend/wiki/Markdown-support)
-
-[Survey Scheduling Enhancements & Push Notifications Spec](https://github.com/onnela-lab/beiwe-backend/wiki/Survey-Scheduling-Enhancements-&-Push-Notifications-Spec)
+* [**App Markdown support**](https://github.com/onnela-lab/beiwe-backend/wiki/App-Markdown-support):
+Some customizable text in the Android and iOS apps (mainly the text of survey questions) can be formatted using Markdown syntax.  This page describes which text boxes support formatting and how to use Markdown within Beiwe.
