@@ -1,6 +1,6 @@
 # Beiwe Documentation
 
-[AWS Setup and Deployment Instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions)
+[Deployment instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions) explains how to set up your own Beiwe deployment on Amazon Web Services, either as a single server (easier, but not scalable), or as a cluster of servers (complicated, but scalable).
 
 [Android Data Upload](https://github.com/onnela-lab/beiwe-backend/wiki/Android-Data-Upload)
 
