@@ -6,7 +6,7 @@
 
 * The contents of each `[SCHEDULE].py` file dictate what code gets run on that schedule.  For example, every day, the `daily` job triggers, and it runs the file `daily.py`.  Each `[SCHEDULE].py` file contains example code and an explanation of what is provided in the runtime environment.
 
-* When one of the five schedules triggers (it's called by a cron job or by someone clicking the Manual Job button in the web interface), the Beiwe server starts up a new Amazon EC2 server using AWS Batch, and has that EC2 server run a Docker container that includes the code in the Beiwe-Analysis repo.  It calls the code in the appropriate `[SCHEDULE].py` file, and when that code completes, it allows the EC2 server to be shut down.
+* When one of the five schedules triggers (is called by a cron job or by someone clicking the Manual Job button in the web interface), the Beiwe server starts up a new Amazon EC2 server using AWS Batch, and has that EC2 server run a Docker container that includes the code in the Beiwe-Analysis repo.  It calls the code in the appropriate `[SCHEDULE].py` file, and when that code completes, it allows the EC2 server to be shut down.
 
 * The five schedules share Python requirements files in the `Beiwe-Analysis/Pipeline` directory.  Any requirements for running any python2/python3 code must be put in the corresponding `pythonX_requirements.txt` file in the `/Pipeline` directory. The same requirements file will be used for the timed jobs and the manual jobs, so put *all* requirements there.
 
@@ -14,6 +14,8 @@
     * To download the raw data, use the `download_s3_files.py` script. It takes one argument: the name of a local `.zip` file which the raw data will be placed into. The file does not have to exist before calling the script.
 
     * To upload processed data, use the `upload_s3_files.py` script. It takes two arguments: the name of the local `.zip` file which the processed data is in, and the name of the remote file that it will be uploaded to. The local file needs to exist before calling the script, or it will error. The remote file name should be unique; the easiest way to achieve this is to include a timestamp.
+
+* Right now, Beiwe is only configured to handle one Data Pipeline Docker container existing at one time.  This means that if you want different code to be run for different repos, you have to encode that logic in the appropriate `[SCHEDULE].py` file (commented-out examples are included in each file).
 
 
 ## Running the Data Pipeline code locally
