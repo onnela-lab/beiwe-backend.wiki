@@ -31,7 +31,7 @@ Currently, you need to deploy and run a Docker container to the server before yo
     export study_object_id="584b042c2dd65714f0a8c3f4"
     export access_key_ssm_name="beiwe-daa-key-0"
     export secret_key_ssm_name="beiwe-daa-key-1"
-    export region_name="us-west-2"
+    export region_name="us-west-2"                # This needs to match the region in which you've set up AWS Parameter Store
     export server_url="https://mystudy.beiwe.org"
     export FREQ="manually"
     ```
