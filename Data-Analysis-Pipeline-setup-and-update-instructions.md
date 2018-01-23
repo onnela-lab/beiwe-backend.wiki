@@ -2,9 +2,11 @@
 
 ## What runs the Data Pipeline code
 
-*   There are five ways to run code: hourly, daily, weekly, monthly and manually. The first four are run regularly with no user interaction. The fifth is run by pressing a button on the View Study page.
+*   There are five ways to run code: `hourly`, `daily`, `weekly`, `monthly` and `manually`. The first four are run regularly and automatically by a cron job with no user interaction. The fifth is run by clicking a button on the Beiwe web interface's View Study page.  In the `Pipeline` directory in the Beiwe-Analysis repo are five Python files that correspond to each scheduled job: `hourly.py`, `daily.py`, `weekly.py`, `monthly.py`, and `manually.py`.
 
-*   The code that will be run on each of those schedules is the code in the appropriately named `.py` file in this directory (e.g. `daily.py` is run every day). Example code can be found in the `.py` files themselves, along with an explanation of what is provided in the runtime environment.
+*   When one of the five schedules runs, it starts up an Amazon EC2 server using AWS Batch, and has the EC2 server run a Docker container that includes the code in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis/).
+
+* The code that will be run on each of those schedules is the code in the appropriately named `.py` file in this directory (e.g. `daily.py` is run every day). Example code can be found in the `.py` files themselves, along with an explanation of what is provided in the runtime environment.
 
 *   Any requirements for running any python2/python3 code must be put in the corresponding `pythonX_requirements.txt` file, again in this directory. The same requirements file will be used for the timed jobs and the manual jobs, so put *all* requirements there.
 
