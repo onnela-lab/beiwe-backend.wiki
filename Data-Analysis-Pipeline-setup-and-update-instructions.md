@@ -1,18 +1,19 @@
 # Beiwe Data Pipeline Documentation
 
-## What runs the Data Pipeline code
+## How the Data Pipeline code runs
 
-*   There are five ways to run code: `hourly`, `daily`, `weekly`, `monthly` and `manually`. The first four are run regularly and automatically by a cron job with no user interaction. The fifth is run by clicking a button on the Beiwe web interface's View Study page.  In the `Pipeline` directory in the Beiwe-Analysis repo are five Python files that correspond to each scheduled job: `hourly.py`, `daily.py`, `weekly.py`, `monthly.py`, and `manually.py`.
+* There are five ways to run code: `hourly`, `daily`, `weekly`, `monthly` and `manually` (the first four are run regularly and automatically by a cron job with no user interaction; the fifth is run by clicking a button on the Beiwe web interface's View Study page). The `/Pipeline` directory in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis/) has five corresponding Python files: `hourly.py`, `daily.py`, `weekly.py`, `monthly.py`, and `manually.py`.
 
-*   When one of the five schedules runs, it starts up an Amazon EC2 server using AWS Batch, and has the EC2 server run a Docker container that includes the code in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis/).
+* The contents of each `[SCHEDULE].py` file dictate what code gets run on that schedule.  For example, every day, the `daily` job triggers, and it runs the file `daily.py`.  Each `[SCHEDULE].py` file contains example code and an explanation of what is provided in the runtime environment.
 
-* The code that will be run on each of those schedules is the code in the appropriately named `.py` file in this directory (e.g. `daily.py` is run every day). Example code can be found in the `.py` files themselves, along with an explanation of what is provided in the runtime environment.
+* When one of the five schedules triggers (it's called by a cron job or by someone clicking the Manual Job button in the web interface), the Beiwe server starts up a new Amazon EC2 server using AWS Batch, and has that EC2 server run a Docker container that includes the code in the Beiwe-Analysis repo.  It calls the code in the appropriate `[SCHEDULE].py` file, and when that code completes, it allows the EC2 server to be shut down.
 
-*   Any requirements for running any python2/python3 code must be put in the corresponding `pythonX_requirements.txt` file, again in this directory. The same requirements file will be used for the timed jobs and the manual jobs, so put *all* requirements there.
+* The five schedules share Python requirements files in the `Beiwe-Analysis/Pipeline` directory.  Any requirements for running any python2/python3 code must be put in the corresponding `pythonX_requirements.txt` file in the `/Pipeline` directory. The same requirements file will be used for the timed jobs and the manual jobs, so put *all* requirements there.
 
-*   To download the raw data, use the `download_s3_files.py` script. It takes one argument: the name of a local `.zip` file which the raw data will be placed into. The file does not have to exist before calling the script.
+* For your scheduled job to download raw/chunked data from Beiwe and upload pipeline output data back into Beiwe:
+    * To download the raw data, use the `download_s3_files.py` script. It takes one argument: the name of a local `.zip` file which the raw data will be placed into. The file does not have to exist before calling the script.
 
-*   To upload processed data, use the `upload_s3_files.py` script. It takes two arguments: the name of the local `.zip` file which the processed data is in, and the name of the remote file that it will be uploaded to. The local file needs to exist before calling the script, or it will error. The remote file name should be unique; the easiest way to achieve this is to include a timestamp.
+    * To upload processed data, use the `upload_s3_files.py` script. It takes two arguments: the name of the local `.zip` file which the processed data is in, and the name of the remote file that it will be uploaded to. The local file needs to exist before calling the script, or it will error. The remote file name should be unique; the easiest way to achieve this is to include a timestamp.
 
 
 ## Running the Data Pipeline code locally
