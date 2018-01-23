@@ -25,16 +25,29 @@ As long as you provide correct credentials, running your code locally pulls real
 
 Currently, you need to deploy and run a Docker container to the server before you can run your code locally.  This is because to read Beiwe data, the Pipeline code needs to access credentials stored in AWS Parameter Store, and the scheduler running on the Beiwe server is what puts those credentials into AWS Parameter Store in the first place.  Therefore, if you haven't yet run a particular job (like `monthly.py`), there won't yet be any credentials in the Parameter Store for that job, and your local code won't be able to read data from Beiwe.
 
-*   In order to run code locally, you must first set several environment variables. Example shell code to set these variables follows:
+In order to run the code locally:
+
+* Git clone the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis/):
+    ```bash
+    git clone git@github.com:onnela-lab/Beiwe-Analysis.git
+    ```
+
+* Set several environment variables. Here is example shell code to set these variables:
     ```bash
     export study_name="My Test Study"
     export study_object_id="584b042c2dd65714f0a8c3f4"
     export access_key_ssm_name="beiwe-daa-key-0"
     export secret_key_ssm_name="beiwe-daa-key-1"
-    export region_name="us-west-2"                # This needs to match the region in which you've set up AWS Parameter Store
+    export region_name="us-west-2"
     export server_url="https://mystudy.beiwe.org"
     export FREQ="manually"
     ```
+    `access_key_ssm_name` and `secret_key_ssm_name` are defined in `beiwe-backend/pipeline/configs/aws-object-names.json`.
+
+    `region_name` needs to match the region in which you've set up AWS Parameter Store.
+
+    `server_url` is the address of the Beiwe server you've set up.
+
     You have to run this step every time that you run this code from a new shell. If you are unsure if you have to run this step, run `echo $FREQ` and see if it has a value; if it does, you probably don't have to.
 
 *   You will also have to set up your Amazon AWS configuration in order to download and upload data. You do this by running `aws configure` and then entering your credentials at the prompts. You only have to do this once.
