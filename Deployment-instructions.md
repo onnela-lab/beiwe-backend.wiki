@@ -113,6 +113,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 ### Configure your application
 1. `git clone` the `beiwe-backend` repository to your local computer, and navigate to its `cluster-management/general_configuration` directory.
+1. Make sure you're using Python 2.7 inside the `beiwe-backend` directory.  If you have a different version of Python installed on your computer, we recommend installing [pyenv](https://github.com/pyenv/pyenv) and using it to install Python 2.7 as the version of Python to use inside `beiwe-backend`.
 2. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the appropriate values:
     * `AWS_ACCESS_KEY_ID` is the "Access key ID" from the IAM user you created in the step above.
     * `AWS_SECRET_ACCESS_KEY` is the "Secret access key" from the IAM user you created in the step above.
