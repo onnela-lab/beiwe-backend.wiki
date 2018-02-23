@@ -75,7 +75,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
     4. Run `$ sudo service apache2 restart`
 
-7. **Remove any SSH keys you don't recognize** from the file `~/.ssh/authorized_keys`.  (There may be an authorized SSH keys left in that file as part of the AMI generation process.)  But don't delete the key you *do* use to SSH into your server, or you won't be able to get back in!
+7. **Remove any SSH keys you don't recognize** from the file `~/.ssh/authorized_keys` (there may be an authorized SSH key left in that file as part of the AMI generation process).  But don't delete the key you *do* use to SSH into your server, or you won't be able to get back in!
 
 ***
 
