@@ -77,6 +77,8 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 7. **Remove any SSH keys you don't recognize** from the file `~/.ssh/authorized_keys` (there may be an authorized SSH key left in that file as part of the AMI generation process).  But don't delete the key you *do* use to SSH into your server, or you won't be able to get back in!
 
+8. **Create a study** on your new server, and test it by downloading the [Beiwe2 Android app from Google Play](https://play.google.com/store/apps/details?id=org.beiwe.app) or the [Beiwe2 iOS app from the App Store](https://itunes.apple.com/us/app/beiwe2/id1312962738?mt=8) and registering as a participant.  The Beiwe2 app allows you to specify a custom domain name during registration/enrollment; the Beiwe app at [studies.beiwe.org/download](studies.beiwe.org/download) doesn't allow you to use a custom domain (it only connects to [studies.beiwe.org](studies.beiwe.org).
+
 ***
 
 # Robust, scalable setup (configuring a server cluster)
