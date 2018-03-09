@@ -8,6 +8,16 @@ Researchers can edit surveys in the Beiwe web interface, and those surveys are s
 
 * **`timings`**: a list of seven lists of integers.  Each sub-list corresponds to one weekday: Sunday is the first sub-list, Monday is the second sub-list, etc.  Each sublist is a list of integers, and each integer represents a number of seconds past midnight.  For example, this value: `[[28800], [61200], [28800, 61200, 81000], [], [], [], []]` says to show the survey notification on Sundays at 8:00am; on Mondays at 5:00pm; on Tuesdays at 8:00am, 5:00pm, and 10:30pm; and on other days not at all.
 
+* **`content`**: for Tracking Surveys, this is a list of question objects.  For Audio Surveys, this should be a one-item list, where that one item contains the key `'prompt'`.
+
+* **`settings`**: this is a miscellaneous category that can contain a few keys:
+
+    * **`trigger_on_first_download`**: Boolean.  When this JSON file first downloads, should it display a survey notification?
+
+    * **`randomize`, `randomize_with_memory`, `number_of_random_questions`**: all pertain to randomizing question order in a Tracking Survey.
+
+    * **`audio_survey_type`, `sample_rate`**: pertain to the type of audio file saved by an Audio Survey.
+
 ### Example Audio Survey JSON
 
 This specifies an audio survey with the prompt *"Please read this voice recording prompt out loud.  When you're done, press the Save button."*  It records raw/uncompressed audio, at a sample rate of 22,050 Hz.  The survey appears on Sundays at 8:00am; on Mondays at 5:00pm; on Tuesdays at 8:00am, 5:00pm, and 10:30pm; and on other days not at all.
