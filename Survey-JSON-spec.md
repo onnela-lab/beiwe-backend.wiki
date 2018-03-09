@@ -12,7 +12,7 @@ Researchers can edit surveys in the Beiwe web interface, and those surveys are s
 
 * **`settings`**: this is a miscellaneous category that can contain a few keys:
 
-    * **`trigger_on_first_download`**: Boolean.  When this JSON file first downloads, should it display a survey notification?
+    * **`trigger_on_first_download`**: Boolean.  When this JSON file first downloads (usually when the participant enrolls in the study), should it immediately display a survey notification?
 
     * **`randomize`, `randomize_with_memory`, `number_of_random_questions`**: all pertain to randomizing question order in a Tracking Survey.
 
@@ -37,6 +37,8 @@ This specifies an audio survey with the prompt *"Please read this voice recordin
                   'trigger_on_first_download': False}}
 
 ### Example Tracking Survey JSON
+
+This survey appears when it's first downloaded, and at 6:45pm on Mondays thereafter.
 
     {
      'content': [
@@ -139,7 +141,7 @@ This specifies an audio survey with the prompt *"Please read this voice recordin
      'settings': {'number_of_random_questions': None,
       'randomize': False,
       'randomize_with_memory': False,
-      'trigger_on_first_download': False},
+      'trigger_on_first_download': True},
      'survey_type': 'tracking_survey',
      'timings': [[], [67500], [], [], [], [], []]}
     
