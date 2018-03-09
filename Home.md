@@ -17,3 +17,6 @@ Description of Beiwe's server architecture and how that architecture is designed
 
 * [**App Markdown support**](https://github.com/onnela-lab/beiwe-backend/wiki/App-Markdown-support):
 Some customizable text in the Android and iOS apps (mainly the text of survey questions) can be formatted using Markdown syntax.  This page describes which text boxes support formatting and how to use Markdown within Beiwe.
+
+* [**Survey JSON spec**](https://github.com/onnela-lab/beiwe-backend/wiki/Survey-JSON-spec):
+Specification for how the web app saves surveys as JSON files and transmits them to the app.
