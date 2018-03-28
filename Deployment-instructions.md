@@ -149,7 +149,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
     ```
     $ python launch_script.py --help
     ```
-    If any of the above commands fail with error messages about "Instance Profiles", you may be in a situation where you've run parts of the setup multiple times and there are old AWS Instance Profiles hanging around that you need to delete.  You can delete all Instance Profiles by running `python launch_script.py -purge-instance-profiles`, but BE VERY CAREFUL using this command and DO NOT USE IT if you have an Elastic Beanstalk environment actually working, because it will basically wipe everything and force you to restart your setup from scratch.
+    If any of the above commands fail with error messages about "Instance Profiles" or other IAM entities, you may be in a situation where you've run parts of the setup multiple times and there are old AWS Instance Profiles hanging around that you need to delete.  You can delete all Instance Profiles by running `python launch_script.py -purge-instance-profiles`, but BE VERY CAREFUL using this command and DO NOT USE IT if you have an Elastic Beanstalk environment actually working, because it will basically wipe everything and force you to restart your setup from scratch.
 
 ### Set up the AWS Elastic Beanstalk Command-Line Interface (EB CLI)
 1. Install the EB CLI; follow the instructions on this page: [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
