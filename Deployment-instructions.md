@@ -113,39 +113,43 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 ### Configure your application
 1. `git clone` the `beiwe-backend` repository to your local computer, and navigate to its `cluster-management/general_configuration` directory.
-1. Make sure you're using Python 2.7 inside the `beiwe-backend` directory.  If you have a different version of Python installed on your computer, we recommend installing [pyenv](https://github.com/pyenv/pyenv) and using it to install Python 2.7 as the version of Python to use inside `beiwe-backend`.
-2. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the appropriate values:
+2. Make sure you're using Python 2.7 inside the `beiwe-backend` directory.  If you have a different version of Python installed on your computer, we recommend installing [pyenv](https://github.com/pyenv/pyenv) and using it to install Python 2.7 as the version of Python to use inside `beiwe-backend`.
+3. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the appropriate values:
     * `AWS_ACCESS_KEY_ID` is the "Access key ID" from the IAM user you created in the step above.
     * `AWS_SECRET_ACCESS_KEY` is the "Secret access key" from the IAM user you created in the step above.
-3. Copy the file `global_configuration.example.json` to create a new file called `global_configuration.json`.  Open the new `global_configuration.json` file and fill in the appropriate values:
+4. Copy the file `global_configuration.example.json` to create a new file called `global_configuration.json`.  Open the new `global_configuration.json` file and fill in the appropriate values:
     * `DEPLOYMENT_KEY_NAME` is the name of the deployment key you generated above (don't include the ".pem" filename extension).
     * `DEPLOYMENT_KEY_FILE_PATH` is the absolute filepath (including the filename and ".pem" extension) for where the deployment key is stored on your local computer.
     * `VPC_ID`: when you select an AWS region, AWS automatically creates one Virtual Private Cloud (VPC) for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
     * `AWS_REGION` is Amazon's lowercase, hyphenated name for the region you're using.  For example, if your region is "US East (Ohio)", this value should be `us-east-2`; if your region is "Asia Pacific (Sydney)", this value should be `ap-southeast-2`.  You can look up the lowercase, hyphenated names here: http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region
     * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that AWS will send error messages, alarm notifications, and other alert emails to.  This can be whatever you choose, but it should be an email address that the engineer running the Beiwe deployment checks regularly.
-4. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
+5. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
     ```
     $ pip install -r launch_requirements.txt
     ```
-5. Still in the `cluster_management/` directory, run:
+6. Still in the `cluster_management/` directory, run:
     ```
     $ python launch_script.py -help-setup-new-environment
     ```
     Give a name for your environment when prompted to do so; from here on, we'll refer to that name you provided as `[YOUR-ENV-NAME]`.  The script will then automatically create two more configuration files in `cluster_management/environment_configuration`.
-5. In the directory `cluster_management/environment_configuration`, edit both files:
+7. In the directory `cluster_management/environment_configuration`, edit both files:
     * In the file `[YOUR-ENV-NAME]_beiwe_environment_variables.json`:
         * `SENTRY_JAVASCRIPT_DSN`: this should be a `DSN (Public)` value from your Sentry.io account.
         * `SENTRY_ANDROID_DSN`, `SENTRY_ELASTIC_BEANSTALK_DSN`, `SENTRY_DATA_PROCESSING_DSN`: these should all be non-public DSN values from your Sentry.io account.  A DSN identifies which Sentry project errors get submitted to.  If you want Android errors, Elastic Beanstalk errors, and Data Processing errors all lumped together in the same project, you can provide the same DSN for each of those.  If you want the errors grouped in different projects, you can give each one a DSN for a different Sentry project.
         * `DOMAIN`: this is your server's domain name, including subdomains.  (Don't include the http:// or https:// prefix.)
     * The file `[YOUR-ENV-NAME]_beiwe_environment_variables.json` contains default server types for your Beiwe deployment.  You don't *need* to edit this in any way, but you are welcome to do so.
 
-5. `cd` back into `cluster_management/` and enter the commands below.  Each command will prompt you to `Enter the name of the Elastic Beanstalk Environment you want to run this operation on`; provide it with exactly the same environment name you used in the previous step.
+8. `cd` back into `cluster_management/` and enter the commands below.  Each command will prompt you to `Enter the name of the Elastic Beanstalk Environment you want to run this operation on`; provide it with exactly the same environment name you used in the previous step.
     ```
     $ python launch_script.py -create-environment
     $ python launch_script.py -create-manager
     $ python launch_script.py -create-worker
     ```
-    All three of these commands take several minutes to run, because they all involve waiting for AWS to spin up servers.
+    All three of these commands take several minutes to run, because they all involve waiting for AWS to spin up servers.  For more information about what each of these commands does, run:
+    ```
+    $ python launch_script.py --help
+    ```
+    If any of the above commands fail with error messages about "Instance Profiles", you may be in a situation where you've run parts of the setup multiple times and there are old AWS Instance Profiles hanging around that you need to delete.  You can delete all Instance Profiles by running `python launch_script.py -purge-instance-profiles`, but BE VERY CAREFUL using this command and DO NOT USE IT if you have an Elastic Beanstalk environment actually working, because it will basically wipe everything and force you to restart your setup from scratch.
 
 ### Set up the AWS Elastic Beanstalk Command-Line Interface (EB CLI)
 1. Install the EB CLI; follow the instructions on this page: [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
