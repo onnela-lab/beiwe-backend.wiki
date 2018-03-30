@@ -26,7 +26,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 ### Configure security and data storage on your server
 
-1. **SSH into your instance** from your local computer, using the key you selected during the launch process:
+1. **SSH into your instance** from your local computer, using the key you selected during the launch process.  You should store the key somewhere on your computer; on Linux and Mac OS, a good default location is the `~/.ssh` directory.  On Linux, you'll also need to `chmod 600` the key file.  Once you've done that, SSH into your instance like this:
     ```
     $ ssh ubuntu@[Your server's IPv4 address] -i [Filepath of your SSH key]
     ```
