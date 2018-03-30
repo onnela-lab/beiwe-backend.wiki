@@ -42,8 +42,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
         ```
         $ sudo nano /etc/apache2/sites-enabled/000-default.conf
         ```
-    In the Apache config file, find the line beginning with `ServerName`, and replace `beiwe.org` with your domain name. 
- Then restart Apache from the command line like this:
+        In the Apache config file, find the line beginning with `ServerName`, and replace `beiwe.org` with your domain name.  Then restart Apache from the command line like this:
         ```
         $ sudo service apache2 restart
         ```
