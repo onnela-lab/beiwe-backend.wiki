@@ -140,7 +140,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
         * `SENTRY_JAVASCRIPT_DSN`: this should be a `DSN (Public)` value from your Sentry.io account.
         * `SENTRY_ANDROID_DSN`, `SENTRY_ELASTIC_BEANSTALK_DSN`, `SENTRY_DATA_PROCESSING_DSN`: these should all be non-public DSN values from your Sentry.io account.  A DSN identifies which Sentry project errors get submitted to.  If you want Android errors, Elastic Beanstalk errors, and Data Processing errors all lumped together in the same project, you can provide the same DSN for each of those.  If you want the errors grouped in different projects, you can give each one a DSN for a different Sentry project.
         * `DOMAIN`: this is your server's domain name, including subdomains.  (Don't include the http:// or https:// prefix.)
-    * The file `[YOUR-ENV-NAME]_beiwe_environment_variables.json` contains default server types for your Beiwe deployment.  You don't *need* to edit this in any way, but you are welcome to do so.
+    * The file `[YOUR-ENV-NAME]_server_settings.json` contains default server types for your Beiwe deployment.  You don't *need* to edit this in any way, but you are welcome to do so.
 
 8. `cd` back into `cluster_management/` and enter the commands below.  Each command will prompt you to `Enter the name of the Elastic Beanstalk Environment you want to run this operation on`; provide it with exactly the same environment name you used in the previous step.
     ```
