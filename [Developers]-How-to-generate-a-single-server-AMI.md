@@ -13,7 +13,7 @@
     1. `cd` into `beiwe-backend/cluster_management`, open an `ipython` shell, and run this:
         ```
         > from launch_script import do_create_single_server_ami
-        > do_create_single_server_ami([IP_ADDRESS], [KEY_FILENAME])
+        > do_create_single_server_ami([IP_ADDRESS], [DEPLOYMENT_KEY_FULL_FILEPATH_AND_NAME])
         ```
 
 3. Back in the AWS EC2 instances table, select the instance, and click "Actions" -> "Image" -> "Create Image".  Make it public, and link to it in the Beiwe Server Setup Wiki page.
