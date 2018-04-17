@@ -16,4 +16,4 @@
         > do_create_single_server_ami([IP_ADDRESS], [DEPLOYMENT_KEY_FULL_FILEPATH_AND_NAME])
         ```
 
-3. Back in the AWS EC2 instances table, select the instance, and click "Actions" -> "Image" -> "Create Image".  Make it public, and link to it in the Beiwe Server Setup Wiki page.
+3. Back in the AWS EC2 instances table, wait until the instance says *Instance State: running* and *Status Checks: 2/2 checks passed*.  Then select the instance, and click "Actions" -> "Image" -> "Create Image".  Make it public, and link to it in the Beiwe Server Setup Wiki page.
