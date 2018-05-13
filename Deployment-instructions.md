@@ -35,6 +35,10 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
     ```
     $ sed -i -r 's/replace_with_random_string/'$(cat /dev/random | tr -dc \"a-zA-Z0-9\" | fold -w 32 | head -n 1)'/g' ~/beiwe-backend/config/remote_db_env.py
     ```
+    Then reload the Flask app:
+    ```
+    $ touch $HOME/beiwe-backend/wsgi.py
+    ```
 
 3. **Point your domain name to this server**.  (This is a prerequisite for adding an SSL certificate).  In your DNS provider, point an A record to the IPv4 address (labeled "IPv4 Public IP" in the AWS web console's EC2 instances table), or point a CNAME record to the address labeled "Public DNS (IPv4)" in the EC2 instances table.
 
@@ -81,6 +85,17 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 7. **Remove any SSH keys you don't recognize** from the file `~/.ssh/authorized_keys` (there may be an authorized SSH key left in that file as part of the AMI generation process).  But don't delete the key you *do* use to SSH into your server, or you won't be able to get back in!
 
 8. **Create a study** on your new server, and test it by downloading the [Beiwe2 Android app from Google Play](https://play.google.com/store/apps/details?id=org.beiwe.app) or the [Beiwe2 iOS app from the App Store](https://itunes.apple.com/us/app/beiwe2/id1312962738?mt=8) and registering as a participant.  The Beiwe2 app allows you to specify a custom domain name during registration/enrollment; the Beiwe app at [studies.beiwe.org/download](studies.beiwe.org/download) doesn't allow you to use a custom domain (it only connects to [studies.beiwe.org](studies.beiwe.org).
+
+### Updating your AMI deployment
+
+After you've set up your deployment, you may want to update it with new commits from GitHub.  To do that, SSH into your server, and:
+
+1. 
+
+2. Run `pip install -r Requirements.txt`
+
+
+
 
 ***
 
