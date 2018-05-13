@@ -23,7 +23,7 @@ _It's useful to configure and test your Data Pipeline code locally before beginn
 
 As long as you provide correct credentials, running your code locally pulls real raw/batched data from the actual Beiwe server and pushes real Pipeline output data back to the actual Beiwe server; it just runs the Beiwe-Analysis code itself on your local computer instead of inside a Docker container on an EC2 server in an AWS Batch job.
 
-Currently, you need to deploy a Docker container to the server and run it at least once for a schedule before you can run your code locally for that schedule.  This is because to read Beiwe data, the Pipeline code needs to access credentials stored in AWS Parameter Store, and the scheduler running on the Beiwe server is what puts those credentials into AWS Parameter Store in the first place.  Therefore, if you haven't yet run a particular job (like `monthly.py`), there won't yet be any credentials in the Parameter Store for that job, and your local code won't be able to read data from Beiwe.
+Currently, you need to deploy a Docker container to the server and run it at least once for a schedule before you can run your code locally for that schedule.  This is because to read Beiwe data, the Pipeline code needs to access credentials stored in [AWS Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-paramstore.html), and the scheduler running on the Beiwe server is what puts those credentials into AWS Parameter Store in the first place.  Therefore, if you haven't yet run a particular job (like `monthly.py`), there won't yet be any credentials in the Parameter Store for that job, and your local code won't be able to read data from Beiwe.
 
 In order to run the code locally:
 
