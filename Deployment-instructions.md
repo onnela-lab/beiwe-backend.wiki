@@ -86,15 +86,23 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 8. **Create a study** on your new server, and test it by downloading the [Beiwe2 Android app from Google Play](https://play.google.com/store/apps/details?id=org.beiwe.app) or the [Beiwe2 iOS app from the App Store](https://itunes.apple.com/us/app/beiwe2/id1312962738?mt=8) and registering as a participant.  The Beiwe2 app allows you to specify a custom domain name during registration/enrollment; the Beiwe app at [studies.beiwe.org/download](studies.beiwe.org/download) doesn't allow you to use a custom domain (it only connects to [studies.beiwe.org](studies.beiwe.org).
 
-### Updating your AMI deployment
+### Updating your single-server deployment
 
-After you've set up your deployment, you may want to update it with new commits from GitHub.  To do that, SSH into your server, and:
+After you've set up your deployment, you may want to update it with new commits from GitHub.  To do that:
 
-1. 
+1. **Update the code**: SSH into your server, `cd` into `$HOME/beiwe-backend`, and run `$ git pull`.
 
-2. Run `pip install -r Requirements.txt`
+2. **Update requirements**: Run `$ pip install -r Requirements.txt`
 
+3. **Update environment variables**: Now that you've updated the code, check if there are any new variables defined in `config/remote_db_env.py.dummy` that aren't defined in `config/remote_db_env.py`, and if there are any, copy them to `config/remote_db_env.py`, and define them if necessary.
 
+4. **Update cron**: Look at the file `services/ami_cron_target.py`, which has several predefined frequencies: `FIVE_MINUTES` (intended to be run every 5 minutes), `HOURLY`, `FOUR_HOURLY`, `DAILY`, AND `WEEKLY`.  Some predefined frequencies have lists of tasks to run; others are blank.
+
+    Now edit the crontab file with the command `$ crontab -e`.  Don't use `sudo`, because you want to edit the crontab file for the `ubuntu` user, *not* for the `root` user.  If `services/ami_cron_target.py` has any predefined frequencies with tasks to run, make sure those frequencies are also scheduled in the crontab file.  If they aren't in the crontab file, add them at the appropriate schedules.
+
+5. **Update the database schema** by running `$ python manage.py migrate`.
+
+6. **Restart Apache**: `$ sudo service apache2 restart`.
 
 
 ***
