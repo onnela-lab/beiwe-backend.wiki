@@ -92,7 +92,7 @@ After you've set up your deployment, you may want to update it with new commits 
 
 1. **Update the code**: SSH into your server, `cd` into `$HOME/beiwe-backend`, and run `$ git pull`.
 
-2. **Update requirements**: Run `$ sudo pip install -r Requirements.txt`
+2. **Update requirements**: Run `$ pip install -r Requirements.txt`.  If that fails, try it again with `sudo`.
 
 3. **Update environment variables**: Now that you've updated the code, check if there are any new variables defined in `config/remote_db_env.py.dummy` that aren't defined in `config/remote_db_env.py`, and if there are any, copy them to `config/remote_db_env.py`, and define them if necessary.
 
