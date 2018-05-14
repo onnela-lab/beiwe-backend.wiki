@@ -23,7 +23,7 @@
 
 3. **The operating system kills the app.**  To solve this, we’ve:
 
-    1. Started the app with the `START_STICKY` flag, which tells the operating system to try to restart the app if it has killed it [(documentation link)](https://developer.android.com/reference/android/app/Service#start_sticky).
+    1. Started the app with the `START_STICKY` flag, which tells the operating system to try to restart the app if it has killed it [(documentation link)](https://developer.android.com/reference/android/app/Service#start_sticky).  We did this in [commit ebe91f5](https://github.com/onnela-lab/beiwe-android/commit/ebe91f5d30c104e449c145b37a8a5195f1d184a6), app version 2.3.3.
 
     2. Considered making the app a Foreground Process, but decided not to, because that would involve an extra notification appearing.  Actually, can we make the app a Foreground Process? https://developer.android.com/guide/components/activities/process-lifecycle
 
