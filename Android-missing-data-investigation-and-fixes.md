@@ -23,7 +23,7 @@
 
 3. **The operating system kills the app.**  To solve this, we’ve:
 
-    1. Started the app with the `START_STICKY` flag, which keeps the OS from killing it, and/or signals to the OS that it should restart this app if the app gets killed.
+    1. Started the app with the `START_STICKY` flag, which tells the operating system to try to restart the app if it has killed it [(documentation link)](https://developer.android.com/reference/android/app/Service#start_sticky).
 
     2. Considered making the app a Foreground Process, but decided not to, because that would involve an extra notification appearing.  Actually, can we make the app a Foreground Process? https://developer.android.com/guide/components/activities/process-lifecycle
 
