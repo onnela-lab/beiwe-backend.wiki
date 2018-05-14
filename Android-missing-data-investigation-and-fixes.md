@@ -1,13 +1,6 @@
 ## What makes the Android app's BackgroundService stop running?
 
-1. **The app crashes.**  To solve this, we’ve:
-
-    1. Fixed the Crash Handler restart alarm
-
-    2. Fixed several app crashes, including:
-
-        1. A permissions issue that sometimes crashed the app when trying to record the WiFi log: https://github.com/onnela-lab/beiwe-android/issues/34
-
+1. **The app crashes.**  To solve this, we fixed the Crash Handler restart alarm.  We had previously built code to restart the app if it crashed, but there was a bug in the way we were telling it to restart, so it wasn't working.  We fixed this in [commit 1a6c0e8](https://github.com/onnela-lab/beiwe-android/commit/1a6c0e81fe3072fcd668177eecb4daab72321484), app version 2.3.0.
 
 2. **The user closes the app using the App Switcher.**
 
@@ -40,3 +33,10 @@ During our testing, we did not observe any files get stuck on the phone and fail
 3. **Redid file upload timeout logic:** the file upload function has a built-in timeout to keep it from running for too long.  Previously, this timeout was set to be the file upload frequency (which is customizable for each study) minus 2.5 seconds, the idea being to prevent one call of the file upload function from overlapping with the next call.  However, if the file upload frequency was set to something very low, like 10 seconds, that would mean that each file upload function would time out after 7.5 seconds.  If a large file took more than 7.5 seconds to upload, it would never actually be uploaded to the server, and it would remain stuck on the phone.  After adding the Java `synchronize` keyword to the file upload function, we no longer needed to prevent the file upload function from being called while it was still running, since even if it’s called, it shouldn’t actually start until the previous call has finished.  Therefore, we hardcoded the file upload timeout to one hour, which should be long enough for the largest data files on the slowest WiFi connections.  We also added functionality to log errors in both Sentry and the Android App Log file if the app ever does hit the upload timeout.
 
 All three of these fixes are in commit [971312b](https://github.com/onnela-lab/beiwe-android/commit/971312bbdbb04c4fc822aefae508457f403bab37), released with version 2.3.3 of the Android app.
+
+
+## Other issues we fixed
+We fixed several other bugs that may have either been crashing the BackgroundService or preventing the app from writing one type of data or another:
+
+1. A permissions issue that sometimes crashed the app when trying to record the WiFi log: https://github.com/onnela-lab/beiwe-android/issues/34
+
