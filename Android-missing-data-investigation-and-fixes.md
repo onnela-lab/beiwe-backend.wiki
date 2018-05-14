@@ -1,18 +1,8 @@
 ## What makes the Android app's BackgroundService stop running?
 
-1. **The app crashes.**  To solve this, we fixed the Crash Handler restart alarm.  We had previously built code to restart the app if it crashed, but there was a bug in the way we were telling it to restart, so it wasn't working.  We fixed this in [commit 1a6c0e8](https://github.com/onnela-lab/beiwe-android/commit/1a6c0e81fe3072fcd668177eecb4daab72321484), app version 2.3.0.
+1. **The app crashes.**  We had previously built a Crash Handler with code to restart the app if it crashed, but there was a bug in the way we were telling it to restart, so it wasn't working.  We fixed the Crash Handler's restart code in [commit 1a6c0e8](https://github.com/onnela-lab/beiwe-android/commit/1a6c0e81fe3072fcd668177eecb4daab72321484), app version 2.3.0.
 
-2. **The user closes the app using the App Switcher.**
-
-    1. When this happens, we can’t stop the BackgroundSerivce from dying, based on these sources:
-
-        1 . "A service runs in the main thread of its hosting process; the service does not create its own thread and does not run in a separate process unless you specify otherwise." source: https://developer.android.com/guide/components/services
-
-        2. https://stackoverflow.com/a/39313881
-
-        3. https://fabcirablog.weebly.com/blog/creating-a-never-ending-background-service-in-android
-
-    2. When the app gets killed, we make it restart.  Were we already doing that?
+2. **The user closes the app using the App Switcher.**  When the user closes the Beiwe app from the phone's App Switcher, the BackgroundService gets killed.  In `BackgroundService.java`, we were already calling `restartService()` inside `onTaskRemoved()`; that appears to make the app restart.
 
 3. **The operating system kills the app.**  To solve this, we’ve:
 
