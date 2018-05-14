@@ -1,3 +1,34 @@
+## What makes the Android app's BackgroundService stop running?
+
+1. **The app crashes.**  To solve this, we’ve:
+
+    1. Fixed the Crash Handler restart alarm
+
+    2. Fixed several app crashes, including:
+
+        1. A permissions issue that sometimes crashed the app when trying to record the WiFi log: https://github.com/onnela-lab/beiwe-android/issues/34
+
+
+2. **The user closes the app using the App Switcher.**
+
+    1. When this happens, we can’t stop the BackgroundSerivce from dying, based on these sources:
+
+        1 . "A service runs in the main thread of its hosting process; the service does not create its own thread and does not run in a separate process unless you specify otherwise." source: https://developer.android.com/guide/components/services
+
+        2. https://stackoverflow.com/a/39313881
+
+        3. https://fabcirablog.weebly.com/blog/creating-a-never-ending-background-service-in-android
+
+    2. When the app gets killed, we make it restart.  Were we already doing that?
+
+3. **The operating system kills the app.**  To solve this, we’ve:
+
+    1. Started the app with the `START_STICKY` flag, which keeps the OS from killing it, and/or signals to the OS that it should restart this app if the app gets killed.
+
+    2. Considered making the app a Foreground Process, but decided not to, because that would involve an extra notification appearing.  Actually, can we make the app a Foreground Process? https://developer.android.com/guide/components/activities/process-lifecycle
+
+
+
 ## Data upload: do files ever fail to upload and get stuck on the phone?
 
 During our testing, we did not observe any files get stuck on the phone and fail to upload to the server.  However, we did find and fix several code problems that could theoretically have caused this to happen:
