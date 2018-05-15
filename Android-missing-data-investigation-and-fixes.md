@@ -11,6 +11,16 @@
     2. Considered making the app a Foreground Process, but decided not to, because that would involve an extra notification appearing.  Actually, can we make the app a Foreground Process? https://developer.android.com/guide/components/activities/process-lifecycle
 
 
+## How do we restart the app if it’s not running?
+
+1. **We added more Intent triggers to BootListener to restart the app**, including `SMS_RECEIVED` and `DATE_CHANGED`.  We did this in [commit 334a2fd](https://github.com/onnela-lab/beiwe-android/commit/334a2fdc2f7197f2415f266555ce429671cc6340), app version 2.3.2.  There are other intents we should add: https://developer.android.com/guide/components/broadcast-exceptions
+
+2. **We added a repeating timer that goes off every two minutes and tells the BackgroundService to restart if it has stopped.**  We did this in [commit ebe91f5](https://github.com/onnela-lab/beiwe-android/commit/ebe91f5d30c104e449c145b37a8a5195f1d184a6), app version 2.3.3.  We believe there’s no problem with sending a start signal to the BackgroundService as frequently as we please.  If the BackgroundService is already running, calling startService will have not stop and restart the service.  According to [the documentation for the startService command](https://developer.android.com/reference/android/content/Context.html#startService(android.content.Intent)), *"If this service is not already running, it will be instantiated and started (creating a process for it if needed); if it is running then it remains running."*
+
+    The restart alarm persists, even when the app crashes or isn’t running.  While plugging the app into a debugger, we used the command `adb shell dumpsys alarm | grep beiwe` to see the alarms registered for the Beiwe app.  Alarms remained registered through app crashes, App Not Responding (ANR) errors, and events where someone killed the app from the task switcher and we disabled the app’s automatic restart code.  We weren’t able to test the event where the operating system kills the app, because when that happens is unpredictable, and it often takes several hours.
+
+
+
 
 ## Data upload: do files ever fail to upload and get stuck on the phone?
 
