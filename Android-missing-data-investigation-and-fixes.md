@@ -8,12 +8,11 @@ Most of the missing data files come from periods when there are no data files of
 
 2. **The user closes the app using the App Switcher.**  When the user closes the Beiwe app from the phone's App Switcher, the BackgroundService gets killed.  In `BackgroundService.java`, we were already calling `restartService()` inside `onTaskRemoved()`; that appears to make the app restart.
 
-3. **The operating system kills the app.**  To solve this, we’ve:
+3. **The operating system kills the app.**  To solve this:
 
-    1. Started the app with the `START_STICKY` flag, which tells the operating system to try to restart the app if it has killed it [(documentation link)](https://developer.android.com/reference/android/app/Service#start_sticky).  We did this in [commit ebe91f5](https://github.com/onnela-lab/beiwe-android/commit/ebe91f5d30c104e449c145b37a8a5195f1d184a6), app version 2.3.3.
+    1. **We started the app with the `START_STICKY` flag**, which tells the operating system to try to restart the app if it has killed it [(documentation link)](https://developer.android.com/reference/android/app/Service#start_sticky).  We did this in [commit ebe91f5](https://github.com/onnela-lab/beiwe-android/commit/ebe91f5d30c104e449c145b37a8a5195f1d184a6), app version 2.3.3.
 
-    2. Considered making the app a Foreground Process, but decided not to, because that would involve an extra notification appearing.  Actually, can we make the app a Foreground Process? https://developer.android.com/guide/components/activities/process-lifecycle
-
+    2. **We considered making the app a Foreground Service**, because Foreground Services don't get killed when their apps are killed from the task switcher.  We decided against doing this, because Foreground Services need to display an extra notification in the Notification Bar while they're running.  *(Foreground Services are mostly used for apps that play audio or make phone calls; the purpose of the notification is to allow you to control the audio player or phone app even when you've switched away from it; see [this documentation link](https://developer.android.com/guide/components/services#Foreground))*
 
 ## How do we restart the app if it’s not running?
 
