@@ -20,6 +20,14 @@
     The restart alarm persists, even when the app crashes or isn’t running.  While plugging the app into a debugger, we used the command `adb shell dumpsys alarm | grep beiwe` to see the alarms registered for the Beiwe app.  Alarms remained registered through app crashes, App Not Responding (ANR) errors, and events where someone killed the app from the task switcher and we disabled the app’s automatic restart code.  We weren’t able to test the event where the operating system kills the app, because when that happens is unpredictable, and it often takes several hours.
 
 
+## Do data files ever fail to get written?
+
+1. **Survey Answers Files:** We found and fixed one issue on an old Android 4 phone where a Survey Answers file wasn’t being written properly for one survey on a UPenn study.  The app was crashing because it was assuming that a variable was a String, but it wasn’t in fact a String; we changed it to force it to be a String.  This issue was probably not widespread, and it was apparent to the user, because when the user submitted the survey, the notification for that survey didn’t go away, although notifications for all other surveys did.  This is [beiwe-android issue #31](https://github.com/onnela-lab/beiwe-android/issues/31), and it should be fixed in [commit 336f51a](https://github.com/onnela-lab/beiwe-android/commit/336f51a019093708f94eece8f89f9700be17eee3), app version 2.3.2.
+
+2. **Audio Files:** We’ve found stack traces in which the app crashed while trying to write an audio recording file.
+
+3. **Sometimes the app fails to write data because the phone has no free storage space.**  We’ve received several crash reports with the error message “write failed: ENOSPC (no space left on device)”.  https://github.com/onnela-lab/beiwe-android/issues/32  We decided not to do anything about this; there’s nothing 
+
 
 
 ## Data upload: do files ever fail to upload and get stuck on the phone?
