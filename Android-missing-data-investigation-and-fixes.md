@@ -16,7 +16,7 @@ Most of the missing data files come from periods when there are no data files of
 
 ## How do we restart the app if it’s not running?
 
-1. **We added more Intent triggers to BootListener to restart the app**, including `SMS_RECEIVED` and `DATE_CHANGED`.  We did this in [commit 334a2fd](https://github.com/onnela-lab/beiwe-android/commit/334a2fdc2f7197f2415f266555ce429671cc6340), app version 2.3.2.  There are other intents we should add: https://developer.android.com/guide/components/broadcast-exceptions
+1. **We added more Intent triggers to BootListener to restart the app**, including `SMS_RECEIVED`, meaning that any time the phone receives an SMS, it wakes up the Beiwe BackgroundService if it's not already running.
 
 2. **We added a repeating timer that goes off every two minutes and tells the BackgroundService to restart if it has stopped.**  We did this in [commit ebe91f5](https://github.com/onnela-lab/beiwe-android/commit/ebe91f5d30c104e449c145b37a8a5195f1d184a6), app version 2.3.3.  We believe there’s no problem with sending a start signal to the BackgroundService as frequently as we please.  If the BackgroundService is already running, calling startService will have not stop and restart the service.  According to [the documentation for the startService command](https://developer.android.com/reference/android/content/Context.html#startService(android.content.Intent)), *"If this service is not already running, it will be instantiated and started (creating a process for it if needed); if it is running then it remains running."*
 
@@ -31,11 +31,11 @@ Most of the missing data files come from periods when there are no data files of
 
 ## Do data files ever fail to get written?
 
-1. **Survey Answers Files:** We found and fixed one issue on an old Android 4 phone where a Survey Answers file wasn’t being written properly for one survey on a UPenn study.  The app was crashing because it was assuming that a variable was a String, but it wasn’t in fact a String; we changed it to force it to be a String.  This issue was probably not widespread, and it was apparent to the user, because when the user submitted the survey, the notification for that survey didn’t go away, although notifications for all other surveys did.  This is [beiwe-android issue #31](https://github.com/onnela-lab/beiwe-android/issues/31), and it should be fixed in [commit 336f51a](https://github.com/onnela-lab/beiwe-android/commit/336f51a019093708f94eece8f89f9700be17eee3), app version 2.3.2.
+1. **Survey Answers Files:** We found and fixed one issue on an old Android 4 phone where a Survey Answers file wasn’t being written properly for one survey on a UPenn study.  The app was crashing because it was assuming that a variable was a String, but it wasn’t in fact a String; we changed it to force it to be a String.  This issue was probably not widespread.  This issue was apparent to the user, because when the user submitted other surveys, their notifications went away, but when the user submitted this survey, the notification persisted.  This is [beiwe-android issue #31](https://github.com/onnela-lab/beiwe-android/issues/31), and it should be fixed in [commit 336f51a](https://github.com/onnela-lab/beiwe-android/commit/336f51a019093708f94eece8f89f9700be17eee3), app version 2.3.2.
 
-2. **Audio Files:** We’ve found stack traces in which the app crashed while trying to write an audio recording file.
+2. **Audio Files:** We’ve found stack traces in which the app crashed while trying to write an audio recording file.  These are beiwe-android [issue #22](https://github.com/onnela-lab/beiwe-android/issues/22) and [issue #33](https://github.com/onnela-lab/beiwe-android/issues/33).  We have not fixed this yet.
 
-3. **Sometimes the app fails to write data because the phone has no free storage space.**  We’ve received several crash reports with the error message “write failed: ENOSPC (no space left on device)”.  https://github.com/onnela-lab/beiwe-android/issues/32  We decided not to do anything about this; there’s nothing 
+3. **Sometimes the app fails to write data because the phone has no free storage space.**  We’ve received several crash reports with the error message 'write failed: ENOSPC (no space left on device)' ([beiwe-android issue #32](https://github.com/onnela-lab/beiwe-android/issues/32)).  We haven't done anything about this issue, because handling the out-of-storage scenario is complicated and unpredictable.
 
 
 
