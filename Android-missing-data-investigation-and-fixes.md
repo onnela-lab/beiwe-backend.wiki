@@ -51,9 +51,19 @@ All three of these fixes are in commit [971312b](https://github.com/onnela-lab/b
 
 ## Survey notification issues
 
-1. Survey notifications weren’t coming through because the BackgroundService wasn’t running.  We’ve made the BackgroundService run more reliably, and that should solve the problems.
+**We discovered that the Android app's survey notifications weren’t reliably appearing because the BackgroundService wasn’t running**.  In our testing, we found that if a survey notification alarm fires when the BackgroundService isn't running, the app *doesn't* get woken up to handle it, and therefore the app doesn't make a notification appear.  Our testing showed that missed survey notifications coincided with periods when the BackgroundService was not running.  The next time the app does wake up, it looks at survey notification schedules and it shows any notifications that it missed showing (we observed the app reliably do this during testing).
 
-2. We considered making survey notification alarms themselves wake up the BackgroundService, but decided against it.  In order to 
+Our fixes to make the BackgroundService run more consistently (described above) should fix this problem.  In our tests after making the BackgroundService run more consistently, we have always seen survey notifications appear very close to their exact scheduled times, although they have been up to 4 minutes late.
+
+We considered making survey notification alarms themselves wake up the BackgroundService if it's not running, but we decided against it.  In order to have an alarm wake up the BackgroundService, we would have to register it with a hard-coded ID in the Android Manifest file.  Furthermore, every alarm needs a unique ID, which means it would be difficult to create multiple survey alarms.  We thought of two implementation options: either have one alarm schedule all surveys, or create a fixed number of unique IDs that could be allocated to survey alarms.  Both solutions would be complicated and brittle, so we decided to leave the architecture as-is, and not make survey notification alarms wake up the BackgroundService.  Instead, we'll rely on other features to keep the BackgroundService running and to wake it up more frequently if it dies.
+
+We also went through several other theories about why survey notifications weren't reliably coming through at the scheduled times, including:
+
+1. Errors in the survey scheduling code.  But we inspected and tested the survey scheduling logic on the Android app, and we believe it works correctly.
+
+2. Issues caused by survey branching logic.  We've looked, but we haven't found any way that survey branching logic could affect the survey schedules.  Survey branching logic only seems to affect the app when the survey is open, which at least in the Android app is after and separate from the notification scheduling logic.
+
+3. Surveys getting rescheduled too frequently.  We briefly considered that one of the problems might be the phone downloading new surveys from the server too frequently, and overwriting previously-scheduled survey notification alarms.  But after inspecting the code, we verified that when the app downloads surveys from the server, it checks whether the survey schedules have changed, and it only updates the scheduled survey notifications if the schedules are different than the last time the app downloaded surveys.
 
 
 
