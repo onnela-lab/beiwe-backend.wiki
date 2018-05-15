@@ -20,6 +20,12 @@
     The restart alarm persists, even when the app crashes or isn’t running.  While plugging the app into a debugger, we used the command `adb shell dumpsys alarm | grep beiwe` to see the alarms registered for the Beiwe app.  Alarms remained registered through app crashes, App Not Responding (ANR) errors, and events where someone killed the app from the task switcher and we disabled the app’s automatic restart code.  We weren’t able to test the event where the operating system kills the app, because when that happens is unpredictable, and it often takes several hours.
 
 
+
+## When the app is running, is it always recording data?
+
+
+
+
 ## Do data files ever fail to get written?
 
 1. **Survey Answers Files:** We found and fixed one issue on an old Android 4 phone where a Survey Answers file wasn’t being written properly for one survey on a UPenn study.  The app was crashing because it was assuming that a variable was a String, but it wasn’t in fact a String; we changed it to force it to be a String.  This issue was probably not widespread, and it was apparent to the user, because when the user submitted the survey, the notification for that survey didn’t go away, although notifications for all other surveys did.  This is [beiwe-android issue #31](https://github.com/onnela-lab/beiwe-android/issues/31), and it should be fixed in [commit 336f51a](https://github.com/onnela-lab/beiwe-android/commit/336f51a019093708f94eece8f89f9700be17eee3), app version 2.3.2.
@@ -43,8 +49,31 @@ During our testing, we did not observe any files get stuck on the phone and fail
 All three of these fixes are in commit [971312b](https://github.com/onnela-lab/beiwe-android/commit/971312bbdbb04c4fc822aefae508457f403bab37), released with version 2.3.3 of the Android app.
 
 
+## Survey notification issues
+
+1. Survey notifications weren’t coming through because the BackgroundService wasn’t running.  We’ve made the BackgroundService run more reliably, and that should solve the problems.
+
+2. We considered making survey notification alarms themselves wake up the BackgroundService, but decided against it.  In order to 
+
+
+
+## Does the server decrypt all uploaded files?
+
+1. How many files had issues being decrypted?
+
+
+
+## Does raw data ever fail to get batched/indexed properly?
+
+1. Why are Survey Answers and Survey Timings files sometimes in the wrong folders on S3?
+
+2. How many files had issues getting batched?
+
+
+
 ## Other issues we fixed
 We fixed several other bugs that may have either been crashing the BackgroundService or preventing the app from writing one type of data or another:
 
 1. A permissions issue that sometimes crashed the app when trying to record the WiFi log: https://github.com/onnela-lab/beiwe-android/issues/34
 
+2. Two separate issues that sometimes crashed the app during registration: https://github.com/onnela-lab/beiwe-android/issues/29 and https://github.com/onnela-lab/beiwe-android/issues/30
