@@ -1,3 +1,7 @@
+We have determined that most of the missing Android data is from periods when the app's BackgroundProcess stopped running.  During testing, we frequently observed the BackgroundProcess stop running and fail to restart, and we saw that coincide with periods of missing data.
+
+Most of the missing data files come from periods when there are no data files of any type: no accelerometer data, no app log, no regular WiFi logs, etc.; this pattern indicates that for those periods, the entire app wasn't running.  Furthermore, at the end of a period of missing data, the data usually resume for many datastreams all at once (in the same second), and that usually coincides with the statement `started with flag 0` in the App Log file, which indicates that the BackgroundService just received a signal to start.
+
 ## What makes the Android app's BackgroundService stop running?
 
 1. **The app crashes.**  We had previously built a Crash Handler with code to restart the app if it crashed, but there was a bug in the way we were telling it to restart, so it wasn't working.  We fixed the Crash Handler's restart code in [commit 1a6c0e8](https://github.com/onnela-lab/beiwe-android/commit/1a6c0e81fe3072fcd668177eecb4daab72321484), app version 2.3.0.
@@ -53,6 +57,8 @@ All three of these fixes are in commit [971312b](https://github.com/onnela-lab/b
 
 **We discovered that the Android app's survey notifications weren’t reliably appearing because the BackgroundService wasn’t running**.  In our testing, we found that if a survey notification alarm fires when the BackgroundService isn't running, the app *doesn't* get woken up to handle it, and therefore the app doesn't make a notification appear.  Our testing showed that missed survey notifications coincided with periods when the BackgroundService was not running.  The next time the app does wake up, it looks at survey notification schedules and it shows any notifications that it missed showing (we observed the app reliably do this during testing).
 
+*(FYI, when the Beiwe Android app stops running, any survey notifications that were already showing in the Notification Bar (at the top of the screen) will continue to show.  It's the Android operating system, and not the Beiwe app, that shows them, so even when the Beiwe app stops running, the Android OS shows those notifications.)*
+
 Our fixes to make the BackgroundService run more consistently (described above) should fix this problem.  In our tests after making the BackgroundService run more consistently, we have always seen survey notifications appear very close to their exact scheduled times, although they have been up to 4 minutes late.
 
 We considered making survey notification alarms themselves wake up the BackgroundService if it's not running, but we decided against it.  In order to have an alarm wake up the BackgroundService, we would have to register it with a hard-coded ID in the Android Manifest file.  Furthermore, every alarm needs a unique ID, which means it would be difficult to create multiple survey alarms.  We thought of two implementation options: either have one alarm schedule all surveys, or create a fixed number of unique IDs that could be allocated to survey alarms.  Both solutions would be complicated and brittle, so we decided to leave the architecture as-is, and not make survey notification alarms wake up the BackgroundService.  Instead, we'll rely on other features to keep the BackgroundService running and to wake it up more frequently if it dies.
@@ -64,6 +70,8 @@ We also went through several other theories about why survey notifications weren
 2. Issues caused by survey branching logic.  We've looked, but we haven't found any way that survey branching logic could affect the survey schedules.  Survey branching logic only seems to affect the app when the survey is open, which at least in the Android app is after and separate from the notification scheduling logic.
 
 3. Surveys getting rescheduled too frequently.  We briefly considered that one of the problems might be the phone downloading new surveys from the server too frequently, and overwriting previously-scheduled survey notification alarms.  But after inspecting the code, we verified that when the app downloads surveys from the server, it checks whether the survey schedules have changed, and it only updates the scheduled survey notifications if the schedules are different than the last time the app downloaded surveys.
+
+We have not figured out any cause of the problems with iOS survey notifications not appearing on time.
 
 
 
