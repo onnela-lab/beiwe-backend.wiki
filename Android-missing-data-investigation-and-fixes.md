@@ -1,4 +1,4 @@
-We have determined that most of the missing Android data is from periods when the app's BackgroundProcess stopped running.  During testing, we frequently observed the BackgroundProcess stop running and fail to restart, and we saw that coincide with periods of missing data.
+**We have determined that most of the missing Android data is from periods when the app's BackgroundProcess stopped running.**  During testing, we frequently observed the BackgroundProcess stop running and fail to restart, and we saw that coincide with periods of missing data.
 
 Most of the missing data files come from periods when there are no data files of any type: no accelerometer data, no app log, no regular WiFi logs, etc.; this pattern indicates that for those periods, the entire app wasn't running.  Furthermore, at the end of a period of missing data, the data usually resume for many datastreams all at once (in the same second), and that usually coincides with the statement `started with flag 0` in the App Log file, which indicates that the BackgroundService just received a signal to start.
 
@@ -71,7 +71,7 @@ We also went through several other theories about why survey notifications weren
 
 3. Surveys getting rescheduled too frequently.  We briefly considered that one of the problems might be the phone downloading new surveys from the server too frequently, and overwriting previously-scheduled survey notification alarms.  But after inspecting the code, we verified that when the app downloads surveys from the server, it checks whether the survey schedules have changed, and it only updates the scheduled survey notifications if the schedules are different than the last time the app downloaded surveys.
 
-We have not figured out any cause of the problems with iOS survey notifications not appearing on time.
+**We have not figured out any cause of the problems with iOS survey notifications not appearing on time.**
 
 
 
