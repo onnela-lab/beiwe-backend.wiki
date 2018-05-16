@@ -15,7 +15,7 @@ Description of what Beiwe does to raw data files (uploaded from the Android and 
 * [**Scalability**](https://github.com/onnela-lab/beiwe-backend/wiki/Scalability):
 Description of Beiwe's server architecture and how that architecture is designed for scalability and downtime tolerance.
 
-* [**Android missing data investigation and fixes**](https://github.com/onnela-lab/beiwe-backend/wiki/Android-missing-data-investigation-and-fixes): Description of what we did in March, April, and May of 2018 to investigate the problems of missing data and missing survey notifications on Android phones.  Includes explanations of what we believe the root causes were, what we looked at, what we fixed, and what we didn't fix.
+* [**Android missing data investigation and fixes**](https://github.com/onnela-lab/beiwe-backend/wiki/Android-missing-data-investigation-and-fixes): Description of what we did in March 2018-May 2018 to investigate the problems of missing data and missing survey notifications on Android phones.  Includes explanations of what we believe the root causes were, what we looked at, what we fixed, and what we didn't fix.
 
 * [**App Markdown support**](https://github.com/onnela-lab/beiwe-backend/wiki/App-Markdown-support):
 Some customizable text in the Android and iOS apps (mainly the text of survey questions) can be formatted using Markdown syntax.  This page describes which text boxes support formatting and how to use Markdown within Beiwe.
