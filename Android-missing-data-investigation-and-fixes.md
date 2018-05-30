@@ -24,11 +24,6 @@ Most of the missing data files come from periods when there are no data files of
 
 
 
-## When the app is running, is it always recording data?
-
-
-
-
 ## Do data files ever fail to get written?
 
 1. **Survey Answers Files:** We found and fixed one issue on an old Android 4 phone where a Survey Answers file wasn’t being written properly for one survey on a UPenn study.  The app was crashing because it was assuming that a variable was a String, but it wasn’t in fact a String; we changed it to force it to be a String.  This issue was probably not widespread.  This issue was apparent to the user, because when the user submitted other surveys, their notifications went away, but when the user submitted this survey, the notification persisted.  This is [beiwe-android issue #31](https://github.com/onnela-lab/beiwe-android/issues/31), and it should be fixed in [commit 336f51a](https://github.com/onnela-lab/beiwe-android/commit/336f51a019093708f94eece8f89f9700be17eee3), app version 2.3.2.
