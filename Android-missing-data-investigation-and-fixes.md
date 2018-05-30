@@ -80,6 +80,8 @@ We also went through several other theories about why survey notifications weren
 
     1. Some of these corrupt files were created on phones that ran out of storage space.  For one user, we got the crash report `write failed: ENOSPC (No space left on device)` several times over a period of a few hours, and files created during that period were impossible to encrypt.  We investigated the Android file-writing code, and found out that when the phone ran out of storage space, it was possible to create a file that didn't include a decryption key.  We fixed the Android code so that if it can't write the decryption key, it won't create a file without a key, it will instead keep trying to create the file until it successfully writes the key.  We fixed it in [commit e092597](https://github.com/onnela-lab/beiwe-android/commit/e092597b78042d0d54885c9cb778410daeb3c01e), app version 2.3.3.
 
+    2. Some of these corrupt files are iOS survey timings files.  There may be some problem with how those files get written, but we're not sure what it is.
+
 
 
 ## Does raw data ever fail to get batched/indexed properly?
