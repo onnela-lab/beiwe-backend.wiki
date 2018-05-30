@@ -30,7 +30,7 @@ Most of the missing data files come from periods when there are no data files of
 
 2. **Audio Files:** We’ve found stack traces in which the app crashed while trying to write an audio recording file.  These are beiwe-android [issue #22](https://github.com/onnela-lab/beiwe-android/issues/22) (which we fixed) and [issue #33](https://github.com/onnela-lab/beiwe-android/issues/33) (which we didn't fix).  We don't know if either of these issues caused audio recording files to fail to be written.
 
-3. **Sometimes the app fails to write data because the phone has no free storage space.**  We’ve received several crash reports with the error message 'write failed: ENOSPC (no space left on device)' ([beiwe-android issue #32](https://github.com/onnela-lab/beiwe-android/issues/32)).  We haven't done anything about this issue, because handling the out-of-storage scenario is complicated and unpredictable.
+3. **Sometimes the app fails to write data because the phone has no free storage space.**  We’ve received several crash reports with the error message `write failed: ENOSPC (no space left on device)` ([beiwe-android issue #32](https://github.com/onnela-lab/beiwe-android/issues/32)).  There's no way for us to comprehensively fix this issue, because handling the out-of-storage scenario is complicated and unpredictable.
 
 
 
