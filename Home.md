@@ -4,7 +4,7 @@
 How to set up your own Beiwe deployment on Amazon Web Services, either as a single server (easier, but not scalable), or as a cluster of servers (complicated, but scalable).
 
 * [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
-Complementary guide to **Deployment instructions** with extra help materials for non-IT-users setting up Beiwe (single server or cluster of servers) for the first time. 
+Complementary guide to [Deployment instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions) with extra help materials for non-IT-users setting up Beiwe (single server or cluster of servers) for the first time. 
 
 * [**Data Analysis Pipeline setup and update instructions**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions):
 How to update the code that gets run automatically or manually as part of the Data Analysis Pipeline.  The Pipeline runs the code in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis).
