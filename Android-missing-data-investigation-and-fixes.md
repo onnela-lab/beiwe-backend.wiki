@@ -76,7 +76,7 @@ We also went through several other theories about why survey notifications weren
 
 ## Does the server fail to decrypt files or fail to batch/index them?
 
-1. Over a 2-month period when 2 million data files were uploaded, we have records of 60 files being impossible to encrypt or crashing the batching/indexing code.  These 60 files are from both Android and iOS phones.  Because the number of files is so small (0.003%), we don't think this is a major cause of missing data.
+1. **0.003% of files are corrupt.** Over a 2-month period when 2 million data files were uploaded, we have records of 60 files being impossible to encrypt or crashing the batching/indexing code.  These 60 files are from both Android and iOS phones.  Because the number of files is so small, we don't think this is a major cause of missing data.
 
     1. Some of these corrupt files were created on phones that ran out of storage space.  For one user, we got the crash report `write failed: ENOSPC (No space left on device)` several times over a period of a few hours, and files created during that period were impossible to encrypt.  We investigated the Android file-writing code, and found out that when the phone ran out of storage space, it was possible to create a file that didn't include a decryption key.  We fixed the Android code so that if it can't write the decryption key, it won't create a file without a key, it will instead keep trying to create the file until it successfully writes the key.  We fixed it in [commit e092597](https://github.com/onnela-lab/beiwe-android/commit/e092597b78042d0d54885c9cb778410daeb3c01e), app version 2.3.3.
 
@@ -84,6 +84,11 @@ We also went through several other theories about why survey notifications weren
 
 2. **Sometimes Survey Timings data is in the wrong folder.**  We found the root cause of this bug, but decided it would be too much work to fix right now.  This only affects Survey Timings data; it doesn't affect any other data stream, because Survey Timings is the only data that is both grouped by survey ID and batched into time bins.  The bug never loses data; it just puts Survey Timings data into the wrong file.  We made some abortive attempts at fixing it; they're on the [surveytimeings_interleaveing_fixes branch](https://github.com/onnela-lab/beiwe-backend/tree/surveytimeings_interleaveing_fixes) if we ever want to resume fixing this.
 
+3. **Sometimes there are more Survey Timings files than Survey Answers files.**  We've received reports of this, although we haven't seen it.  There are two reasons why this could happen:
+
+    1. If someone begins taking a survey but doesn't submit it, that should create Survey Timings data but no Survey Answers data.
+
+    2. The Android app only generates Survey Timings data when users take questionnaire surveys, but I believe that the iOS app also generates Survey Timings data when a user takes an audio survey.
 
 
 ## Other issues we fixed
