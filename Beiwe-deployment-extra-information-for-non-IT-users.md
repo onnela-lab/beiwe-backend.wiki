@@ -162,7 +162,7 @@ If you are using Windows subsystem for linux, ensure that all the files in `clus
 You should see the following first few lines of output when you create your environment:
 ![](https://github.com/lennku/beiwe/blob/master/16b.PNG) 
 
-*Please note that in the event you wish to terminate the environment, ensure on the AWS console that you have terminated the environment, RDS, and S3 buckets, otherwise the EC2 instances will regenerate and continue to incur charge. Also note that You may need to delete the security groups as well before you can successfully terminate the environment and RDS. These components can all be found using the search bar at the top of the page in AWS console. 
+*Please note that in the event you wish to terminate the environment, ensure on the AWS console that you have terminated the environment, RDS, and S3 buckets, otherwise your AWS will continue to incur charge. Also note that You may need to delete the security groups as well before you can successfully terminate the environment and RDS. These components can all be found using the search bar at the top of the page in AWS console. 
 
 ### Set up the AWS Elastic Beanstalk Command-Line Interface (EB CLI)  
 1. For more information and help on installing EB CLI, use this [link](https://gist.github.com/navid-taheri/7d6879df3446b38b864fcb7ac1b04ab3
