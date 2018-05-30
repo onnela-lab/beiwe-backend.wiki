@@ -6,7 +6,7 @@ Most of the missing data files come from periods when there are no data files of
 
 1. **The app crashes.**  We had previously built a Crash Handler with code to restart the app if it crashed, but there was a bug in the way we were telling it to restart, so it wasn't working.  We fixed the Crash Handler's restart code in [commit 1a6c0e8](https://github.com/onnela-lab/beiwe-android/commit/1a6c0e81fe3072fcd668177eecb4daab72321484), app version 2.3.0.
 
-2. **The user closes the app using the App Switcher.**  When the user closes the Beiwe app from the phone's App Switcher, the BackgroundService gets killed.  In `BackgroundService.java`, we were already calling `restartService()` inside `onTaskRemoved()`; that appears to make the app restart.
+2. **The user closes the app using the App Switcher.**  When the user closes the Beiwe app from the phone's App Switcher, the BackgroundService got killed.  In `BackgroundService.java`, we were already calling `restartService()` inside `onTaskRemoved()`, but that wasn't working until we fixed the restart code in the Crash Handler (described above).
 
 3. **The operating system kills the app.**  To solve this:
 
