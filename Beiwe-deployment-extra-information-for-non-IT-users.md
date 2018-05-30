@@ -1,5 +1,3 @@
-# Beiwe deployment extra information for non-IT users
-
 *This wiki is intended as an extra help guide for users who are not familiar with setting up research platforms. It is meant to be read alongside [Beiwe main deployment guide](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions#beiwe-aws-setup-and-deployment-instructions).*
 *For any further IT aid, please contact:*
 
