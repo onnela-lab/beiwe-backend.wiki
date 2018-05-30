@@ -74,9 +74,11 @@ We also went through several other theories about why survey notifications weren
 
 
 
-## Does the server decrypt all uploaded files?
+## Does the server fail to decrypt files or fail to batch/index them?
 
-1. How many files had issues being decrypted?
+1. Over a 2-month period when 2 million data files were uploaded, we have records of 60 files being impossible to encrypt or crashing the batching/indexing code.  These 60 files are from both Android and iOS phones.
+
+    1. Some of these corrupt files were created on phones that ran out of storage space.  For one user, we got the crash report `write failed: ENOSPC (No space left on device)` several times over a period of a few hours, and files created during that period were impossible to encrypt.  We investigated the Android file-writing code, and found out that when the phone ran out of storage space, it was possible to create a file that didn't include a decryption key.  We fixed the Android code so that if it can't write the decryption key, it won't create a file without a key, it will instead keep trying to create the file until it successfully writes the key.  We fixed it in [commit e092597](https://github.com/onnela-lab/beiwe-android/commit/e092597b78042d0d54885c9cb778410daeb3c01e), app version 2.3.3.
 
 
 
