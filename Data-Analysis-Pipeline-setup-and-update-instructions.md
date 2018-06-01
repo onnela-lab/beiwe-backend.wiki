@@ -64,7 +64,10 @@ In order to run the code locally:
     ```
 
 ## Creating and deploying Docker containers to run the Data Pipeline code on the server
-_Once your code works locally, package it in a Docker container and deploy it to the server._
+
+Once your code works locally, package it in a Docker container and deploy it to AWS.  The pipeline deployment script pulls code from a Git repo, packages it in a Docker container, and pushes that Docker container to Amazon's Elastic Container Service.
+
+Currently, the pipeline deployment script pulls code from the Beiwe-Analysis repo's `pipeline` branch.  You can change this in the file `pipeline/configs/git-repository-info.json` in the `beiwe-backend` repo.  To deploy your own code, we recommend forking the Beiwe-Analysis repo, checking out the `pipeline` branch, editing the `/Pipeline/[SCHEDULE].py` files, committing the changes to your own public fork of the Beiwe-Analysis repo, editing `beiwe-backend/pipeline/configs/git-repository-info.json` to point to your repo, and then running the pipeline deployment script with the instructions below.
 
 1.  Create an IAM Role with the necessary permissions for running the deploy script.
     1.  Go to <https://console.aws.amazon.com/iam/home?#/policies$new>.
