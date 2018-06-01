@@ -6,11 +6,16 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 *This sets up a Beiwe deployment on a single Amazon EC2 server.  The setup process is comparatively simple, but the deployment doesn't scale well and may not run reliably for an extended time without maintenance.  This is a good way to evaluate the Beiwe platform, but if you're using a single-server Beiwe deployment, we don't recommend supporting more than 20 total study participants or running the server for more than a month.  For a more robust and scalable deployment, see the more involved option: [setting up a Beiwe server cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#robust-scalable-setup-configuring-a-server-cluster).*
 
+| AMI ID | Region |
+| --- | --- |
+| [Beiwe_v0.2 (ami-d97ddea6)](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-d97ddea6) | us-east-1 (Virginia) |
+| [Beiwe_v0.2_Europe (ami-2b606452)](https://console.aws.amazon.com/ec2/v2/home?region=eu-west-1#launchAmi=ami-2b606452) | eu-west-1 (Ireland) |
+
 ### Launch your server from the public Beiwe AMI
 
 1. **Log in to your Amazon Web Services account, or create one** by going to https://aws.amazon.com and clicking "Create an AWS account".
 
-2. **Click this link to launch the most recent Beiwe AMI: [Beiwe_v0.2 (ami-d97ddea6)](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-d97ddea6)**. This will take you through a series of screens to launch an AWS EC2 server in Amazon's data center in Virginia:
+2. **Launch the most recent Beiwe AMI** by clicking one of the AMI links above.  This will take you through a series of screens to launch an AWS EC2 server in an Amazon data center in Virginia or Ireland:
 
     1. This should take you to a screen in the AWS web console titled "Step 2: Choose an Instance Type".  You should choose `c5.large`; the AMI may not run on other instance types.  A `c5.large` server should cost about $62/month according to [ec2instances.info](https://ec2instances.info/?region=us-east-1&cost_duration=monthly).
 
