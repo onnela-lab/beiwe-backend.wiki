@@ -10,6 +10,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 | --- | --- |
 | [Beiwe_v0.2 (ami-d97ddea6)](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#launchAmi=ami-d97ddea6) | us-east-1 (Virginia) |
 | [Beiwe_v0.2_Europe (ami-2b606452)](https://console.aws.amazon.com/ec2/v2/home?region=eu-west-1#launchAmi=ami-2b606452) | eu-west-1 (Ireland) |
+| [Beiwe_v0.2_Australia (ami-8d4f9def)](https://console.aws.amazon.com/ec2/v2/home?region=ap-southeast-2#launchAmi=ami-8d4f9def) | ap-southeast-2 (Sydney) |
 
 ### Launch your server from the public Beiwe AMI
 
