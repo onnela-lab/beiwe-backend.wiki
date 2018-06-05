@@ -83,6 +83,7 @@ Currently, the pipeline deployment script pulls code from the Beiwe-Analysis rep
               "batch:CreateJobQueue",
               "batch:DescribeComputeEnvironments",
               "batch:RegisterJobDefinition",
+              "ec2:DescribeSubnets",
               "ec2:CopyImage",
               "ec2:CreateImage",
               "ec2:CreateSecurityGroup",
