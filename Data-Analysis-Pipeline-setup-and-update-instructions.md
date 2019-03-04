@@ -2,7 +2,7 @@
 
 ## How the Data Pipeline code runs
 
-* There are five ways to run code: `hourly`, `daily`, `weekly`, `monthly` and `manually` (the first four are run regularly and automatically by a cron job with no user interaction; the fifth is run by clicking a button on the Beiwe web interface's View Study page).  The `/Pipeline` directory in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis/) has five corresponding Python files: `hourly.py`, `daily.py`, `weekly.py`, `monthly.py`, and `manually.py`.
+* There are five ways to run code: `hourly`, `daily`, `weekly`, `monthly` and `manually` (the first four are run regularly and automatically by a cron job with no user interaction; the fifth is run by clicking a button on the Beiwe web interface's View Study page).  In the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis/), on the `pipeline` branch, in the `/Pipeline` directory, there are five corresponding Python files: `hourly.py`, `daily.py`, `weekly.py`, `monthly.py`, and `manually.py`.
 
 * The contents of each `[SCHEDULE].py` file dictate what code gets run on that schedule.  For example, every day, the `daily` job triggers, and it runs the file `daily.py`.  Each `[SCHEDULE].py` file contains example code and an explanation of what is provided in the runtime environment.
 
@@ -11,9 +11,9 @@
 * The five schedules share Python requirements files in the `Beiwe-Analysis/Pipeline` directory.  Any requirements for running any python2/python3 code must be put in the corresponding `pythonX_requirements.txt` file in the `/Pipeline` directory. The same requirements file will be used for the timed jobs and the manual jobs, so put *all* requirements there.
 
 * For your scheduled job to download raw/chunked data from Beiwe and upload pipeline output data back into Beiwe:
-    * To download the raw data, use the `download_s3_files.py` script. It takes one argument: the name of a local `.zip` file which the raw data will be placed into. The file does not have to exist before calling the script.
+    * To download the raw data, use the `Beiwe-Analysis/Pipeline/utils/download_s3_files.py` script. It takes one argument: the name of a local `.zip` file which the raw data will be placed into. The file does not have to exist before calling the script.
 
-    * To upload processed data, use the `upload_s3_files.py` script. It takes two arguments: the name of the local `.zip` file which the processed data is in, and the name of the remote file that it will be uploaded to. The local file needs to exist before calling the script, or it will error. The remote file name should be unique; the easiest way to achieve this is to include a timestamp.
+    * To upload processed data, use the `upload_file_to_s3()` function in the `Beiwe-Analysis/Pipeline/utils/upload_s3_files.py` script; call `upload_file_to_s3()` on every file you want to upload. In that script, the `upload_file_to_s3()` function takes three arguments: the name of the local file which the processed data is in, the name of the remote file that it will be uploaded to, and the tags that should be attached to the file after it's on S3. The local file needs to exist before calling the script, or it will error. The remote file name should be unique; the easiest way to achieve this is to include a timestamp.
 
 * Right now, Beiwe is only configured to handle one Data Pipeline Docker container existing at one time.  This means that if you want different code to be run for different repos, you have to encode that logic in the appropriate `[SCHEDULE].py` file (commented-out examples are included in each file).
 
