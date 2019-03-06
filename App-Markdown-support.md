@@ -58,3 +58,7 @@ This is paragraph 2.
 This is paragraph 3.
 This will show as part of paragraph 3.
 ```
+### URL links:
+```
+[This is the text of the link that's displayed](https://www.example.com)
+```
