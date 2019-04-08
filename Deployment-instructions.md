@@ -220,7 +220,7 @@ Beiwe doesn't run on a single server; it runs behind a Load Balancer that distri
 
 Note: a Load Balancer *doesn't* have an IP address; it only has a URL that's formatted like `awseb-AWSEBLoa-ABCDEF123456-1234567890.us-east-1.elb.amazonaws.com`.  Because of that:
 
-* If you want to use a *root domain* like `example.com`, you have to use Amazon Route 53 for your DNS.  DNS specifications require that the root domain have an A record attached, and most DNS providers will only allow an A record to point to an IP address (which a Load Balancer doesn't have), not a URL.  Route 53 is unusual in that it does allow you point an A record to a URL.
+* If you want to use a *root domain* like `example.com`, you may need to use Amazon Route 53 for your DNS.  DNS specifications require that the root domain have an A record attached, and most DNS providers will only allow an A record to point to an IP address (which a Load Balancer doesn't have), not a URL.  Route 53 is unusual in that it does allow you point an A record to a URL.  We've heard that some other DNS providers will let you point an A record to a URL, but we don't know which providers those are.
 
 * If you want to use a *subdomain* like `beiwe.example.com`, you can use a DNS provider of your choice; you can use a CNAME record to point from your subdomain to the Load Balancer's URL.
 
