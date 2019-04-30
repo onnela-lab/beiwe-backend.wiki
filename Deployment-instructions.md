@@ -28,7 +28,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
     5. Launch your instance- this will take a few minutes.
 
-3. **At this point, you should be able to see and log in to the web interface on your new Beiwe server.**  In the AWS web console, go to [the table of EC2 instances in the `us-east-1` region](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:sort=instanceId), find the instance you just started, and copy the IPv4 Public IP- this is your server's IP address.  Enter that IP address into your browser's address bar, and you should see a login page.  You can log in with the username `default-admin` and password `abc123`.  You can test all the features in the Beiwe web interface, but it's not secure yet, you can't create study participants, study participants can't upload data, and you can't download data.  To fix those issues, follow the next steps.
+3. **At this point, you should be able to see and log in to the web interface on your new Beiwe server.**  In the AWS web console, go to [the table of EC2 instances in the `us-east-1` region](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:sort=instanceId), find the instance you just started, and copy the IPv4 Public IP- this is your server's IP address.  Enter that IP address into your browser's address bar, and you should see a login page.  You can log in with the username `default_admin` and password `abc123`.  You can test all the features in the Beiwe web interface, but it's not secure yet, you can't create study participants, study participants can't upload data, and you can't download data.  To fix those issues, follow the next steps.
 
 ### Configure security and data storage on your server
 
