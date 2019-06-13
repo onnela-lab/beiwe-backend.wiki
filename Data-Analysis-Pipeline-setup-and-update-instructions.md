@@ -99,6 +99,7 @@ Currently, the pipeline deployment script pulls code from the Beiwe-Analysis rep
               "iam:PutRolePolicy",
               "iam:GetRole",
               "iam:GetInstanceProfile",
+              "ec2:DescribeImages"
             ],
             "Resource": "*"
           }]
