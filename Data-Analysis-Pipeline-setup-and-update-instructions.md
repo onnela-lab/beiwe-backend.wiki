@@ -72,7 +72,7 @@ Currently, the pipeline deployment script pulls code from the Beiwe-Analysis rep
 1.  Create an IAM Role with the necessary permissions for running the deploy script.
     1.  Go to <https://console.aws.amazon.com/iam/home?#/policies$new>.
     1.  Select the _JSON_ tab.
-    1.  Replace the existing text with the following blob:
+    1.  Replace the existing text with the following blob (NOTE: last updated on 2019-5-12):
         ```json
         {
           "Version": "2012-10-17",
@@ -96,14 +96,16 @@ Currently, the pipeline deployment script pulls code from the Beiwe-Analysis rep
               "iam:CreateInstanceProfile",
               "iam:CreateRole",
               "iam:PassRole",
-              "iam:PutRolePolicy"
+              "iam:PutRolePolicy",
+              "iam:GetRole",
+              "iam:GetInstanceProfile",
             ],
             "Resource": "*"
           }]
         }
         ```
     1.  Click _Review policy_.
-    1.  Enter a name and click _Create policy_.
+    1.  Enter a name (we recommend 'BeiwePipelinePolicy') and click _Create policy_.
     1.  Go to <https://console.aws.amazon.com/iam/home?#/roles$new?step=type&selectedService=EC2&selectedUseCase=EC2>.
     1.  Click _Next: Permissions_.
     1.  Select the box to the left of the name of the policy you just created. You may need to type the name in the search bar for it to show up.
