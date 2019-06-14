@@ -74,35 +74,35 @@ Currently, the pipeline deployment script pulls code from the Beiwe-Analysis rep
     1.  Select the _JSON_ tab.
     1.  Replace the existing text with the following blob (NOTE: last updated on 2019-5-12):
         ```json
-        {
+                {
           "Version": "2012-10-17",
-          "Statement": [{
-            "Effect": "Allow",
-            "Action": [
-              "batch:CreateComputeEnvironment",
-              "batch:CreateJobQueue",
-              "batch:DescribeComputeEnvironments",
-              "batch:RegisterJobDefinition",
-              "ec2:DescribeSubnets",
-              "ec2:CopyImage",
-              "ec2:CreateImage",
-              "ec2:CreateSecurityGroup",
-              "ec2:DeregisterImage",
-              "ec2:DescribeImages",
-              "ec2:RunInstances",
-              "ec2:TerminateInstances",
-              "ecr:*",
-              "iam:AddRoleToInstanceProfile",
-              "iam:CreateInstanceProfile",
-              "iam:CreateRole",
-              "iam:PassRole",
-              "iam:PutRolePolicy",
-              "iam:GetRole",
-              "iam:GetInstanceProfile",
-              "ec2:DescribeImages"
-            ],
-            "Resource": "*"
-          }]
+          "Statement": [
+            {
+              "Sid": "VisualEditor0",
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateInstanceProfile",
+                "iam:GetRole",
+                "ec2:DeregisterImage",
+                "ec2:TerminateInstances",
+                "iam:GetInstanceProfile",
+                "ec2:CreateImage",
+                "iam:CreateRole",
+                "ec2:RunInstances",
+                "ec2:CopyImage",
+                "iam:PutRolePolicy",
+                "iam:AddRoleToInstanceProfile",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeImages",
+                "iam:PassRole",
+                "batch:*",
+                "ec2:CreateSecurityGroup",
+                "ecr:*",
+                "ec2:DescribeSubnets"
+              ],
+              "Resource": "*"
+            }
+          ]
         }
         ```
     1.  Click _Review policy_.
