@@ -36,4 +36,36 @@ Note that you may get a Severe status warning due to a high proportion of 400 or
 
     The install command is `pip install awscli` or `pip3 install awscli`. After a successful install you should have access to a new command line tool which is simply `aws`.
 
+4. Configure `awscli`
+    Run `aws configure` and enter the aws credentials and the relevant region. (I also recommend entering "json" in the response type preference, this is just for consistency in the future.)
 
+    At this point you will have a command line interface to manipulate your AWS account with all the permissions of the credentials that you just gave it.  A credential configuration file will be deposited in `~/.aws`.
+
+
+5. Use `awscli`
+    Run this command to get the exact name of the current Python 3 platform "solution stack":
+
+    `aws elasticbeanstalk list-available-solution-stacks --output=json --query 'SolutionStacks' | grep "running Python 3.6"`
+
+    Copy the output, include the quotation marks and any characters outside of it (like a trailing comma). It will look something like this, but could be different depending on your region and the current date: `"64bit Amazon Linux 2018.03 v2.9.2 running Python 3.6"`
+
+6.  The conversion.
+
+    This command will take your Python 2 platform and replace it with the python 3 platform.  You will see old servers get killed and new ones spun up.
+
+    Be aware that the operation will provide a formatted response but _does not block_ until the process is finished. It will appear to take about 3 seconds, but you should check the status of the cluster and wait for the downtime message of the website to appear again.
+
+    `aws elasticbeanstalk update-environment --environment-name "YOUR_CLUSTER_NAME" --region APPROPRIATE_REGION_SHORTNAME --solution-stack-name "THE_SOLUTION_STACK_NAME_IN_QUOTES"`
+
+7. Bring the site back up.
+    Use git to check out onto the production branch and then use `awsebcli` (remember, it may require a reinstall) to deploy it.  Make sure you are on the most recent version of the production branch.
+
+    `eb deploy [appropriate-cluster-name-here]`
+
+8.  Create new data processing workers.
+
+    Run launch_script.py to create a new Data Processing Manager server, note that it now also uses Python 3.
+
+Note: For the Python 3 version of Beiwe the worker servers are optional.  The manager server will now both manage any workers and act as a worker server itself.  Create a worker server(s) if the manager server on its own cannot keep up with your uploaded data, or you can opt to terminate and then deploy a bigger manager server by changing MANAGER_SERVER_INSTANCE_TYPE in your environment server settings.
+
+You should now be up and running beiwe on Python 3!
