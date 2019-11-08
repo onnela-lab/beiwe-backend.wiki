@@ -9,6 +9,9 @@ Complementary guide to [Deployment instructions](https://github.com/onnela-lab/b
 * [**Data Analysis Pipeline setup and update instructions**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions):
 How to update the code that gets run automatically or manually as part of the Data Analysis Pipeline.  The Pipeline runs the code in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis).
 
+* [**Upgrading from Python 2 to 3**](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-from-Python-2-to-3):
+Instructions on how to update a scalable Beiwe cluster from Python 2.7 to 3.6.
+
 * [**Android Data Upload**](https://github.com/onnela-lab/beiwe-backend/wiki/Android-Data-Upload):
 Details on how the Beiwe Android app creates data files and uploads them to the server.
 
