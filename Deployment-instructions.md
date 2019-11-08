@@ -1,3 +1,5 @@
+_**Note: if you're looking for instructions on how to update a Beiwe cluster from Python 2.7 to 3.6, read the page [Upgrading from Python 2 to 3](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-from-Python-2-to-3).**_
+
 # Beiwe AWS setup and deployment instructions
 
 There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine Image, or "AMI")](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#quick-setup-single-server-ami), and the [robust, scalable way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#robust-scalable-setup-configuring-a-server-cluster).
