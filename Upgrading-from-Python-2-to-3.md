@@ -1,5 +1,7 @@
 Instructions for upgrading a scalable Beiwe cluster deployment from Python 2.7 to 3.6
 
+Note that the work for Python 3 is still in testing.  There are currently some special git branches that must be used that are not included below.
+
 ## Setup
 
 Before anything else you will need to set up Python 3.  3.6 is the target version, although newer versions should work just fine.
