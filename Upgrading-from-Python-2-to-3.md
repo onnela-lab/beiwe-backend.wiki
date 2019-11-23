@@ -49,7 +49,7 @@ Note that you may get a Severe status warning due to a high proportion of 400 or
 
     `aws elasticbeanstalk list-available-solution-stacks --output=json --query 'SolutionStacks' | grep "running Python 3.6"`
 
-    Copy the output, include the quotation marks and any characters outside of it (like a trailing comma). It will look something like this, but could be different depending on your region and the current date: `"64bit Amazon Linux 2018.03 v2.9.2 running Python 3.6"`
+    You may get several lines of output.  Copy the newest version of the Solution Stack, include the quotation marks, but clear out any trailing and preceding whitespace characters and commas.  It will look something like this, but could be different depending on your region and the current date: `"64bit Amazon Linux 2018.03 v2.9.2 running Python 3.6"`
 
 6.  The conversion.
 
