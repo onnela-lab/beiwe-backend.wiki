@@ -136,7 +136,7 @@ Currently, the pipeline deployment script pulls code from the Beiwe-Analysis rep
     1.  If you see a prompt asking `Are you sure you want to continue connecting (yes/no)?`, type `yes` and press enter.
     1.  Run the following code in the shell, one line at a time:
         ```bash
-        sudo yum install -y gcc git
+        sudo yum install -y gcc git python-setuptools python-devel postgresql-devel
         git clone https://github.com/onnela-lab/beiwe-backend.git --branch master
         sudo pip install -r beiwe-backend/Requirements.txt
         sudo pip install -r beiwe-backend/pipeline/requirements.txt
