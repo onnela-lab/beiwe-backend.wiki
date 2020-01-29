@@ -108,7 +108,7 @@ After you've set up your deployment, you may want to update it with new commits 
 
     Now edit the crontab file with the command `$ crontab -e`.  Don't use `sudo`, because you want to edit the crontab file for the `ubuntu` user, *not* for the `root` user.  If `services/ami_cron_target.py` has any predefined frequencies with tasks to run, make sure those frequencies are also scheduled in the crontab file.  If they aren't in the crontab file, add them at the appropriate schedules.
 
-5. **Update the database schema** by running `$ python manage.py migrate`.
+5. **Update the database schema** by running `$ python3 manage.py migrate`.
 
 6. **Restart Apache**: `$ sudo service apache2 restart`.
 
@@ -147,7 +147,7 @@ After you've set up your deployment, you may want to update it with new commits 
 
 ### Configure your application
 1. `git clone` the `beiwe-backend` repository to your local computer.  `git checkout` the `master` branch, and navigate to the `cluster-management/general_configuration` directory.
-2. Make sure you're using Python 2.7 inside the `beiwe-backend` directory.  If you have a different version of Python installed on your computer, we recommend installing [pyenv](https://github.com/pyenv/pyenv) and using it to install Python 2.7 as the version of Python to use inside `beiwe-backend`.
+2. Make sure you are using Python 3.6 inside the `beiwe-backend` directory.  If you have a different version of Python installed on your computer you can try out [pyenv](https://github.com/pyenv/pyenv) to build python 3.6.  Note that depending on your operating system you may need to try the `python3` executable, and possibly use `pip3` command for installing software.  Note also that system versions of python are subject to change between os releases.  Beiwe should be compatible with all python versions more recent than 3.6.
 3. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the appropriate values:
     * `AWS_ACCESS_KEY_ID` is the "Access key ID" from the IAM user you created in the step above.
     * `AWS_SECRET_ACCESS_KEY` is the "Secret access key" from the IAM user you created in the step above.
@@ -157,7 +157,7 @@ After you've set up your deployment, you may want to update it with new commits 
     * `VPC_ID`: when you select an AWS region, AWS automatically creates one Virtual Private Cloud (VPC) for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
     * `AWS_REGION` is Amazon's lowercase, hyphenated name for the region you're using.  For example, if your region is "US East (Ohio)", this value should be `us-east-2`; if your region is "Asia Pacific (Sydney)", this value should be `ap-southeast-2`.  You can look up the lowercase, hyphenated names here: http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region
     * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that AWS will send error messages, alarm notifications, and other alert emails to.  This can be whatever you choose, but it should be an email address that the engineer running the Beiwe deployment checks regularly.
-5. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
+5. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  (Again, depending on your operating system version, you may need to use `pip3`)  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
     ```
     $ pip install -r launch_requirements.txt
     ```
@@ -195,7 +195,7 @@ After you've set up your deployment, you may want to update it with new commits 
     global:
       application_name: beiwe-application
       default_ec2_keyname: [DEPLOYMENT_KEY_NAME]  # Same as in global_configuration.json
-      default_platform: 64bit Amazon Linux 2018.03 v2.8.2 running Python 2.7
+      default_platform: 64bit Amazon Linux 2018.03 v2.9.4 running Python 3.6
       default_region: [AWS_REGION]                # Same as in global_configuration.json
       profile: eb-cli
       sc: git
