@@ -32,7 +32,7 @@ Steps:
     `eb deploy [appropriate-cluster-name-here]`
 
     You will know that downtime mode is active when the website states it is in downtime mode (load any page).
-Note that you may get a Severe status warning due to a high proportion of 400 or 500 errors.  This is unavoidable, it is due to a design choice made back in 2014; we need to send the mobile app 400 or 500 errors or else it will think it's upload attempts completed successfully, otherwise it will delete the "uploaded data".
+Note that you may get a Severe status warning due to a high proportion of 400 or 500 errors.  This is unavoidable, it is due to a design choice made back in 2014; we need to send the mobile app 400 or 500 errors or else it will think it's upload attempts completed successfully, otherwise it will delete the "uploaded data".  We will try and update the
 
 3. Install `awscli` (the AWS Command Line Interface).
 
@@ -53,7 +53,7 @@ Note that you may get a Severe status warning due to a high proportion of 400 or
 
 6.  The conversion.
 
-    This command will take your Python 2 platform and replace it with the python 3 platform.  You will see old servers get killed and new ones spun up.
+    This command will take your Python 2 platform and replace it with the Python 3 platform.  You will see old servers get killed and new ones spun up.
 
     Be aware that the operation will provide a formatted response but _does not block_ until the process is finished. It will appear to take about 3 seconds, but you should check the status of the cluster and wait for the downtime message of the website to appear again.
 
