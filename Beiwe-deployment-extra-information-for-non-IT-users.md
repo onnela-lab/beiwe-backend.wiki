@@ -125,9 +125,11 @@ Your sentry account will help you monitor for any errors in your server.
 ### Configure your application
 1. `git clone` is a command for copying a repository on GitHub to your local computer. You will need to have [**Git terminal**](https://git-scm.com/downloads) installed. (For more information on cloning, read [this guide on GitHub](https://help.github.com/articles/cloning-a-repository/). 
 
-2. Make sure to have Python 2.7 installed, the setup process is sensitive to Python versions. If you have both Python 3 and Python 2, you can set up a python 2 environment specifically in your beiwe directory, using pyenv or virtualenv. Click here for a tutorial on [creating virtual environments](https://packaging.python.org/tutorials/installing-packages/#creating-and-using-virtual-environments).
+2. Make sure you have Python 3.6 (or later) installed. Python 2 has been "end-of-life'd" as of Jan 1, 2020.  The Beiwe code base now requires Python 3. To test your machine's configuration you will need to check the versions of python you have access to.  In a terminal type `python --version`, if you have a version of python 2 you should check if you have Python 3 installed by entering `python3 --version`. If you have `python3` then you may need to enter `python3` and `pip3` in place of `python` and `pip` wherever they appear in this guide.  The Devs: we use `pyenv` to handle multiple (many and arbitrary) versions of python on one machine, you can install it [here](https://github.com/pyenv/pyenv-installer).
 
-3. Example screenshot, insert your own key ID and key instead of the red letters:  
+2. You may want to set up a Python 3 virtual environment specifically for your beiwe directory using virtualenv. Click here for a tutorial on [creating virtual environments](https://packaging.python.org/tutorials/installing-packages/#creating-and-using-virtual-environments). If you are using pyenv you should probably use pyenv-virtualenv as it integrates / tends to override virtualenv (it is installed automatically if you used the install link above).
+
+3. Example screenshot, insert your own key ID and key instead of the red letters:
 ![](https://github.com/lennku/beiwe/blob/master/12.PNG)  
 Be sure to change the file name to `aws_credentials.json`.
 
@@ -135,7 +137,7 @@ Be sure to change the file name to `aws_credentials.json`.
 ![](https://github.com/lennku/beiwe/blob/master/13.PNG)  
 Be sure to change the file name to `global_configuration.json`.
 
-5. You can check if you have `pip` by typing `pip` into the bash terminal and press `enter`. If you do not have `pip`, the system will return `The program 'pip' is currently not installed`. You can install it easily via the directions [here](https://pip.pypa.io/en/stable/installing/).  
+5. You can check if you have `pip` by typing `pip` into the bash terminal and press `enter`. If you do not have `pip`, the system will return `The program 'pip' is currently not installed`. You can install it easily via the directions [here](https://pip.pypa.io/en/stable/installing/).  (The Devs: remember, you may need to use `pip3`.)
 You should see the following first few lines of output after running the code:  
 ![](https://github.com/lennku/beiwe/blob/master/14.PNG)  
 
