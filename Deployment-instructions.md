@@ -5,6 +5,7 @@ _**Note: if you're looking for instructions on how to update a Beiwe cluster fro
 There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine Image, or "AMI")](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#quick-setup-single-server-ami), and the [robust, scalable way (setting up a server cluster)](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#robust-scalable-setup-configuring-a-server-cluster).
 
 # Quick setup (single-server AMI)
+_The AMIs Below are configured for the legacy Python 2 version of the Beiwe Backend.  Updating to the newer Python 3 codebase is non-trivial and untested.  There is an open issue (# _
 
 *This sets up a Beiwe deployment on a single Amazon EC2 server.  The setup process is comparatively simple, but the deployment doesn't scale well and may not run reliably for an extended time without maintenance.  This is a good way to evaluate the Beiwe platform, but if you're using a single-server Beiwe deployment, we don't recommend supporting more than 20 total study participants or running the server for more than a month.  For a more robust and scalable deployment, see the more involved option: [setting up a Beiwe server cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions/#robust-scalable-setup-configuring-a-server-cluster).*
 
