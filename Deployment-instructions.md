@@ -21,7 +21,7 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 2. **Launch the most recent Beiwe AMI** by clicking one of the AMI links above.  This will take you through a series of screens to launch an AWS EC2 server in an Amazon data center in Virginia or Ireland:
 
-    1. This should take you to a screen in the AWS web console titled "Step 2: Choose an Instance Type".  You should choose `c5.large`; the AMI may not run on other instance types.  A `c5.large` server should cost about $62/month according to [ec2instances.info](https://ec2instances.info/?region=us-east-1&cost_duration=monthly).
+    1. This should take you to a screen in the AWS web console titled "Step 2: Choose an Instance Type".  Deploypments handling live studies will experience the most consistent performance on C5/C5a and M5/M5a servers, low-load deployments can use T3-series servers. A `C5.large` is able to handle quite a lot of traffic, and should cost about $62/month according to [ec2instances.info](https://ec2instances.info/?region=us-east-1&cost_duration=monthly).  If you require anything greater than this consider using a cluster deployment.
 
     2. On step 3, "Configure Instance Details", set "Auto-assign Public IP" to "Enable".
 
@@ -97,11 +97,11 @@ There are two ways to set up Beiwe: [the easy way (single-server Amazon Machine 
 
 ### Updating your single-server deployment
 
-After you've set up your deployment, you may want to update it with new commits from GitHub.  To do that:
+After you've set up your deployment, you need to update it with new commits from GitHub.  To do this:
 
 1. **Update the code**: SSH into your server, `cd` into `$HOME/beiwe-backend`, and run `$ git pull`.
 
-2. **Update requirements**: Run `$ pip install -r Requirements.txt`.  If that fails, try it again with `sudo`.
+2. **Update requirements**: Run `$ pip install -r requirements.txt`.  If that fails, try it again with `sudo`.
 
 3. **Update environment variables**: Now that you've updated the code, check if there are any new variables defined in `config/remote_db_env.py.dummy` that aren't defined in `config/remote_db_env.py`, and if there are any, copy them to `config/remote_db_env.py`, and define them if necessary.
 
