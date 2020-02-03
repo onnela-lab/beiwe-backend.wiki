@@ -1,6 +1,6 @@
-### Before anything else you should read through the virtual environment notes in the deployment guide.  You should create a virtual environment for running the Beiwe codebase and get comfortable with them.  This is essentially a guide to setup for Beiwe development, so I recommend thoroughly recommend using `pyenv` and `pyenv-virtualenv` for managing various versions of python and their respective virtual environments.
+#### Before anything else you should read through the virtual environment notes in the deployment guide.  You should create a virtual environment for running the Beiwe codebase and get comfortable with them.  This is essentially a guide to setup for Beiwe development, so I recommend thoroughly recommend using `pyenv` and `pyenv-virtualenv` for managing various versions of python and their respective virtual environments.
 
-# The answer is complex
+## The answer is complex
 
 Due to fundamental security/privacy needs of Beiwe it is absolutely necessary to have a server with a url (not an IP address) and an SSL certificate to receive uploaded and downloaded data.  Beiwe transmits and receives Personally Identifiable Information as well as medical or otherwise private and/or protected communications.
 
@@ -18,9 +18,9 @@ There are services you can use to bridge the SSL issue development puposes.  We 
 
 Quite a bit, you just have to provide useful credentials.
 
-There are some actions (most notably study participant creation) that require access to S3, so you will need to ensure your AWS credentials are present and have read/write access to an S3 bucket.
+There are some actions (most notably study participant creation, data upload, and data download) that require access to S3, so you will need to ensure your AWS credentials are present and have read/write access to your S3 bucket.
 
-### if you have a live deployment you can use those credentials to have full system access
+### If you have a live deployment you can use those credentials to create _full system access_
 
 If you have an Elastic Beanstalk cluster you can pull credentials from the configuration tab of the AWS Online Console.  If you are SSHing onto a data processing server or AMI instance there will be a file in `/home/ubuntu/beiwe-backend/config/remote_db_env.py` that you can copy.
 
