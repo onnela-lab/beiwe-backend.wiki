@@ -31,7 +31,7 @@ If you are connecting to a remote database you may have to ensure that you have 
 ### If you just want to run a fully local instance
 The process is fairly simple.  (You will need to set up your python environment first.)
 
-I recommend you create a file that defines the Beiwe environment variables, and then source it before running the local server or ipython shell.  Create a folder named `private` in the root of the repo and create a file named something like `env.sh`.  Files in this folder will be ignored by git.  When you want to run the backend locally you will need to run 
+I recommend you create a file that defines the Beiwe environment variables, and then source it before running the local server or ipython shell.  Create a folder named `private` in the root of the repo and create a file named something like `env.sh`.  Files in this folder will be ignored by git.
 
 ### OK, and what about setting up a local database?
 Beiwe automatically determines that it is running without a remote database.  By default it creates a sqlite database in the `private` folder, no other steps are necessary.  You will still need to run `python manage.py migrate` to set up the database schema.
