@@ -138,7 +138,7 @@ Currently, the pipeline deployment script pulls code from the Beiwe-Analysis rep
         ```bash
         sudo yum install -y gcc git python-setuptools python-devel postgresql-devel
         git clone https://github.com/onnela-lab/beiwe-backend.git --branch master
-        sudo pip install -r beiwe-backend/Requirements.txt
+        sudo pip install -r beiwe-backend/requirements.txt
         sudo pip install -r beiwe-backend/pipeline/requirements.txt
         ```
         (The second set of pip installs may be redundant and may not install anything.)
