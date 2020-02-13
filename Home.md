@@ -6,6 +6,9 @@ How to set up your own Beiwe deployment on Amazon Web Services, either as a sing
 * [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
 Complementary guide to [Deployment instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions) with extra help materials for non-IT-users setting up Beiwe (single server or cluster of servers) for the first time. 
 
+* [**Help! I'm Trying to Deploy and Something's Going Wrong!**](https://github.com/onnela-lab/beiwe-backend/wiki/Help!-I'm-Trying-to-Deploy-and-Something's-Going-Wrong!):
+A periodically updated list of actions that system administrators will have to take in order to upgrade to newer versions of the Beiwe Backend.
+
 * [**How to Run Beiwe Locally**](https://github.com/onnela-lab/beiwe-backend/wiki/How-to-Run-Beiwe-Locally):
 Directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
 
