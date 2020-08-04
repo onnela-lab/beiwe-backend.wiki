@@ -12,9 +12,6 @@ A periodically updated list of actions that system administrators will have to t
 * [**How to Run Beiwe Locally**](https://github.com/onnela-lab/beiwe-backend/wiki/How-to-Run-Beiwe-Locally):
 Directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
 
-* [**Data Analysis Pipeline setup and update instructions**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions):
-How to update the code that gets run automatically or manually as part of the Data Analysis Pipeline.  The Pipeline runs the code in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis).
-
 * [**Upgrading from Python 2 to 3**](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-from-Python-2-to-3):
 Instructions on how to update a scalable Beiwe cluster from Python 2.7 to 3.6.
 
@@ -34,3 +31,8 @@ Some customizable text in the Android and iOS apps (mainly the text of survey qu
 
 * [**Survey JSON spec**](https://github.com/onnela-lab/beiwe-backend/wiki/Survey-JSON-spec):
 Specification for how the web app saves surveys as JSON files and transmits them to the app.
+
+### Deprecated
+
+* [**Data Analysis Pipeline setup and update instructions**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions):
+How to update the code that gets run automatically or manually as part of the Data Analysis Pipeline.  The Pipeline runs the code in the [Beiwe-Analysis repo](https://github.com/onnela-lab/Beiwe-Analysis).
