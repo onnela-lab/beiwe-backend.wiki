@@ -2,8 +2,8 @@
 
 *These instructions assume that your computer runs Linux, MacOS, the Windows Subsystem for Linux, or the Cygwin posix environment on Windows.  If you are have the expertise to run the Beiwe Backend directly on Windows and encounter an issue that may be a compatibility please report it as a bug with the proper caveat, we will try and assist you.*
 
-There are many reasons to run a Beiwe cluster, but the chief reason is this:
-Onnela Lab runs a Beiwe cluster environment.  All work is tested on a custer deployment, and any global administrative problem _and all application updates_ are handled by a script maintained by in the beiwe-backend repository.  By taking on the extra up-front work to manage a cluster instead of a single server you will receive first class support from the developers and from the community.
+There are many reasons to run a Beiwe cluster instead of an individual server, but the chief reason is this:
+Onnela Lab runs a Beiwe cluster.  All work is tested on a custer deployment, and any global administrative problem _and all application updates_ are handled by a script maintained by in the beiwe-backend repository.  By taking on the extra up-front work to set up a cluster you will receive first class support and, inevitably, be saved from a couple unintended bugs.
 
 ### Create an Amazon Web Services (AWS) account
 1. If you don't have an Amazon Web Services account, go to https://aws.amazon.com and click "Create an AWS account".
