@@ -1,7 +1,10 @@
 # Beiwe Documentation
 
-* [**Deployment instructions**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions):
-How to set up your own Beiwe deployment on Amazon Web Services, either as a single server (easier, but not scalable), or as a cluster of servers (complicated, but scalable).
+* [**Deployment instructions for individual servers**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions):
+How to set up your own Beiwe deployment on Amazon Web Services as a single server.
+
+* [**Deployment instructions for a scalable Beiwe Cluster (recommended)**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment)
+Somewhat more complex than the single server AMI, but strongly recommended.
 
 * [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
 Complementary guide to [Deployment instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions) with extra help materials for non-IT-users setting up Beiwe (single server or cluster of servers) for the first time. 
