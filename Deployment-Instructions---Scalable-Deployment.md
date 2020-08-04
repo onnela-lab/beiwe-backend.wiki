@@ -1,0 +1,144 @@
+# Robust, scalable setup (configuring a Beiwe cluster)
+
+*These instructions assume that your computer runs Linux, MacOS, the Windows Subsystem for Linux, or the Cygwin posix environment on Windows.  If you are have the expertise to run the Beiwe Backend directly on Windows and encounter an issue that may be a compatibility please report it as a bug with the proper caveat, we will try and assist you.*
+
+There are many reasons to run a Beiwe cluster, but the chief reason is this:
+Onnela Lab runs a Beiwe cluster environment.  All work is tested on a custer deployment, and any global administrative problem _and all application updates_ are handled by a script maintained by in the beiwe-backend repository.  By taking on the extra up-front work to manage a cluster instead of a single server you will receive first class support from the developers and from the community.
+
+### Create an Amazon Web Services (AWS) account
+1. If you don't have an Amazon Web Services account, go to https://aws.amazon.com and click "Create an AWS account".
+2. Choose an AWS region that offers the services you need (comparison table: https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/) and is relatively close to the patients in your studies.
+
+### Obtain a domain name
+*You'll need to run your Beiwe deployment at a domain name; you can either buy one (like example.com) or obtain one from your organization (e.g., beiwe.myresearchcenter.myuniversity.edu).*
+
+### Set up an IAM user with sufficient permissions
+*Before you can do anything in the AWS Command-Line Interface (CLI), you need to use the AWS web interface to create an Identity and Access Management (IAM) user with the `AdministratorAccess` policy attached.  Here's how to do that:*
+1. Log in to the AWS web GUI (https://signin.aws.amazon.com/console), and go to "Services" > "Security, Identity, & Compliance" > "IAM"
+2. On the left sidebar, click "Users" and then the "Add User" button.  Fill in "User name" with a value of your choice, select "Programmatic access", and click "Next".  On the next screen, select "Attach existing policies directly", and check the box next to `AdministratorAccess`.  Click "Next", then review, and click "Create User".
+3. Download or copy the generated credentials ("User", "Access key ID", and "Secret access key") and save them; you will need them in a later step!
+
+### Generate a deployment key
+*You need a deployment key so that you can SSH from your local machine into the AWS servers you're setting up.  Here's how to generate one:*
+1. Go to "Services" > "Compute" > "EC2".  Then in the left sidebar, under "Network & Security", click "Key Pairs".
+3. Click the "Create Key Pair" button, give it a name of your choice, and click "Create".  Your browser should automatically download the private key as a .PEM file.
+4. Store the private key in an appropriate location on your local computer; on a Linux or MacOS machine, a good default location is the `~/.ssh/` directory.
+5. If you're on Linux, `chmod 600` the private key.
+
+### Create a Sentry account
+*Beiwe needs to be linked to a Sentry.io account to monitor errors and stack traces.*
+1. Create an account on [Sentry.io](https://sentry.io/).  You can use the free tier; the primary limitation of that tier is that it only lets you create one login account.
+2. Create a project
+3. Once you have created or selected a project, click "Project Settings" in the top right corner, then in the left side menu, under "Data", click "Client Keys (DSN)".
+4. Save the "DSN" and "DSN (Public)" values- you'll need them in a later step.
+
+### Configure your application
+1. `git clone` the `beiwe-backend` repository to your local computer.  `git checkout` the `master` branch, and navigate to the `cluster-management/general_configuration` directory.
+2. Make sure you are using Python 3.6 inside the `beiwe-backend` directory.  If you have a different version of Python installed on your computer you can try out [pyenv](https://github.com/pyenv/pyenv) to build python 3.6.  Note that depending on your operating system you may need to try the `python3` executable, and possibly use `pip3` command for installing software.  Note also that system versions of python are subject to change between os releases.  Beiwe should be compatible with all python versions more recent than 3.6.
+3. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the appropriate values:
+    * `AWS_ACCESS_KEY_ID` is the "Access key ID" from the IAM user you created in the step above.
+    * `AWS_SECRET_ACCESS_KEY` is the "Secret access key" from the IAM user you created in the step above.
+4. Copy the file `global_configuration.example.json` to create a new file called `global_configuration.json`.  Open the new `global_configuration.json` file and fill in the appropriate values:
+    * `DEPLOYMENT_KEY_NAME` is the name of the deployment key you generated above (don't include the ".pem" filename extension).
+    * `DEPLOYMENT_KEY_FILE_PATH` is the absolute filepath (including the filename and ".pem" extension) for where the deployment key is stored on your local computer.
+    * `VPC_ID`: when you select an AWS region, AWS automatically creates one Virtual Private Cloud (VPC) for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
+    * `AWS_REGION` is Amazon's lowercase, hyphenated name for the region you're using.  For example, if your region is "US East (Ohio)", this value should be `us-east-2`; if your region is "Asia Pacific (Sydney)", this value should be `ap-southeast-2`.  You can look up the lowercase, hyphenated names here: http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region
+    * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that AWS will send error messages, alarm notifications, and other alert emails to.  This can be whatever you choose, but it should be an email address that the engineer running the Beiwe deployment checks regularly.
+5. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  (Again, depending on your operating system version, you may need to use `pip3`)  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
+    ```
+    $ pip install -r launch_requirements.txt
+    ```
+6. Still in the `cluster_management/` directory, run:
+    ```
+    $ python launch_script.py -help-setup-new-environment
+    ```
+    Give a name for your environment when prompted to do so; from here on, we'll refer to that name you provided as `[YOUR-ENV-NAME]`.  The script will then automatically create two more configuration files in `cluster_management/environment_configuration`.
+7. In the directory `cluster_management/environment_configuration`, edit both files:
+    * In the file `[YOUR-ENV-NAME]_beiwe_environment_variables.json`:
+        * `SENTRY_JAVASCRIPT_DSN`: this should be a `DSN (Public)` value from your Sentry.io account.
+        * `SENTRY_ANDROID_DSN`, `SENTRY_ELASTIC_BEANSTALK_DSN`, `SENTRY_DATA_PROCESSING_DSN`: these should all be non-public DSN values from your Sentry.io account.  A DSN identifies which Sentry project errors get submitted to.  If you want Android errors, Elastic Beanstalk errors, and Data Processing errors all lumped together in the same project, you can provide the same DSN for each of those.  If you want the errors grouped in different projects, you can give each one a DSN for a different Sentry project.
+        * `DOMAIN`: this is your server's domain name, including subdomains.  (Don't include the http:// or https:// prefix.)
+    * The file `[YOUR-ENV-NAME]_server_settings.json` contains default server types for your Beiwe deployment.  You don't *need* to edit this in any way, but you are welcome to do so.
+
+8. `cd` back into `cluster_management/` and enter the commands below.  Each command will prompt you to `Enter the name of the Elastic Beanstalk Environment you want to run this operation on`; provide it with exactly the same environment name you used in the previous step.
+    ```
+    $ python launch_script.py -create-environment
+    $ python launch_script.py -create-manager
+    $ python launch_script.py -create-worker # (only necessary for larger clusters, or if you are using many small servers.)
+    ```
+    All three of these commands take several minutes to run, because they all involve waiting for AWS to spin up servers.  For more information about what each of these commands does, run:
+    ```
+    $ python launch_script.py --help
+    ```
+    If any of the above commands fail with error messages about "Instance Profiles" or other IAM entities, you may be in a situation where you've run parts of the setup multiple times and there are old AWS Instance Profiles hanging around that you need to delete.  You can delete all Instance Profiles by running `python launch_script.py -purge-instance-profiles`, but BE VERY CAREFUL using this command and DO NOT USE IT if you have a functional Elastic Beanstalk cluster, it will wipe everything and force you to restart your setup from scratch.
+
+### Set up the AWS Elastic Beanstalk Command-Line Interface (EB CLI)
+1. Install the EB CLI; follow the instructions on this page: [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
+2. In the `beiwe-backend` repo, configure the file `.elasticbeanstalk/config.yml`:
+    ```
+    branch-defaults:
+      master:                            # You can change "master" to any branch name
+        environment: [YOUR-ENV-NAME]
+    global:
+      application_name: beiwe-application
+      default_ec2_keyname: [DEPLOYMENT_KEY_NAME]  # Same as in global_configuration.json
+      default_platform: 64bit Amazon Linux 2018.03 v2.9.4 running Python 3.6
+      default_region: [AWS_REGION]                # Same as in global_configuration.json
+      profile: eb-cli                             # this name just needs to match a profile declared in ~/.aws/
+      sc: git
+    ```
+3. `cd` into the root directory of the `beiwe-backend` repo, and run
+    ```
+    $ eb init
+    ```
+    When asked to provide your credentials, use the same IAM user credentials you pasted into `cluster_management/general_configuration/aws_credentials.json`.  If it prompts you to add AWS CodeCommit, you can answer "`n`".
+4. From the root directory of the `beiwe-backend` repo, run:
+    ```
+    $ eb deploy
+    ```
+    Any time you want to update your deployment to the current version of the code, you can just run:
+    ```
+    $ git pull
+    $ eb deploy
+    ```
+    For more information on using Elastic Beanstalk with Git, read [Using the EB CLI with Git](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-cli-git.html).
+
+
+### Configuring DNS
+Beiwe doesn't run on a single server; it runs behind a Load Balancer that distributes incoming requests to multiple servers.  You need to point your domain name to the address of your deployment's Load Balancer.  Go to "Services" > "EC2" and click "Load Balancers" in the left column.  From the table of Load Balancers, copy the "DNS name" of your Load Balancer- this is the address you need to point your domain name at.
+
+Note: a Load Balancer *doesn't* have an IP address; it only has a URL that's formatted like `awseb-AWSEBLoa-ABCDEF123456-1234567890.us-east-1.elb.amazonaws.com`.  Because of that:
+
+* If you want to use a *root domain* like `example.com`, you may need to use Amazon Route 53 for your DNS.  DNS specifications require that the root domain have an A record attached, and most DNS providers will only allow an A record to point to an IP address (which a Load Balancer doesn't have), not a URL.  Route 53 is unusual in that it does allow you point an A record to a URL.  We've heard that some other DNS providers will let you point an A record to a URL, but we don't know which providers those are.
+
+* If you want to use a *subdomain* like `beiwe.example.com`, you can use a DNS provider of your choice; you can use a CNAME record to point from your subdomain to the Load Balancer's URL.
+
+
+### Configuring SSL
+*Because Beiwe often deals with sensitive data covered under HIPAA, it's important to add an SSL certificate so that web traffic is encrypted with HTTPS.*
+
+1. You can use your own SSL certificate, or one provided by your organization, or a free SSL certificate from Amazon Certificate Manager (ACM).  If using ACM, use the web interface to request an SSL certificate for your deployment ([see documentation here](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request.html)).  Amazon Certificate Manager [will check that you control the domain by sending verification emails](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate.html) to the email addresses in the domain's WHOIS listing, so make sure you can receive emails from at least one of those addresses.
+
+2. Once you have an SSL certificate attached to your domain, force all HTTP traffic to be redirected to HTTPS.  In the `beiwe-backend` repo, uncomment the last several lines of `.ebextensions/01.config` (it may already be uncommented in the repo as an SSL certificate is required for Beiwe to work):
+    ```
+    # uncomment this section to force SSL connections 
+    files:
+    "/etc/httpd/conf.d/ssl_rewrite.conf":
+        mode: "000644"
+        owner: root
+        group: root
+        content: |
+            RewriteEngine On
+            <If "-n '%{HTTP:X-Forwarded-Proto}' && %{HTTP:X-Forwarded-Proto} != 'https'">
+            RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R,L]
+            </If>
+    ```
+
+3. To push the changes you've made in `.ebextensions/01.config`, run:
+    ```
+    $ eb deploy
+    ```
+
+### Configuring the Data Analysis Pipeline
+
+Follow the instructions on this Wiki page: [Data Analysis Pipeline setup and update instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions).
