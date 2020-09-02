@@ -10,7 +10,19 @@ This addition is necessary due to iOS and Android system design changes that hav
 
     a. You do not need to enable Google Analytics, but you can if you want.  Beiwe already uses a different platform for error reports on Android and iOS.
 
-3. Initialize the SDK and generate a private key for your account: https://firebase.google.com/docs/admin/setup?authuser=1#initialize-sdk
+3. Generate a private key for your account:
+
+    a. In the Firebase console, open Settings > Service Accounts.
+
+    b. Click Generate New Private Key, then confirm by clicking Generate Key, it will download your credential file.
+
+    c. Make sure to save a copy of your key somewhere secure.
+
+    d. If you are running a single server deployment place this file in the root of the beiwe-backend repository with the name 
+`firebase_cloud_messaging_credentials.json`
+
+    e. If you are running a cluster deployment and using the launch script you place the file in the `environment_configuration` folder as 
+`NAME_OF_ENVIRONMENT_firebase_credentials.json`.  If you environment's name is "Beiwe" it would be Beiwe_firebase_credentials.json`.
 
 4. Go to your project settings by clicking the gear in the top left when logged into your Firebase project and going to 'Project settings' in the menu that appears.
 
