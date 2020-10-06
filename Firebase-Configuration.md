@@ -22,7 +22,7 @@ This addition is necessary due to iOS and Android system design changes that hav
 `firebase_cloud_messaging_credentials.json`
 
     e. If you are running a cluster deployment and using the launch script you place the file in the `environment_configuration` folder as 
-`NAME_OF_ENVIRONMENT_firebase_credentials.json`.  If you environment's name is "Beiwe" it would be `Beiwe_firebase_credentials.json`.
+`NAME_OF_ENVIRONMENT_firebase_credentials.json`.  If your environment's name is "Beiwe" it would be `Beiwe_firebase_credentials.json`.
 
 4. Go to your project settings by clicking the gear in the top left when logged into your Firebase project and going to 'Project settings' in the menu that appears.
 
