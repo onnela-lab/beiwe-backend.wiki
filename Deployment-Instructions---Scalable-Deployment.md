@@ -54,6 +54,7 @@ You *need* to run your Beiwe deployment with a domain name; you can either buy o
     ```
     Give a name for your environment when prompted to do so; from here on, we'll refer to that name you provided as `[YOUR-ENV-NAME]`.  The script will then automatically create two more configuration files in `cluster_management/environment_configuration`.
 7. In the directory `cluster_management/environment_configuration`, edit both files:
+    * Beiwe is currently using a very old format for Sentry DSNs.  Until we have updated Beiwe any DSNs you provide may not work. However, the deployment script should tell you that your new-style DSN does not match the old DSN format, so for now just run without those credentials.  We will be updating the Sentry support to use the new DSN format.
     * In the file `[YOUR-ENV-NAME]_beiwe_environment_variables.json`:
         * `SENTRY_JAVASCRIPT_DSN`: this should be a `DSN (Public)` value from your Sentry.io account, you can leave it empty or provide a dummy value if you do not have one.
         * `SENTRY_ANDROID_DSN`, `SENTRY_ELASTIC_BEANSTALK_DSN`, `SENTRY_DATA_PROCESSING_DSN`: these should all be non-public DSN values from your Sentry.io account.  A DSN identifies which Sentry project errors get submitted to.  If you want Android errors, Elastic Beanstalk errors, and Data Processing errors all lumped together in the same project, you can provide the same DSN for each of those.  If you want the errors grouped in different projects, you can give each one a DSN for a different Sentry project.
