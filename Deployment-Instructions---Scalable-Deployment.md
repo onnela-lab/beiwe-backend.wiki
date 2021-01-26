@@ -139,7 +139,3 @@ Note: a Load Balancer's IP address is not stable. You need to use its URL, which
     ```
     $ eb deploy
     ```
-
-### Configuring the Data Analysis Pipeline
-
-Follow the instructions on this Wiki page: [Data Analysis Pipeline setup and update instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions).
