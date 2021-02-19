@@ -43,11 +43,16 @@ You *need* to run your Beiwe deployment with a domain name; you can either buy o
     * `DEPLOYMENT_KEY_FILE_PATH` is the absolute filepath (including the filename and ".pem" extension) for where the deployment key is stored on your local computer.
     * `VPC_ID`: when you select an AWS region, AWS automatically creates one Virtual Private Cloud (VPC) for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
     * `AWS_REGION` is Amazon's lowercase, hyphenated name for the region you're using.  For example, if your region is "US East (Ohio)", this value should be `us-east-2`; if your region is "Asia Pacific (Sydney)", this value should be `ap-southeast-2`.  You can look up the lowercase, hyphenated names here: http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region
-    * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that AWS will send error messages, alarm notifications, and other alert emails to.  This can be whatever you choose, but it should be an email address that the engineer running the Beiwe deployment checks regularly.
-5. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  (Again, depending on your operating system version, you may need to use `pip3`)  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run:
+    * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that *AWS* (not Sentry) will administrative alerts, performance alarm notifications, deployment operation events, etc.  This can be whatever you choose, but it should be an email address that the system administrator checks regularly.
+5. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  (depending on your operating system version, you may need to use `pip3`)  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run the command below. *Update: the --user flag is strongly recommended when using the os-provided python instance. Installing packages directly into your operating system by using the sudo command has the potential to cause inexplicable problems in the future.*
     ```
-    $ pip install -r launch_requirements.txt
+    $ pip install --user -r launch_requirements.txt
     ```
+    If you have difficulty pointing to a particular instance of pip/python you can try the following. First, find the raw path to the desired python executable. The following command manually invokes the pip package in that Python instance's package environment. (Remember to add `--user` if this is a system-provided python instance.)
+    ```
+    $ /the/whole/path/to/python -m pip install -r launch_requirements.txt
+    ```
+
 6. Still in the `cluster_management/` directory, run:
     ```
     $ python launch_script.py -help-setup-new-environment
