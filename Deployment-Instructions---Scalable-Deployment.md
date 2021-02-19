@@ -25,8 +25,8 @@ You *need* to run your Beiwe deployment with a domain name; you can either buy o
 4. Store the private key in an appropriate location on your local computer; on a Linux or macOS machine a good location is in the `~/.ssh/` directory.
 5. You will need to set permissions on the key, do that with this command `chmod 600 path/to/your/key.pem`
 
-### Create a Sentry account
-*Beiwe no longer requires a Sentry DSN to run, but if you want oversight on whether your servers are running, or if you ever want to get any kind of support from the developers or the community, you will need one.  Sentry.io is a platform for monitoring errors and stack traces.*
+### Create a Sentry Account
+*Sentry.io is a platform for monitoring errors and providing developers with runtime information.  The Sentry credentials are optional, but we strongly recommend including them. We can offer much more support if you have Sentry configured.*
 1. Create an account on [Sentry.io](https://sentry.io/).  You can use the free tier; the primary limitation of that tier is that it only lets you create one login account.
 2. Create a project
 3. Once you have created or selected a project, click "Project Settings" in the top right corner, then in the left side menu, under "Data", click "Client Keys (DSN)".
