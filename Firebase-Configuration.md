@@ -24,9 +24,9 @@ This addition to Beiwe is necessary due to iOS and Android system design changes
 
     e. Make sure to save a backup copy of your key somewhere secure.
 
-    f. Go to your Beiwe website, and log in as a site administrator user (usually default_admin) and upload this file under the section for the Firebase Notification Certificate.
+    f. Go to your Beiwe website, and log in as a site administrator user (usually default_admin) and upload this file under the section for the **Firebase Notification Certificate**.
 
-4. Generate iOS and Android credential files.  These are pushed to the Beiwe app when someone registers on your studies.  They must be present and correct at the time of registration.
+4. Prepare to generate iOS and Android credential files.  These are pushed to the Beiwe app when someone registers on your studies.  They must be present and correct at the time of registration.
 
     a. In the Firebase console, click on the gear icon in the on the upper left and select Project Settings.
 
@@ -34,21 +34,23 @@ This addition to Beiwe is necessary due to iOS and Android system design changes
 
     c. There are several buttons, among them one that says iOS, and one with that... little robot-Android-mascot-head thing.
 
-    **iOS**
+5. Generate an iOS credential file:
 
     a. Click the (iOS) button.
 
     b. You will be navigated to a page with 3 fields to ender, but only one required field labelled "iOS bundle ID".  Ignore the optional fields, enter `harvard.lab.onnela.beiwe.ios` for the bundle ID, and click Register App.
 
-    c.  It will take a few seconds, and then you will be able to download a file named `GoogleService-info.plist`, do so.  
+    c. It will take a few seconds, and then you will be able to download a file named `GoogleService-info.plist`, do so.  
 
     d. Click the next button, and then do so again until you are past the Add Firebase SDK and Add Initialization Code sections.
 
     e. It will say that you are all set, and provide you with a link back to the console.  Click it.
     
-    f. On your Beiwe website as an admin user, upload the `GoogleService-Info.plist` under the IOS Firebase Notification Certificate section.
+    f. On your Beiwe website as an admin user, upload the `GoogleService-Info.plist` under the **IOS Firebase Notification Certificate** section.
 
-    **Android**
+    g. Troubleshooting: when you upload the .plist file, if the Beiwe web interface gives you the error _'We are expecting a plist file with at least the following keys: "STORAGE_BUCKET", "API_KEY" and "DATABASE_URL"'_, open the .plist file in a text editor and check if the `DATABASE_URL` key is missing.  If it's missing, go back to the Firebase console, go to "Realtime Database" in the left sidebar, create a database, deactivate the database (so you don't get billed for it), and then download the .plist file again- it should have the `DATABASE_URL` key this time.
+
+6. Generate an Android credential file:
 
     a. When you return to project settings the interface will have changed slightly because you have now created an iOS app.  Click the "Add app" button in the upper right of the "Your apps" section, and click the Android icon.
 
