@@ -56,6 +56,6 @@ This addition to Beiwe is necessary due to iOS and Android system design changes
 
     b. This process is almost identical to the process for iOS, except the single optional field is labelled "Android package name". Enter `org.beiwe.app` and click Register App.
 
-    c. Download the `google-services.json` file, and then upload this file as  the Android Firebase services file on your beiwe server.
+    c. Download the `google-services.json` file, and then upload this file as  the **Android Firebase services** file on your beiwe server.
 
     d. Click through the rest of the app registration process until you are returned to the Project Settings page.
