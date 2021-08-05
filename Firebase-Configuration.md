@@ -59,3 +59,6 @@ This addition to Beiwe is necessary due to iOS and Android system design changes
     c. Download the `google-services.json` file, and then upload this file as  the **Android Firebase services** file on your beiwe server.
 
     d. Click through the rest of the app registration process until you are returned to the Project Settings page.
+
+
+**If anything's not working, read [Push Notifications Troubleshooting](https://github.com/onnela-lab/beiwe-backend/wiki/Push-notifications-troubleshooting).**
