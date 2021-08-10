@@ -1,12 +1,12 @@
 # Beiwe Documentation
 
-* [**Deployment instructions for individual servers**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions):
-How to set up your own Beiwe deployment on Amazon Web Services as a single server.
+### Deployment instructions
 
 * [**Deployment instructions for a scalable Beiwe Cluster (recommended)**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment):
 Somewhat more complex than the single server AMI, but strongly recommended.
 
-* [**Generate Firebase Push Notifications**](https://github.com/onnela-lab/beiwe-backend/wiki/Firebase-Configuration) for your Beiwe Server.  These credentials are necessary to use advanced scheduling features.  Note that study participants who registered before these credentials are present will need to re-register.
+* [**Deployment instructions for individual servers**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions):
+How to set up your own Beiwe deployment on Amazon Web Services as a single server.
 
 * [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
 Complementary guide to [Deployment instructions](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions) with extra help materials for non-IT-users setting up Beiwe (single server or cluster of servers) for the first time. 
@@ -19,6 +19,14 @@ Directions for setting up to run the Beiwe Backend codebase on your computer. Th
 
 * [**Upgrading from Python 2 to 3**](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-from-Python-2-to-3):
 Instructions on how to update a scalable Beiwe cluster from Python 2.7 to 3.6.
+
+### Push notifications
+
+* [**Credential setup for push notifications**](https://github.com/onnela-lab/beiwe-backend/wiki/Firebase-Configuration) for your Beiwe Server.  These credentials are necessary to use advanced scheduling features.  Note that study participants who registered before these credentials are present will need to re-register.
+
+* [**Troubleshooting push notifications**](https://github.com/onnela-lab/beiwe-backend/wiki/Push-notifications-troubleshooting)
+
+### Miscellaneous
 
 * [**Android Data Upload**](https://github.com/onnela-lab/beiwe-backend/wiki/Android-Data-Upload):
 Details on how the Beiwe Android app creates data files and uploads them to the server.
