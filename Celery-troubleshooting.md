@@ -50,7 +50,7 @@ Try running `sudo rabbitmqctl status`.  If the status output tells you that the 
 5. Finally, run `sudo rabbitmqctl status` again to confirm that it's running.
 
 
-### Other possibilities
+### Problems with sending push notifications
 
 * Does your participant have a current FCM token?  (Check using the database shell)
 
