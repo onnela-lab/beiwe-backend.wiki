@@ -1,6 +1,9 @@
+# For problems with data download/data processing, sending push notifications, or running Forest
+
+[Celery](https://docs.celeryproject.org/en/stable/) is the task queue that Beiwe uses for sending push notifications, processing/batching data, and running Forest.  On a scalable deployment, Celery runs on the "data processing" aka "worker" server.
+
 _This page is a work in progress.  Please add to it if you come up with new helpful info._
 
-If push notifications aren't working, here are things to check:
 
 ### First things to check:
 * Read the most recent messages in `mail` with the command `nano /var/mail/ubuntu` and then jump to the end of the file (Ctrl + End).  That should show any error messages output by Cron.
@@ -15,7 +18,6 @@ Check if the server is out of disk space by running `df`.  If your main partitio
 3. Check that `supervisord` is still up, and restart it if not.  It's probably sufficient to just run `processing-start` and/or `sudo processing-restart`.
 
 ### Is Celery running?
-[Celery](https://docs.celeryproject.org/en/stable/) is the task queue that Beiwe uses for sending push notifications, processing/batching data, and running Forest.  On a scalable deployment, Celery runs on the "data processing" aka "worker" server.
 
 If Celery isn't running, one symptom is that `ArchivedEvent`s aren't being created.
 
