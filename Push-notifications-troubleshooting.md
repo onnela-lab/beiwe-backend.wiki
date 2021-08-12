@@ -2,6 +2,13 @@ _This page is a work in progress.  Please add to it if you come up with new help
 
 If push notifications aren't working, here are things to check:
 
+### First things to check:
+* Read the most recent messages in `mail` with the command `nano /var/mail/ubuntu` and then jump to the end of the file (Ctrl + End).  That should show any error messages output by Cron.
+* Read the most recent messages in `~/celery_processing.log`, `~/celery_push_send.log`, and `~/celery_forest.log` to see if any of them include an error.
+
+### Is the server out of disk space?
+Check if the server is out of disk space by running `df`.
+
 ### Is Celery running?
 [Celery](https://docs.celeryproject.org/en/stable/) is the task queue that Beiwe uses for sending push notifications, processing/batching data, and running Forest.  On a scalable deployment, Celery runs on the "data processing" aka "worker" server.
 
@@ -19,9 +26,24 @@ To check if Celery is running, SSH into the worker server, and run `htop`.  If C
 |     |- python3 -m celery -A services.celery_forest worker ...
 ```
 
-### Other possibilities
+If you don't see that, then Celery probably isn't running.  One likely culprit is `supervisord` not running.  Start it by running `processing-start`.
 
-If you don't see that, then `supervisord` may not be running.  Start it by running `processing-start`.
+### Is RabbitMQ down?
+If you open the Beiwe Celery logs in the home directory (`~/celery_processing.log`, `~/celery_push_send.log`, or `~/celery_forest.log`) and see this message, then RabbitMQ is probably down:
+```
+[ERROR/MainProcess] consumer: Cannot connect to amqp://beiwe:**@HOSTNAME:50000//: [Errno 111] Connection refused.
+Trying again in 32.00 seconds... (16/100)
+```
+
+Try running `sudo rabbitmqctl status`.  If the status output tells you that the node isn't running, check the logs in `/var/log/rabbitmq`.  One procedure for restarting RabbitMQ is [here](https://serverfault.com/questions/783607/rabbitmq-epmd-reports-node-rabbit-not-running-at-all).  It's basically:
+1. Back up what you want from the RabbitMQ logs directory, and then delete the contents of the directory: `rm /var/log/rabbitmq/*`
+2. `sudo service rabbitmq-server start`
+3. `sudo rabbitmqctl start_app`  If this gives you an error, then run:
+4. `sudo service rabbitmq-server restart`
+5. Finally, run `sudo rabbitmqctl status` again to confirm that it's running.
+
+
+### Other possibilities
 
 * Does your participant have a current FCM token?  (Check using the database shell)
 
