@@ -17,7 +17,7 @@ Directions for setting up to run the Beiwe Backend codebase on your computer. Th
 * [**Upgrading from Python 2 to 3**](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-from-Python-2-to-3):
 Instructions on how to update a scalable Beiwe cluster from Python 2.7 to 3.6.
 
-* [**Adding Forest**](https://github.com/onnela-lab/beiwe-backend/wiki/Forest-setup)
+* [**Adding Forest**](https://github.com/onnela-lab/beiwe-backend/wiki/Forest-setup) to your deployment
 
 ### Troubleshooting
 * [**Celery troubleshooting**](https://github.com/onnela-lab/beiwe-backend/wiki/Celery-troubleshooting) for problems with **data download/data processing, sending push notifications, or running Forest**
