@@ -30,7 +30,7 @@ A periodically updated list of actions that system administrators will have to t
 * [**Credential setup for push notifications**](https://github.com/onnela-lab/beiwe-backend/wiki/Firebase-Configuration) for your Beiwe Server.  These credentials are necessary to use advanced scheduling features.  Note that study participants who registered before these credentials are present will need to re-register.
 
 ### Data download API
-* [**Data Download API**] for raw/batched data
+* [**Data Download API**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Download-API) for raw/batched data
 
 ### Miscellaneous
 
