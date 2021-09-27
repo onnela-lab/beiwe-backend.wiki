@@ -1,5 +1,10 @@
 # Beiwe Documentation
 
+### Researchers
+
+* [**Researcher Landing Page**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Home):
+Are you a researcher or study administrator using the Beiwe platform?  We merged the old wiki into this one to consolidate documentation in a single place.
+
 ### Deployment instructions
 
 * [**Deployment instructions for a scalable Beiwe Cluster (recommended)**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment):
