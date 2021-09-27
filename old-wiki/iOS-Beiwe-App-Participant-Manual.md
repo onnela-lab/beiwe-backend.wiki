@@ -1,0 +1,99 @@
+#### Download and Registration
+
+Beiwe for the iPhone is available from Apple's App Store. To download, search for Beiwe in the App Store, click the download icon, and enter apple ID password if prompted. Click open to begin the permissions and optional consent process. When searching for Beiwe, there will be two versions 'Beiwe' and 'Beiwe2,’ choose Beiwe. 
+
+To register, you will need to enter the username and password assigned to you and then enter a password of your own choosing. Your password only needs to be 6 characters long and does not require any special characters. 
+When you log in, you will be prompted for a permanent password and to verify it. You will also be prompted to enter two phone numbers – Primary Researcher phone number and Research Assistant phone number. You will get these numbers from your site coordinator. 
+
+After you have registered, you will need to grant Beiwe permissions to send notifications and access your location. When prompted, give the app permission to send notifications. You will also be asked for access to your location, when registering, select ‘While using the app.” Then, log into your settings, go to Beiwe, and give Beiwe your permission to ‘always’ access your location there. **This is imperative for the Beiwe app to work.**
+
+
+#### Login
+
+• To login, you will need to enter the password that you selected at the
+time when the application was installed and registered in the study at
+the clinic with the researcher. If prompted for a server, enter studies.beiwe.org. Then click "Login".
+
+• You will then be directed to the Beiwe study screen.
+
+#### Password
+
+• If you enter your password incorrectly, an X will briefly appear on
+your screen. Attempt to enter your password again.
+
+• If you cannot remember your password, click the "Forgot Password"
+Button on the main screen. This will take you to a screen that prompts
+you to call the study staff for the study to reset your password. Just
+click the "Call Study Staff" button. You will be asked to confirm that
+you want to place a call. Press OK and your phone will dial out to the
+Study Staff with the phone number that was entered when the app was
+installed and registered in the study. Your Patient ID is given on this
+screen so you can refer to it when talking with the Study Staff, instead
+of using your name. The Study Staff will give you a new temporary
+password which you should enter on your screen and then enter your new
+permanent password and confirm it. Choose a permanent password that you
+will remember.
+
+#### Completing Surveys
+
+• You will be notified of surveys in Beiwe by a push notification, to access the survey you must click on this notification which will then load the survey into the app. 
+
+• Beiwe notifications will remain in your Notifications screen until the
+surveys are complete. In case you are not able to do the survey
+immediately, the notifications serve as a reminder.
+
+• Complete the survey and hit the "Confirm" and "Done" Buttons to submit
+your answers and exit to the main Beiwe screen. At the main Beiwe screen
+you will either be able to complete any additional surveys or you will
+be notified that there are no additional surveys at this time.
+
+#### Audio Surveys
+
+Complete audio surveys by clicking on the notification.  Audio surveys will prompt you to discuss a topic for a period of
+time.
+
+• When you are ready, please press 'Record' and speak for about 2
+minutes.
+
+• Press 'Stop' and 'Save' when you are finished. Alternatively, press
+"Play" to listen to your recording and/or press "Re-record" to re-record
+your message. Press "Save" when you are finished. The recording will
+stop automatically after 4 minutes.
+
+#### \"Call My Clinician\" Button
+
+• Remember, researchers will not review and analyze your data until the
+end of the study, so if you are ill or in danger and need to speak with
+your clinician, press the 'Call My Clinician' button. The "Call My
+Clinician" button is available from the Beiwe main screen.
+
+• When you click the button, you will be prompted to confirm that you'd
+like to place the call then your phone will dial out to the clinician's
+number that was entered into the phone during the installation and
+registration process at the clinic.
+
+Participant Guide for the Beiwe Application
+
+#### Menu Options
+
+The small "user" icon in the upper left hand corner of the Beiwe Menu
+allows the following actions:
+
+• Change Password
+
+-   Participants are able to change their current password at any time
+    by using this feature.
+
+• Logout
+
+-   The Beiwe app will log you out automatically after 10 minutes for
+    security purposes, but you can also use the "Logout" functionality
+    to log out of the application. You will need to enter your password
+    again the next time you login to complete a survey or use the
+    application.
+
+• Leave Study
+
+-   Participants are able to leave the study at any time by using this
+    feature. However, we ask that you please call us before selecting
+    this option.

@@ -1,0 +1,54 @@
+=== Survey Data ===
+Customizable per study, the Beiwe app sends notifications to study participants to fill out daily and weekly surveys. Both surveys appear as screens within the app. The app reminds the participant to take a survey by making a notification symbol silently appear in the top bar of the phone’s main screen; tapping on the notification symbol takes the user to the available survey after entering the participant’s password. Additionally, the Apple app displays the arrival of one or more surveys with the appropriate number encircled on the upper right hand corner of the app icon.
+
+The participant does not need to take the survey immediately, and can wait until he or she is in private to do so. The survey reminder will not disappear until the participant completes the survey. Beiwe records not only the participant’s final answer to a survey question, but also the amount of time the participant took to answer each question, and any intermediate answers the participant selected.iii
+
+Beiwe can be configured with a message that is supplied after completing each survey. For instance, the participant can be reminded that the survey results will not be reviewed by a clinician, so cannot be used to communicate with study staff or to request help. The remainder can also include instructions for reaching his/her clinician if necessary or the research study staff, by pressing the “Call My Clinician” or “Call Research Assistant” buttons within the application. These phone numbers are entered during the registration and study enrollment process by the study research staff. The wording in the text and on the button is customizable per study, so if the study does not involve clinicians, the app can read “Call Study Staff” or “Call Study Researchers."
+{| class="wikitable"
+|+Survey Timings
+|timestamp
+|UTC time
+|question id
+|survey id
+|question type
+|question text
+|question answer options
+|answer
+|event
+|-
+|1.51E+12
+|2017-10-27T15:32:31.152
+|96259207-bba8-4bf5-80dd-063c188b3080
+|59ea4eb203d3c42e1c0b38dd
+|radio_button
+|Little interest or  pleasure in doing things
+|[Not at all;Several  days;More than half the days;Nearly every day]
+|
+|present
+|}
+
+The last column 'Event' gives information about what occurred at that time. There are several different options that can be here: present (the survey question was presented to the user), changed (the user selected an answer – can be an original answer or can be a change from a previous answer), unpresent (the subject clicked next/submit on the survey question) and submitted (they submitted the survey).
+
+{| class="wikitable"
+|+Survey Answers
+|question id
+|question type
+|question text
+|question answer options
+|answer
+|-
+|88889695-5d99-4fd6-93ea-dab61a2c13b8
+|radio_button
+|Could you currently live alone without any help from another person? This  means being able to bathe; use the toilet; shop; prepare or get meals; and  manage finances.
+|[Yes;No]
+|No
+|}
+
+=== Audio Sample Data ===
+The Beiwe app has the ability to record voice samples from participants, similar to the survey functionality described above. The participant is prompted by a notification for an audio sample, which can be scheduled by the research staff, to speak into the phone’s microphone for any amount of time to either describe how he or she is feeling, or read text that is displayed on the application page. Audio formats can be configured as either compressed or uncompressed data depending on the study aims of the collaborator. The participant’s voice is recorded as an MP4 or wav audio file so that researchers can analyze the audio file. 
+
+Voice surveys (audio recordings) are encrypted once the recording is complete, and is encrypted in transit and in rest. Voice surveys are stored on the Amazon S3 server. As with all other data collected by the Beiwe app, voice survey data is encrypted on the Amazon server, and can only be decrypted by researchers with the appropriate access credentials as assigned by Jukka-Pekka Onnela and/or authorized Onnela Lab staff.
+
+The app reminds the participant to make a voice recording in the same way that it reminds the participant to take a survey: by making a notification symbol silently appear in the top bar of the phone’s main screen or on the Beiwe app icon on Apple phones. The participant does not need to make an audio sample immediately, and may wait until he or she is in private to do so. The participant can make the audio sample at any time after the notification appears (the notification symbol will not go away until either the participant makes an audio recording or the next audio recording reminder replaces it).
+
+As with survey data, after the recording, a study can be customized to remind participants that a clinician will not listen to their voice recording immediately, so if the participant needs assistance they should use the “Call My Clinician” button or “Call Research Assistant” button within the app.

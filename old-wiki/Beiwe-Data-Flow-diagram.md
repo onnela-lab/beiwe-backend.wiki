@@ -1,0 +1,1 @@
+![Beiwe Data Flow diagram](https://github.com/onnela-lab/beiwe/blob/master/images/Beiwe%20data%20flow.png)

@@ -1,0 +1,39 @@
+Welcome to the beiwe wiki!
+# Beiwe Documentation
+
+* [**Digital Phenotyping**](https://github.com/onnela-lab/beiwe/wiki/Digital-phenotyping):
+Some basic concepts and ideas.
+
+* [**Beiwe Data Privacy and Security Manual**](https://github.com/onnela-lab/beiwe/wiki/Beiwe-Data-Privacy-and-Security):
+This manual reviews types of data collected and security measures in place on the Beiwe Research Platform.
+
+* [**Beiwe Research Administration Website Manual**](https://github.com/onnela-lab/beiwe/wiki/Beiwe-Research-Administration-Manual):
+This manual is for study staff to learn how to operate the Beiwe back end, set up surveys and enroll patients.
+
+* [**Data Monitoring Using the Dashboard**](https://github.com/onnela-lab/beiwe/wiki/Monitoring-Data-Using-the-Dashboard): Instructions on how to monitor your data quality. 
+
+* [**Beiwe App Participant Manual for Android**](https://github.com/onnela-lab/beiwe/wiki/Android-Beiwe-App-Participant-Manual):
+This manual is for the installation and use of the Beiwe Android app. 
+
+* [**Beiwe App Participant Manual for iOS**](https://github.com/onnela-lab/beiwe/wiki/iOS-Beiwe-App-Participant-Manual):
+This manual is for the installation and use of the Beiwe iOS app. 
+
+* [**Release Notes and ChangeLog**](https://github.com/onnela-lab/beiwe/wiki/Release-Notes-and-Changelog)
+
+* [**Summary Statistics**](https://github.com/onnela-lab/beiwe/wiki/Summary-Statistics):
+Summary statistics examples and descriptions. 
+
+* [**Beiwe Troubleshooting and FAQs**](https://github.com/onnela-lab/beiwe/wiki/FAQs-and-Beiwe-Troubleshooting):
+Common troubleshooting solutions.
+
+* [**Using mano**](https://github.com/onnela-lab/beiwe/wiki/Using-mano):
+Library for writing applications that interact with the Beiwe Research Platform.
+
+* [**Passive Data**](https://github.com/onnela-lab/beiwe/wiki/Passive-Data):
+Passive data descriptions, with examples, collected by Beiwe. 
+
+* [**Active Data**](https://github.com/onnela-lab/beiwe/wiki/Active-Data):
+Active data descriptions, with examples, collected by Beiwe. 
+
+* [**Supported Data Streams**](https://github.com/onnela-lab/beiwe/wiki/Supported-Data-Streams):
+Support data steams based on operating system. 

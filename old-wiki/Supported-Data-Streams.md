@@ -1,0 +1,1 @@
+![Data availability based on operating system](https://github.com/onnela-lab/beiwe/blob/master/images/supported%20data%20streams.png)
