@@ -1,4 +1,6 @@
-# Beiwe Documentation
+# Welcome to the Beiwe Documentation
+
+If you find a mistake, would like wiki editing privileges, or have identified any other potential issue with the documentation you find in this wiki please post an issue on the [beiwe-backend issues page with a `documentation` tag](https://github.com/onnela-lab/beiwe-backend/issues?q=is%3Aissue+is%3Aopen+label%3Adocumentation), or you can email biblicabeiwe at gmail dot com.  Please make sure to include direct links to any pages you reference.
 
 ### Researchers
 
