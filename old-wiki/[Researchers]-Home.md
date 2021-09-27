@@ -1,4 +1,7 @@
-Welcome to the Beiwe researcher's wiki!
+### Hello and Welcome to the Beiwe Researcher Wiki!
+
+If you find a mistake, would like wiki editing privileges, or have identified any other potential issue with the documentation you find in this wiki please post an issue on the [beiwe-backend issues page with a `documentation` tag](https://github.com/onnela-lab/beiwe-backend/issues?q=is%3Aissue+is%3Aopen+label%3Adocumentation), or you can email biblicabeiwe at gmail dot com.  Please make sure to include direct links to any pages you reference.
+
 # Beiwe Documentation
 
 * [**Digital Phenotyping**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Digital-phenotyping):
@@ -8,7 +11,7 @@ Some basic concepts and ideas.
 This manual reviews types of data collected and security measures in place on the Beiwe Research Platform.
 
 * [**Beiwe Research Administration Website Manual**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Beiwe-Research-Administration-Manual):
-This manual is for study staff to learn how to operate the Beiwe back end, set up surveys and enroll patients.
+This manual is for study staff to learn how to operate the Beiwe back end, set up surveys -and enroll patients.
 
 * [**Data Monitoring Using the Dashboard**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Monitoring-Data-Using-the-Dashboard): Instructions on how to monitor your data quality. 
 
