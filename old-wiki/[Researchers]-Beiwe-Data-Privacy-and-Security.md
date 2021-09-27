@@ -26,17 +26,17 @@ Key security aspects of the Beiwe Research Platform
 Types of Data Collected
 -----------------------
 
-### [Passive Data](https://github.com/onnela-lab/beiwe-backend/wiki/Passive-Data)
+### [Passive Data](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Passive-Data)
 
 Data that is generated without any direct involvement from the subject,
 such as GPS data and accelerometer data.
 
-### [Active Data](https://github.com/onnela-lab/beiwe-backend/wiki/Active-Data)
+### [Active Data](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Active-Data)
 
 Data that requires active participation from the subject for its
 generation, such as surveys and audio samples.
 
-### [Supported Data Streams](https://github.com/onnela-lab/beiwe-backend/wiki/Supported-Data-Streams)
+### [Supported Data Streams](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Supported-Data-Streams)
 
  
 

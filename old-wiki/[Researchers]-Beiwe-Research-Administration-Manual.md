@@ -117,7 +117,7 @@ streams produce less data simply because they record less frequently.
 This would likely be a worst case scenario as more recently we've been
 limiting the accelerometer data to reduce these numbers.
 
-The Android and Apple iOS phones support different [passive data](https://github.com/onnela-lab/beiwe-backend/wiki/Passive-Data)
+The Android and Apple iOS phones support different [passive data](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Passive-Data)
 collection items. The Beiwe study settings will be ignored if the phone
 does not support an enabled setting. Thus, if "Phone calls" is enabled,
 this data will only be collected from Android phones since Apple does
@@ -270,14 +270,14 @@ provided for all raw data collected or any event recorded. Specifically,
 the first two columns for all raw data will provide the Unix timestamp
 and the UTC time to aid with data analysis. For more information,
 including an explanation of the sensors and data collected by Beiwe,
-please see [Beiwe Data Privacy and Security](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-Data-Privacy-and-Security) and [Beiwe Passive Data](https://github.com/onnela-lab/beiwe-backend/wiki/Passive-Data).
+please see [Beiwe Data Privacy and Security](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Beiwe-Data-Privacy-and-Security) and [Beiwe Passive Data](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Passive-Data).
 
 We recommend downloading 1GB of data or less at a time.  If your computer times out or the download doesn't complete, try downloading less data.  Note, while the amount of data depends on your study settings, the typical Onnela Lab study settings generates approximately 1GB of raw data per subject-month.
 
-Note : The Download Data tab has two options: “Download Raw/Chunked Data” or “Download Processed (Pipeline Output) Data”.  Please use the former “Download Raw/Chunked Data”.  The second option is currently only for Onnela Lab use.  Open source users can find more information [here.](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Analysis-Pipeline-setup-and-update-instructions)
+Note : The Download Data tab has two options: “Download Raw/Chunked Data” or “Download Processed (Pipeline Output) Data”.  Please use the former “Download Raw/Chunked Data”.  The second option is currently only for Onnela Lab use.  Open source users can find more information [here.](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Data-Analysis-Pipeline-setup-and-update-instructions)
 
 ### Download API
 
 A Beiwe API is also available to download data directly to
 collaborators' servers and databases. We recommend the API be used for
-downloading large amounts of data. More information is available [here:](https://github.com/onnela-lab/beiwe-backend/wiki/Using-mano).
+downloading large amounts of data. More information is available [here:](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Using-mano).

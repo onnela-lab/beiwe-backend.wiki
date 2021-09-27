@@ -81,7 +81,7 @@ The Identifiers file is created when a Beiwe study participant is registered to 
 This is the "catch-all" error. It's usually a sign that you put your Access or Security key in wrong or that Beiwe is having a network problem. If the problem persists, try resetting your Access and Security Keys.
 
 ### Is there an automated way to download data from the backend?  
-The `mano` library lets you write applications that interact with the Beiwe Research Platform. You can request lists of studies, users, device settings, and download files (with or without encryption). See [Using-mano](https://github.com/onnela-lab/beiwe-backend/wiki/Using-mano) and the [**mano**](https://github.com/harvard-nrg/mano) library main page for instructions. 
+The `mano` library lets you write applications that interact with the Beiwe Research Platform. You can request lists of studies, users, device settings, and download files (with or without encryption). See [Using-mano](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Using-mano) and the [**mano**](https://github.com/harvard-nrg/mano) library main page for instructions. 
 
 ### How much data can I download at once from the Beiwe "Data Download" tab?
 
@@ -101,7 +101,7 @@ Received Broadcast: Intent { act=EWQckZvokbnp63UJHHfhzhGT flg=0x14 launchParam=M
 
 ### How do we analyze the Beiwe raw data? 
 
-A list of Beiwe summary statistics is found at [Summary Statistics](https://github.com/onnela-lab/beiwe-backend/wiki/Summary-Statistics).
+A list of Beiwe summary statistics is found at [Summary Statistics](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Summary-Statistics).
 The available code for summary stats is at [Beiwe Analysis]( https://github.com/onnela-lab/Beiwe-Analysis).  
 
 As an example, the following link is to the primary [GPS summary script](https://github.com/onnela-lab/Beiwe-Analysis/blob/master/Processing/gps_summary_statistics_example_code.R).
@@ -117,4 +117,4 @@ The Onnela Lab does not support the open source software but makes it available 
 
 ## OPEN SOURCE Q&A
 
-Please see here [Using Beiwe for Open Source Users](https://github.com/onnela-lab/beiwe-backend/wiki/Using-Beiwe-for-Open-Source-Users). 
+Please see here [Using Beiwe for Open Source Users](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Using-Beiwe-for-Open-Source-Users). 

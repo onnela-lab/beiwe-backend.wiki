@@ -13,7 +13,7 @@ Most Beiwe studies are configured to use Wi-Fi rather than cellular data for all
 If you do have a participant who has stopped uploading data or if you see data missing across the study, you can check on that individual participant by clicking on their Participant ID.
 ![](https://github.com/onnela-lab/beiwe/blob/master/images/study%20dashboard%20participant%20level.png)
 
-If you have data quality issues in your study for an individual participant, first follow the troubleshooting steps found here [Beiwe Data Troubleshooting](https://github.com/onnela-lab/beiwe-backend/wiki/FAQs-and-Beiwe-Troubleshooting#why-arent-we-receiving-any-data).
+If you have data quality issues in your study for an individual participant, first follow the troubleshooting steps found here [Beiwe Data Troubleshooting](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-FAQs-and-Beiwe-Troubleshooting#why-arent-we-receiving-any-data).
 
 If you have data quality issues across your study (i.e. no data uploaded for any participants over multiple days OR no uploaded data for one data stream for all participants) reach out to [Kenzie Carlson](mailto:kcarlson@hsph.harvard.edu). 
 

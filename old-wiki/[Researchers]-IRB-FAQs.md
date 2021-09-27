@@ -22,7 +22,7 @@ The Onnela Lab IRB considers GPS data (which records geographical location of th
 
 In terms of traditional identifiable information (name, ID numbers, social security numbers, emails, birth dates, etc.), the Onnela Lab does not have access to any of this. 
 
-If your IRB is interested in the format of the data, this Github link may be helpful: [https://github.com/onnela-lab/beiwe-backend/wiki/Passive-Data ](Passive data)
+If your IRB is interested in the format of the data, this Github link may be helpful: [https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Passive-Data ](Passive data)
 
-And there is more information on data security here: [Beiwe data privacy and security](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-Data-Privacy-and-Security)
+And there is more information on data security here: [Beiwe data privacy and security](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Beiwe-Data-Privacy-and-Security)
 
