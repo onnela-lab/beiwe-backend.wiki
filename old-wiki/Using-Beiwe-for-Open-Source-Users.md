@@ -69,4 +69,4 @@ There's no need to assign a new patient ID; just the act of uninstalling and rei
 
 https://github.com/onnela-lab/beiwe-ios/wiki 
 
-This log file can be used for troubleshooting any Beiwe iOS app problems.  For instance, when the sequence number is 0 it shows that Beiwe rebooted. Apple doesn't guarantee it will keep an app running so Beiwe could be shut down for any number of reasons.  See https://github.com/onnela-lab/beiwe/wiki/FAQs-and-Beiwe-Troubleshooting/ for more information.
+This log file can be used for troubleshooting any Beiwe iOS app problems.  For instance, when the sequence number is 0 it shows that Beiwe rebooted. Apple doesn't guarantee it will keep an app running so Beiwe could be shut down for any number of reasons.  See https://github.com/onnela-lab/beiwe-backend/wiki/FAQs-and-Beiwe-Troubleshooting/ for more information.

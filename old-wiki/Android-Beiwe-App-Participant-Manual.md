@@ -16,7 +16,7 @@ and NOT from the Google Play store, there may be a warning message on a
 participant's phone during download (depending on the version of Android
 software that is currently running on the phone). It might also be
 necessary to adjust the Security Settings on the phone to "Allow Apps
-from Unknown Sources" on the phone. If you run into any issues please direct to [FAQs and Beiwe Troubleshooting](https://github.com/onnela-lab/beiwe/wiki/FAQs-and-Beiwe-Troubleshooting) for more information.
+from Unknown Sources" on the phone. If you run into any issues please direct to [FAQs and Beiwe Troubleshooting](https://github.com/onnela-lab/beiwe-backend/wiki/FAQs-and-Beiwe-Troubleshooting) for more information.
 
 ### Login
 
