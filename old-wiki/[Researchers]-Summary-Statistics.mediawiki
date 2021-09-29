@@ -1,10 +1,10 @@
 {| class="wikitable sortable"
 !Domain
 !Variable Name
-!Description of Variable 
+!Description of Variable
 |'''Description of What it Measures'''
 |-
-|[[Passive Data|GPS]]
+|[[[Researchers] Passive Data|GPS]]
 |
 |
 |
@@ -84,7 +84,7 @@
 |A  continuous measurement of routine in the interval [0,1] that scores a day  with 0 if there was a complete break from routine and 1 if the person  followed the exact same routine as have in every other day of follow up.
 |Calculated  in the same way as Physical circadian rhythm, except the procedure is  repeated separately for weekends and weekdays.
 |-
-|[[Passive Data|Texts]]
+|[[[Researchers] Passive Data|Texts]]
 |
 |
 |
@@ -129,7 +129,7 @@
 |The  mean time before sending a text after a text is received.
 |Measured  in hours.
 |-
-|[[Passive Data|Calls]]
+|[[[Researchers] Passive Data|Calls]]
 |
 |
 |
@@ -174,7 +174,7 @@
 |The  mean time before initiating a call after receiving a call.
 |Measured  in hours.
 |-
-|[[Passive Data|Accelerometer]]
+|[[[Researchers] Passive Data|Accelerometer]]
 |
 |
 |
@@ -204,7 +204,7 @@
 |A  binary classifciation corresponding to whether the phone is  "on-person" or "off-person" during a window of time.  A phone is considered "on-person"  if the user is carrying it (e.g. in a pocket or handbag) or if the user is  physically interacting with it (e.g. making a phone call or playing a game)  at any point during the window; otherwise the phone is considered  "off-person."
 |The  given window of observations is classified as "on-person" when the  accelerometer signal variability exceeds the variability that is expected  from sensor noise.  The window is  classified as "off-person" when the signal variability may be  attributed to sensor noise alone.
 |-
-|[[Passive Data|Power State or OS]]
+|[[[Researchers] Passive Data|Power State or OS]]
 |
 |
 |
