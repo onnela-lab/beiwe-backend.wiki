@@ -4,7 +4,6 @@ If you find a mistake, would like wiki editing privileges, or have identified an
 
 # Documentation for Researchers
 
-* [**Researcher Landing Page**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Home):
 Are you a researcher or study administrator using the Beiwe platform?  We merged the old wiki into this one to consolidate documentation in a single place.
 
 * [**Digital Phenotyping**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Digital-phenotyping):
@@ -43,6 +42,8 @@ Active data descriptions, with examples, collected by Beiwe.
 
 * [**Supported Data Streams**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Supported-Data-Streams):
 Support data steams based on operating system.
+
+* [**API for Tableau**](https://github.com/onnela-lab/beiwe-backend/wiki/Tableau-API), which provides **Forest-output Summary Statistics and Data Quantity Statistics**
 
 # Documentation for Software Engineers
 ### Deployment instructions
