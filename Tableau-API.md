@@ -51,3 +51,23 @@ There are two types of summary statistics:
     * Each statistic is the integer number of bytes of decrypted data.
     * A "day" is defined as midnight to midnight in the study's time zone.  So for US Eastern Daylight Time, that'll be 4am UTC one day to 4am UTC the next.  (When you download the data, it's all timestamped in UTC.)
     * This is based on the quantity of _batched_ data, not _raw_data.  So if data has been uploaded from the phone but not yet batched (maybe the data processing/batching script crashed), it won't be reflected in this total.  But as soon as data gets batched, it should show up in the data quantity statistics.
+
+**Example:** here's data the API would return on one participant, for two days:
+```
+[{'date': '2021-09-28',
+  'participant_id': 'ouq7r382',
+  'study_id': 'R69zae1Y7Lw6yuwVUR4BOALY',
+  'accelerometer_bytes': 29003797,
+  'gps_bytes': 836203,
+  'distance_traveled': 179.668,
+  'home_duration': 14.4905700000127,
+  ...},
+ {'date': '2019-09-29',
+  'participant_id': 'ouq7r382',
+  'study_id': 'R69zae1Y7Lw6yuwVUR4BOALY',
+  'accelerometer_bytes': 15627650,
+  'gps_bytes': 337579,
+  'distance_traveled': 4.007,
+  'home_duration': 4.27461527115769,
+  ...}]
+```
