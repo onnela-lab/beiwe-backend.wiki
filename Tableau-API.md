@@ -1,5 +1,5 @@
 There are two API endpoints.  Both use:
-* **API keys:** These are different from the API keys used to download data.  You generate an API key by going to the Manage Credentials page, under "New Credentials", and copying the Access Key and Secret Key that appear at the top of the page.  The Secret Key will never be displayed again, so make sure you copy it somewhere!
+* **API keys:** These are different from the API keys used to download data.  Generate an API key by going to the Manage Credentials page, under "New Credentials", and copying the Access Key and Secret Key that appear at the top of the page.  The Secret Key will never be displayed again, so make sure you copy it somewhere!
 * **Study IDs:** The way you reference a study (`<study_object_id>`) is the 24-character random string visible on the View Study page, right under the study's name.
 
 
@@ -36,3 +36,18 @@ curl "https://studies.beiwe.org/api/v0/studies/R69zae1Y7Lw6yuwVUR4BOALY/summary-
 
 **For complete documentation on how to use the API endpoint,** copy the file [`beiwe-backend/api/tableau_api/spec.yaml`](https://raw.githubusercontent.com/onnela-lab/beiwe-backend/main/api/tableau_api/spec.yaml) and paste it into any OpenAPI viewer, like
     [Swagger Editor](https://editor.swagger.io).
+
+
+# What data the API returns
+The JSON API and the Tableau WDC API should return the same type of data; the WDC API is really just a wrapper on the JSON API.
+
+The JSON API returns a list of dictionaries, where each dictionary represents the summary statistics for one participant on one day.  If a dictionary doesn't get returned, it means there's no summary statistics data for that participant on that day.
+
+If a summary statistic is `null`, that means it's either `0` or not calculated.
+
+There are two types of summary statistics:
+* **Forest-generated statistics:** these are calculated by running Forest, and include interesting statistics like "maximum distance from home" and "number of incoming phone calls".
+* **Data quantity/volume statistics:** these are calculated automatically, whether or not Forest is run.  These tell you the number of bytes of each type of data, for each day.
+    * Each statistic is the integer number of bytes of decrypted data.
+    * A "day" is defined as midnight to midnight in the study's time zone.  So for US Eastern Daylight Time, that'll be 4am UTC one day to 4am UTC the next.  (When you download the data, it's all timestamped in UTC.)
+    * This is based on the quantity of _batched_ data, not _raw_data.  So if data has been uploaded from the phone but not yet batched (maybe the data processing/batching script crashed), it won't be reflected in this total.  But as soon as data gets batched, it should show up in the data quantity statistics.
