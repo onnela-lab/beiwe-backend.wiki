@@ -3,14 +3,14 @@ There are two API endpoints.  Both use:
 * **Study IDs:** The way you reference a study (`<study_object_id>`) is the 24-character random string visible on the View Study page, right under the study's name.
 
 
-## Tableau Web Data Connector (WDC) API endpoint
+# Tableau Web Data Connector (WDC) API endpoint
 Path: `/api/v0/studies/<study_object_id>/summary-statistics/daily/wdc`
 
 This is designed to only be accessed from Tableau.
 
 _More documentation needed on how to set that up._
 
-## JSON API endpoint
+# JSON API endpoint
 Path: `/api/v0/studies/<study_object_id>/summary-statistics/daily`
 
 ### Basic usage
@@ -33,3 +33,6 @@ You can filter by date, participant ID, and which fields you want.  This will ma
 ```
 curl "https://studies.beiwe.org/api/v0/studies/R69zae1Y7Lw6yuwVUR4BOALY/summary-statistics/daily?start_date=2021-03-15&end_date=2021-04-01&participant_ids=ouq7r382&fields=date,participant_id,accelerometer_bytes,distance_from_home" -H "X-Access-Key-Id: abcd..." -H "X-Access-Key-Secret: efgh..."
 ```
+
+**For complete documentation on how to use the API endpoint,** copy the file [`beiwe-backend/api/tableau_api/spec.yaml`](https://raw.githubusercontent.com/onnela-lab/beiwe-backend/main/api/tableau_api/spec.yaml) and paste it into any OpenAPI viewer, like
+    [Swagger Editor](https://editor.swagger.io).
