@@ -13,9 +13,16 @@ _More documentation needed on how to set that up._
 ## JSON API endpoint
 Path: `/api/v0/studies/<study_object_id>/summary-statistics/daily`
 
-You can test this endpoint using cURL.  Here's basic usage for the studies.beiwe.org deployment:
+### Basic usage
+
+You can call this endpoint using cURL.  For the studies.beiwe.org deployment, here's how you'd pull all summary statistics from an entire study:
 ```
 curl "https://studies.beiwe.org/api/v0/studies/<study_object_id>/summary-statistics/daily" -H "X-Access-Key-Id: abcd..." -H "X-Access-Key-Secret: efgh..."
 ```
 
-You can also filter 
+### Filtering
+You can filter by date, participant ID, and which fields you want.  This will make the query run faster.  If the API query takes longer than 60 seconds to run, you'll get a 504 timeout error instead of a response.  Add filters as GET parameters to the URL, using standard URL parameter format (add the first param to the URL like this: `?<parameter_name>=<parameter_value>`, and all subsequent parameters like this: `&<parameter_name>=<parameter_value>`.
+* Start date: `start_date`.  Must be in YYYY-MM-DD format.  Example: `?start_date=2021-03-15`
+* End date: `end_date`.  Must be in YYYY-MM-DD format.  Example: `?end_date=2021-04-01`
+* Participant IDs: `participant_ids`.  Comma-separated list, with no other characters wrapping the list or each item.  Example for two participant IDs: `?participant_ids=ouq7r382,r3h9qp2o`.
+* Fields: `fields`.  Comma-separated list.  Example: `&fields=date,participant_id,accelerometer_bytes,distance_from_home`
