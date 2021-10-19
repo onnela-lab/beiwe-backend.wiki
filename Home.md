@@ -45,7 +45,7 @@ Support data steams based on operating system.
 
 * [**API for Tableau**](https://github.com/onnela-lab/beiwe-backend/wiki/Tableau-API), which provides **Forest-output Summary Statistics and Data Quantity Statistics**
 
-# Documentation for Software Engineers
+# Documentation for Software Developers and SysAdmins
 ### Deployment instructions
 
 * [**Deployment instructions for a scalable Beiwe Cluster (recommended)**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment):
