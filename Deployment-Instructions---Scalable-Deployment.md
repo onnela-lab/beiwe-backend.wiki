@@ -78,6 +78,7 @@ You *need* to run your Beiwe deployment with a domain name; you can either buy o
     ```
     If any of the above commands fail with error messages about "Instance Profiles" (or any other IAM entities) you may be in a situation, usually cause interrupting deployment operations, you have extra [AWS Instance Profiles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html) hanging around.  You can delete all Instance Profiles by running `python launch_script.py -purge-instance-profiles`. *DO NOT RUN THIS COMMAND if you have a functional Elastic Beanstalk Beiwe cluster running, it will probably break it.*
 
+
 ### Set up the AWS Elastic Beanstalk Command-Line Interface (EB CLI)
 1. Install the EB CLI; follow the instructions on this page: [Install the Elastic Beanstalk Command Line Interface (EB CLI)](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
 2. In the `beiwe-backend` repo, configure the file `.elasticbeanstalk/config.yml`:
@@ -99,6 +100,9 @@ You *need* to run your Beiwe deployment with a domain name; you can either buy o
     ```
     When asked to provide your credentials, use the same IAM user credentials you pasted into `cluster_management/general_configuration/aws_credentials.json`.  If it prompts you to add AWS CodeCommit, you can answer "`n`".
 4. From the root directory of the `beiwe-backend` repo, run:
+    #### WARNING: do not run this command before configuring your HTTPS certificate in the EC2 console for the Load Balancer
+    _If you do so you may run into a scenario where you are locked out of all operations for 15+ minutes repeatedly.  This is caused by Elastic Beanstalk erroring when it attempts a default health check using HTTPS.  See the [Configuring SSL](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment/_edit#configuring-ssl) section below._
+
     ```
     $ eb deploy
     ```
