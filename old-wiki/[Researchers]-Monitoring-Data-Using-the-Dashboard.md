@@ -1,3 +1,5 @@
+_Note: the dashboard is being deprecated in favor of Tableau._
+
 For data quality monitoring, we recommend logging in 1-2 times a week and checking the study dashboard. To navigate to the study dashboard, scroll to the bottom of your study home page and click "Study Dashboard."
 
 ![](https://github.com/onnela-lab/beiwe/blob/master/images/study%20dashboard%20.png)
