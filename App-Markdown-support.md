@@ -8,6 +8,8 @@ The Beiwe Android app supports Markdown formatting in two places:
 
 * **The voice recording prompt for an audio survey**.  However, voice recording prompts are currently limited to a single line.  We can change them to support multi-line prompts; this should be very easy.
 
+* **The body of a message**.  _(The messaging feature is coming soon!)_
+
 The Android app doesn't currently (as of April, 2017) support Markdown formatting in other places that have customizable text (for example, the app's About Page or Consent Form).  It should be pretty easy to add Markdown formatting support to these other places as well, since we've already written the Android code necessary for this to work on survey questions.
 
 #### iOS
