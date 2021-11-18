@@ -1,6 +1,6 @@
 ## What parts of Beiwe support Markdown formatting?
 
-#### Android
+### Android
 
 The Beiwe Android app supports Markdown formatting in two places:
 
@@ -12,7 +12,7 @@ The Beiwe Android app supports Markdown formatting in two places:
 
 The Android app doesn't currently (as of November 2021) support Markdown formatting in other places that have customizable text (for example, the app's About Page or Consent Form).  It should be pretty easy to add Markdown formatting support to these other places as well, since we've already written the Android code necessary for this to work on survey questions.
 
-#### iOS
+### iOS
 
 The Beiwe iOS app does not currently (as of November 2021) support Markdown.  If a researcher creates Markdown-formatted questions in the survey builder for a study that has both Android and iOS participants, the Android participants will see formatted text, while the iOS participants will probably see the raw text, i.e., the characters like **`#`**, **`_`**, **`**`**, etc. that Markdown uses to denote formatting.
 
