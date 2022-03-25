@@ -4,7 +4,7 @@ There are two API endpoints: the Tableau WDC endpoint and the JSON endpoint.  Bo
 
 
 # Tableau Web Data Connector (WDC) API endpoint
-Path: `/api/v0/studies/<study_object_id>/summary-statistics/daily/wdc`
+Path: `https://<server>/api/v0/studies/<study_object_id>/summary-statistics/daily/wdc`
 
 This is designed to only be accessed from Tableau.
 
