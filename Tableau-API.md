@@ -16,7 +16,7 @@ Then, enter the URL corresponding to your study.
 
 For example, to access the data for a study with ID "4J9BnPs2Y8T6EuNXhcYnMOaX" on the studies deployment, you would use:
 
-https://studies.beiwe.org/api/v0/studies/4J9BnPs2Y8T6EuNXhcYnMOaX/summary-statistics/daily/wdc
+`https://studies.beiwe.org/api/v0/studies/4J9BnPs2Y8T6EuNXhcYnMOaX/summary-statistics/daily/wdc`
 
 After entering this URL, you will need to enter your Tableau Access Key and Secret Key. 
 
