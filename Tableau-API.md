@@ -12,7 +12,7 @@ This is designed to only be accessed from Tableau.
 
 To set up a web data connector in Tableau, click on "More" under "To a Server" in the "Connect" menu. 
 
-Then, enter the URL corresponding to your study. 
+Then, enter the URL corresponding to your study, substituting <server> and <study_object_id>.
 
 For example, to access the data for a study with ID "4J9BnPs2Y8T6EuNXhcYnMOaX" on the studies deployment, you would use:
 
