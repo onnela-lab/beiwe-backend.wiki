@@ -1,5 +1,5 @@
 There are two API endpoints: the Tableau WDC endpoint and the JSON endpoint.  Both use:
-* **API keys:** These are different from the API keys used to download data.  Generate an API key by going to the Manage Credentials page, under "New Credentials", and copying the Access Key and Secret Key that appear at the top of the page.  The Secret Key will never be displayed again, so make sure you copy it somewhere!
+* **API keys:** These are different from the API keys used to download data.  Generate an API key by going to the Manage Credentials page, then clicking "Generate A New API Key" under "Manage Tableau Credentials", and copying the Access Key and Secret Key that appear at the top of the page.  The Secret Key will never be displayed again, so make sure you copy it somewhere!
 * **Study IDs:** The way you reference a study (`<study_object_id>`) is the 24-character random string visible on the View Study page, right under the study's name.
 
 
