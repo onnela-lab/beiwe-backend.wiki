@@ -89,15 +89,17 @@ Set the time zone for a survey, on which all surveys will be sent out. Note: It 
 
 ### Survey Branching
 Any questions that you would like to use to determine branching logic must have a definitive answer, thus must use the following question types: 
-*slider questions, 
-*radio button questions, and
-*numeric open response questions.
+
+-   slider questions
+-   radio button questions, and
+-   numeric open response questions
 
 Beiwe’s remaining question types, such as information or checkbox, do not result in a unique outcome thus cannot be used for branching decisions. However, they can be used in the normal flow of your surveys without being referred to later. Set up your questions as you always have:
-     * Enter your question text
-     * Choose a question type (as noted above, depending on how you’re using the question)
-     * Add your answer choices.
-     * Press **“Add Question”** to save
+     
+-   Enter your question text
+-   Choose a question type (as noted above, depending on how you’re using the question)
+-   Add your answer choices.
+-   Press **“Add Question”** to save
 
 Questions in surveys are now designated as “Always Displayed” or “Conditionally Displayed.”  
 
@@ -106,10 +108,10 @@ As you add your answer choices to a radio button survey question, note that a nu
 If you’re using a slider or numeric open response question type, the specific number entered on either can be used for your subsequent conditional questions.
 
 “Always Displayed” and “Conditionally Displayed” questions can be used as the basis for survey branching.  To set up the conditions for displaying a “Conditionally Displayed” question, the following four operator blocks are available: 
-     * Add “NOT” block
-     * Add “OR” block
-     * Add “AND” block
-     * Add Conditional
+-   Add “NOT” block
+-   Add “OR” block
+-   Add “AND” block
+-   Add Conditional
 One or more of the operators can be configured to implement your branching logic. Click on one or more of these new buttons in the **Edit Question** screen to get started. **“Add Conditional”** is a single operator.
 
 The NOT, OR and AND blocks can be configured with multiple conditional statements and can be nested within each other. See an example in the following screenshot. Remember to click the **“Add Question”** button to save your questions and the **“Save and Deploy”** button to save the survey when you’re done and as you’re adding new questions. Add your survey delivery times as normal before your final **Save and Deploy.**
