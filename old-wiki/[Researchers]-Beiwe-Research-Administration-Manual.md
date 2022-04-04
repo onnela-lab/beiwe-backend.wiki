@@ -43,8 +43,8 @@ To create or edit a new written survey:
 ###### Notes:
 
 If you would like the survey to appear when the participant in the study
-first downloads the app, click the box "Show Survey notification
-immediately when the user downloads this survey". If no days/times are
+first downloads the app, click the box **"Show Survey notification
+immediately when the user downloads this survey"**. If no days/times are
 scheduled for the survey it will only show once -- when the participant
 first enrolls. (However, if the participant gets a new phone or needs to
 delete/reinstall Beiwe, if they use the same patient ID, they will see
@@ -53,10 +53,10 @@ complete it or just skip through the questions and submit so as to
 delete it.)
 
 If you would like to use the randomized survey functionality, click on
-the "Randomize" or the "Randomize" without replacement" button on the
+the **"Randomize"** or the **"Randomize without replacement"** button on the
 bottom of the page and specify how many questions you'd like to be
-included in each survey. "Randomize without replacement" means all
-questions will be presented before starting over while "randomize" alone
+included in each survey. **"Randomize without replacement"** means all
+questions will be presented before starting over, while **"randomize"** alone
 will just choose the specified number of questions each time the survey
 is presented.
 
@@ -64,12 +64,10 @@ is presented.
 
 To create or edit a new audio survey:
 
-1.  Choose the name of your study from the View Study drop down menu in
-    the top left side of the screen, scroll down under the Patient
-    section and click **"Create New Audio Survey"** to create a survey.
+1.  Scroll down past the Participants section and click **"Create New Audio Survey"** to create a survey.
     If you have multiple surveys for a study, they will appear in a
     list.
-2.  Enter the "Voice Recording Prompt" directly into the Edit Survey
+2.  Enter the **"Voice Recording Prompt"** directly into the Edit Survey
     section. This will appear on the screen when the participant is
     directed to the audio survey section from the app notification.
     Wording for the "Voice Recording Prompt" is completely customizable.
@@ -80,13 +78,13 @@ To create or edit a new audio survey:
 
 ##### Notes:
 
-Technical Settings: Researchers should use the "Compressed audio"
+Technical Settings: Researchers should use the **"Compressed audio"**
 feature as a default, unless their study has specific needs related to
 uncompressed audio.
 
 Uncompressed audio recordings sample at a higher rate (16,000, 22,000 or
 44,100 Hz) and can reach the quality equivalent to CD quality. However,
-the cost is excessive data storage. Roughly 5mb of data would be
+the cost is excessive data storage. Roughly 5MB of data would be
 collected for each minute of uncompressed audio at the 44,100 Hz level.
 
 Although uncompressed audio takes up quite a lot of space, compression
@@ -117,9 +115,8 @@ streams produce less data simply because they record less frequently.
 This would likely be a worst case scenario as more recently we've been
 limiting the accelerometer data to reduce these numbers.
 
-The Android and Apple iOS phones support different [passive data](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Passive-Data)
-collection items. The Beiwe study settings will be ignored if the phone
-does not support an enabled setting. Thus, if "Phone calls" is enabled,
+The Android and Apple iOS phones support different [passive data](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Passive-Data) collection items. The Beiwe study settings will be ignored if the phone
+does not support an enabled setting. Thus, if **"Phone Calls"** is enabled,
 this data will only be collected from Android phones since Apple does
 not permit accessing this data.
 
@@ -127,7 +124,7 @@ Allow Data Upload Over Cellular Plan
 ------------------------------------
 
 Beiwe typically relies on a reliable WiFi connection to upload data
-collected from a study participant. However, for studies that want the
+collected from a study participant. However, for studies that would like the
 data more immediately, or have other specific study aims, a study can be
 configured for data upload to go over the participant's cellular plan.
 As this can be costly, collaborators generally reimburse study
@@ -143,7 +140,7 @@ Consent via Apps
 
 While most collaborators choose to consent study participants using the
 traditional paper-based methods, Beiwe can also be used to provide
-consent electronically if approved by your IRB. The Android and IPhone
+consent electronically if approved by your IRB. The Android and iPhone
 have two distinct consent processes. You will need to work with Onnela
 Lab to set up both to accommodate your study participants. However, the
 text can be re-used.
@@ -155,7 +152,7 @@ understood the information about the study and all of my questions about
 the study have been answered by the study researchers.
 
 The Researcher will go through the Required Readings with the
-participant, after which the participant will hit the "I Consent"
+participant, after which the participant will hit the **"I Consent"**
 button, and the app will be activated on the phone.
 
 ### iOS
@@ -216,12 +213,12 @@ Research collaborators will enroll new participants in the study by
 creating and assigning Beiwe Patient IDs.You have the option to create on new patient ID or many. 
 
 **To create one patient ID:**
-1. Click the **"Add New Patient"** button on the study screen, and a new 8-character Beiwe ID and temporary password will be generated at the top of the screen.
+1. Click the **"Add New Participant"** button at the top of the study screen, and a new 8-character Beiwe ID and temporary password will be generated at the top of the screen. 
 2. The new Beiwe ID and temporary password should be given to a study participant to be used when they register for your study from the Beiwe app on their phone.
 
 **To create many patient IDs:**
-1. Click the **"Add Many New Patients"** button on the study screen, and a window will pop up asking the number of patient IDs you would like to generate and the name of the file you would like the IDs to export to.
-2. Fill in those fields and click **Create New Patient IDs**
+1. Click the **"Add Many New Participants"** button on the study screen, and a window will pop up asking the number of patient IDs you would like to generate and the name of the file you would like the IDs to export to.
+2. Fill in those fields and click **Create New Patient IDs**.
 3. The new Beiwe IDs and temporary passwords will be downloaded into a .csv file (can be opened using Microsoft Excel) and can be given to participants when they register for your study from the Beiwe app on their phone.
 
 Notes:
@@ -238,7 +235,7 @@ Downloading Data
 
 The first time you want to download data, researchers will need to go to
 the **"Manage Credentials"** page, and under the "Generate New
-Data-Download & API Credentials" heading, click the **yellow button
+Data-Download API Access Credentials" heading, click the **yellow button
 ("Reset Data-Download API Access Credentials).**
 
 Keep these credentials in a secure/password protected area. You will
@@ -247,21 +244,20 @@ data; these will be your same credentials to access data for all the
 studies you have access to in the system. You only need to generate the
 data download credentials the first time you access data (you do NOT
 need to generate new credentials each time you access data). Once you
-have created and saved your Credentials in the above step, for all
+have created and saved your credentials in the above step, for all
 future data download needs you can go directly to the step below and use
 your saved credentials.
 
 ### Download Data Tab
 
-Log into the Beiwe backend. Under the Download Data tab, choose Download Raw/Chunked 
-Data and enter your access key and secret key and select the study, patient ID, 
-data streams, and date ranges desired. Use CtrA (control all) to select all data types 
+Log into the Beiwe backend. Go to the **"Download Data"** page and enter your access key and secret key and select the study, patient ID, 
+data types, and date ranges desired. Use CtrA (control all) to select all data types 
 for a particular patient ID. The End Date and Time will default to the current date if not
 entered.
 
-Click Download Data and a zip of the requested csv files will be
-created. After downloading data, you will need to refresh the page and
-re-enter your access and secret keys to download more data. This is how
+Click **"Download Data"** and a zip of the requested csv files will be
+created. After downloading data, you will need to **refresh the page and
+re-enter your access and secret keys to download more data.** This is how
 the web page was designed for security purposes.
 
 The format of the data files downloaded will vary by sensor according to
