@@ -89,15 +89,15 @@ Set the time zone for a survey, on which all surveys will be sent out. Note: It 
 
 ### Survey Branching
 Any questions that you would like to use to determine branching logic must have a definitive answer, thus must use the following question types: 
-     • slider questions, 
-     • radio button questions, and
-     • numeric open response questions.
+     * slider questions, 
+     * radio button questions, and
+     * numeric open response questions.
 
 Beiwe’s remaining question types, such as information or checkbox, do not result in a unique outcome thus cannot be used for branching decisions. However, they can be used in the normal flow of your surveys without being referred to later. Set up your questions as you always have:
-     • Enter your question text
-     • Choose a question type (as noted above, depending on how you’re using the question)
-     • Add your answer choices.
-     • Press **“Add Question”** to save
+     * Enter your question text
+     * Choose a question type (as noted above, depending on how you’re using the question)
+     * Add your answer choices.
+     * Press **“Add Question”** to save
 
 Questions in surveys are now designated as “Always Displayed” or “Conditionally Displayed.”  
 
@@ -106,10 +106,10 @@ As you add your answer choices to a radio button survey question, note that a nu
 If you’re using a slider or numeric open response question type, the specific number entered on either can be used for your subsequent conditional questions.
 
 “Always Displayed” and “Conditionally Displayed” questions can be used as the basis for survey branching.  To set up the conditions for displaying a “Conditionally Displayed” question, the following four operator blocks are available: 
-     • Add “NOT” block
-     • Add “OR” block
-     • Add “AND” block
-     • Add Conditional
+     * Add “NOT” block
+     * Add “OR” block
+     * Add “AND” block
+     * Add Conditional
 One or more of the operators can be configured to implement your branching logic. Click on one or more of these new buttons in the **Edit Question** screen to get started. **“Add Conditional”** is a single operator.
 
 The NOT, OR and AND blocks can be configured with multiple conditional statements and can be nested within each other. See an example in the following screenshot. Remember to click the **“Add Question”** button to save your questions and the **“Save and Deploy”** button to save the survey when you’re done and as you’re adding new questions. Add your survey delivery times as normal before your final **Save and Deploy.**
@@ -117,8 +117,7 @@ The NOT, OR and AND blocks can be configured with multiple conditional statement
 Questions that use the conditional operators and thus are displayed conditionally can use any question type and therefore can be used to ask additional questions.  In the example below, if Yes is answered to the **“Always Displayed”** question, a follow-on question is asked for quantity while if No is answered, an informational box with advice is provided.  Additional conditional questions could be set up using the answers from Questions 1 and/or 2 since either result in a unique answer.
 
 #### _When will I get an error when entering branching logic?_
-   You won't get errors when you save contradictory logic, like the expression "((Q1 == 0) AND (Q1 == 1))".  You will have to correct logic 
-   errors like this on your own when you notice a survey is not giving you the results you’re expecting.  Errors only appear when Beiwe 
+> You won't get errors when you save contradictory logic, like the expression "((Q1 == 0) AND (Q1 == 1))".  You will have to correct logic errors like this on your own when you notice a survey is not giving you the results you’re expecting.  Errors only appear when Beiwe 
    can't parse the logic, for example, if you're referencing a question that doesn't exist anymore (e.g., if you referenced Q5 and then 
    deleted it, even if there's a new Q5) or if you're referencing a question that doesn't have a numeric answer (like a checkbox question 
    or alphanumeric response).  If the logical expression can be parsed, even if the logical expression always evaluates to False, it won't 
