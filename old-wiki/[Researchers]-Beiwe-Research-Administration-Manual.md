@@ -112,6 +112,7 @@ If you’re using a slider or numeric open response question type, the specific 
 -   Add “OR” block
 -   Add “AND” block
 -   Add Conditional
+
 One or more of the operators can be configured to implement your branching logic. Click on one or more of these new buttons in the **Edit Question** screen to get started. **“Add Conditional”** is a single operator.
 
 The NOT, OR and AND blocks can be configured with multiple conditional statements and can be nested within each other. See an example in the following screenshot. Remember to click the **“Add Question”** button to save your questions and the **“Save and Deploy”** button to save the survey when you’re done and as you’re adding new questions. Add your survey delivery times as normal before your final **Save and Deploy.**
