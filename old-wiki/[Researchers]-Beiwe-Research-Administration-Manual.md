@@ -14,8 +14,8 @@ Research collaborators will receive their login credentials from the
 Onnela Lab Research Administrator.
 
 Please immediately change your password to a secure password of your
-choice by clicking on the "Manage Credentials" tab. Complete the "Reset
-Your Password" section, and click on the "Change Password" button.
+choice by clicking on the **"Manage Credentials"** tab. Complete the **"Reset
+Your Password"** section, and click on the **"Change Password"** button.
 
 Setting Up Your Study
 ---------------------
@@ -33,10 +33,10 @@ To create or edit a new written survey:
 2.  To add a question to the survey, click the **"Add Question"** button
     at the bottom of the page.
 3.  To create and edit questions, fill in the appropriate fields in the
-    pop-up, including Question Text, Question Type, and Display Logic. Thus, click the
+    pop-up, including Question Text, Question Type, and Display Logic. Then, click the
     **"Add Question"** button.
-4.  Edit the timing of the surveys by using the scheduling system and
-    clicking the **"Add Time"** button to set the time.
+4.  Edit the timing of the surveys by using the scheduling system under the **Schedule** section.
+    Click the **"Add Time"** button to set the time.
 5.  After any change, click the **"Save and Deploy"** button to save the
     changes.
 
@@ -60,9 +60,82 @@ questions will be presented before starting over, while **"randomize"** alone
 will just choose the specified number of questions each time the survey
 is presented.
 
+#### Absolute and Relative Survey Scheduling 
+
+New survey scheduling features are available on the new versions of the Beiwe app for both Android and iOS. These features include relative survey scheduling, absolute survey scheduling, and setting the time zone of a study.
+
+##### Relative Survey
+Relative schedules send surveys a specified number of days before or after a date and time that is specific to each participant, which is known as an intervention. Surveys arrive at the designated date and time in the designated study-wide time zone.
+
+1. Create an intervention 
+   a. On the study’s page, click the **“Edit Interventions”** button under **Study Configuration** to navigate to the Interventions page.
+   b. Create a new intervention by typing in a name and clicking **“Add New Intervention”.**
+   c. Back on the study page, the new intervention will appear as a column in the **Participants** section.
+   d. Click on each Patient ID to set the value of the intervention for each participant.
+2. Create a new survey. On the survey page, navigate to the **“Relative”** tab. Create a timing for the absolute survey using the options on that tab, relative to the selected intervention. Options include “Day of”, “Days After” and “Days Before”. 
+
+##### Absolute Survey
+Absolute schedules send out surveys to participants at an exact date and time. Surveys arrive at the designated date and time in the designated study-wide time zone. If a patient registers after the date of the absolute survey, it will be delivered upon registration.
+
+1. Create a new survey. On the survey page, navigate to the **“Absolute”** tab. Create a timing for the absolute survey using the options on that tab. 
+
+##### Set the time zone of a survey
+Set the time zone for a survey, on which all surveys will be sent out. Note: It is important to set the time zone at the beginning of the study and do not change it after sending surveys to participants, as this will cause surveys to be reset.  
+
+1. From the study page, click **“Edit Study”** in the upper left side of the screen
+2. Scroll down until you see the option to **“Set Study Timezone.”** Select the appropriate time zone and click **“Update Timezone”.**
+
+### Survey Branching
+Any questions that you would like to use to determine branching logic must have a definitive answer, thus must use the following question types: 
+     • slider questions, 
+     • radio button questions, and
+     • numeric open response questions.
+
+Beiwe’s remaining question types, such as information or checkbox, do not result in a unique outcome thus cannot be used for branching decisions. However, they can be used in the normal flow of your surveys without being referred to later. Set up your questions as you always have:
+     • Enter your question text
+     • Choose a question type (as noted above, depending on how you’re using the question)
+     • Add your answer choices.
+     • Press **“Add Question”** to save
+
+Questions in surveys are now designated as “Always Displayed” or “Conditionally Displayed.”  
+
+As you add your answer choices to a radio button survey question, note that a number is now noted to the left of your list of the choices, as shown in the screenshot below.  If you’ll be using this question for survey branching, take note of these numbers to use later on when you set up your branching logic.
+
+If you’re using a slider or numeric open response question type, the specific number entered on either can be used for your subsequent conditional questions.
+
+“Always Displayed” and “Conditionally Displayed” questions can be used as the basis for survey branching.  To set up the conditions for displaying a “Conditionally Displayed” question, the following four operator blocks are available: 
+     • Add “NOT” block
+     • Add “OR” block
+     • Add “AND” block
+     • Add Conditional
+One or more of the operators can be configured to implement your branching logic. Click on one or more of these new buttons in the **Edit Question** screen to get started. **“Add Conditional”** is a single operator.
+
+The NOT, OR and AND blocks can be configured with multiple conditional statements and can be nested within each other. See an example in the following screenshot. Remember to click the **“Add Question”** button to save your questions and the **“Save and Deploy”** button to save the survey when you’re done and as you’re adding new questions. Add your survey delivery times as normal before your final **Save and Deploy.**
+
+Questions that use the conditional operators and thus are displayed conditionally can use any question type and therefore can be used to ask additional questions.  In the example below, if Yes is answered to the **“Always Displayed”** question, a follow-on question is asked for quantity while if No is answered, an informational box with advice is provided.  Additional conditional questions could be set up using the answers from Questions 1 and/or 2 since either result in a unique answer.
+
+##### _When will I get an error when entering branching logic? _
+You won't get errors when you save contradictory logic, like the expression "((Q1 == 0) AND (Q1 == 1))".  You will have to correct logic errors like this on your own when you notice a survey is not giving you the results you’re expecting.  Errors only appear when Beiwe can't parse the logic, for example, if you're referencing a question that doesn't exist anymore (e.g., if you referenced Q5 and then deleted it, even if there's a new Q5) or if you're referencing a question that doesn't have a numeric answer (like a checkbox question or alphanumeric response).  If the logical expression can be parsed, even if the logical expression always evaluates to False, it won't show any errors when you click **"Save and Deploy".**
+
+##### _What happens to questions that aren't displayed?_
+
+If any comparative operator (<, <=, ==, >=, or >) references a question that wasn't answered, the expression should evaluate as False. For example, if you're evaluating (Q3 < 1) AND (4 > 3) and Q3 wasn't answered, it should evaluate as (False) AND (4 > 3). If you're evaluating NOT(Q3 == 1) and Q3 wasn't answered, that should evaluate as NOT(False), which equals True. 
+
+If Q3 never displayed, it cannot have been answered. If Q3 displayed, and the participant answered it, and then the participant went back in the survey and changed a previous answer so that Q3 shouldn't have displayed, the answer to Q3 is still there to be operated on. So if you want Q4 to never display if Q3 didn't display either, you could add a copy of the Q3 display logic to Q4's display logic inside an AND block.
+
+##### _Entering long text responses: How to write responses so the app shows a new line._
+You need to use two newlines when entering your text in the **“Question Text”** box in order to get a paragraph break to display in the app.  A single newline is ignored.
+
+##### _Beiwe Randomize feature_
+Beiwe’s randomize feature does not work with survey branching. If you click the **“Randomize”** box when configuring your survey, it will disable any branching questions in the survey. 
+
+#### Special Characters in Surveys (Unicode)
+
+Beiwe allows for unicode characters to be added to questions to allow for surveys in other languages. However, at this time the hardcoded language in Beiwe is only available in English. 
+
 #### Audio Surveys
 
-To create or edit a new audio survey:
+Audio surveys are created and scheduled in the same way that surveys are scheduled. To create or edit a new audio survey:
 
 1.  Scroll down past the Participants section and click **"Create New Audio Survey"** to create a survey.
     If you have multiple surveys for a study, they will appear in a
@@ -76,7 +149,7 @@ To create or edit a new audio survey:
 4.  After any change, click the **"Save and Deploy"** button to save the
     changes.
 
-##### Notes:
+### Notes:
 
 Technical Settings: Researchers should use the **"Compressed audio"**
 feature as a default, unless their study has specific needs related to
