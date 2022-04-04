@@ -40,7 +40,7 @@ To create or edit a new written survey:
 5.  After any change, click the **"Save and Deploy"** button to save the
     changes.
 
-###### Notes:
+#### Notes:
 
 If you would like the survey to appear when the participant in the study
 first downloads the app, click the box **"Show Survey notification
@@ -64,26 +64,28 @@ is presented.
 
 New survey scheduling features are available on the new versions of the Beiwe app for both Android and iOS. These features include relative survey scheduling, absolute survey scheduling, and setting the time zone of a study.
 
-##### Relative Survey
+#### _Relative Survey_
 Relative schedules send surveys a specified number of days before or after a date and time that is specific to each participant, which is known as an intervention. Surveys arrive at the designated date and time in the designated study-wide time zone.
 
-1. Create an intervention 
-   a. On the study’s page, click the **“Edit Interventions”** button under **Study Configuration** to navigate to the Interventions page.
-   b. Create a new intervention by typing in a name and clicking **“Add New Intervention”.**
-   c. Back on the study page, the new intervention will appear as a column in the **Participants** section.
-   d. Click on each Patient ID to set the value of the intervention for each participant.
-2. Create a new survey. On the survey page, navigate to the **“Relative”** tab. Create a timing for the absolute survey using the options on that tab, relative to the selected intervention. Options include “Day of”, “Days After” and “Days Before”. 
+   1. Create an intervention 
+      a. On the study’s page, click the **“Edit Interventions”** button under **Study Configuration** to navigate to the Interventions 
+      page.
+      b. Create a new intervention by typing in a name and clicking **“Add New Intervention”.**
+      c. Back on the study page, the new intervention will appear as a column in the **Participants** section.
+      d. Click on each Patient ID to set the value of the intervention for each participant.
+   2. Create a new survey. On the survey page, navigate to the **“Relative”** tab. Create a timing for the absolute survey using the options on that tab, relative to the selected intervention. Options include “Day of”, “Days After” and “Days Before”. 
 
-##### Absolute Survey
+#### _Absolute Survey_
 Absolute schedules send out surveys to participants at an exact date and time. Surveys arrive at the designated date and time in the designated study-wide time zone. If a patient registers after the date of the absolute survey, it will be delivered upon registration.
 
-1. Create a new survey. On the survey page, navigate to the **“Absolute”** tab. Create a timing for the absolute survey using the options on that tab. 
+   1. Create a new survey. On the survey page, navigate to the **“Absolute”** tab. Create a timing for the absolute survey using the 
+      options on that tab. 
 
-##### Set the time zone of a survey
+#### _Set the time zone of a survey_
 Set the time zone for a survey, on which all surveys will be sent out. Note: It is important to set the time zone at the beginning of the study and do not change it after sending surveys to participants, as this will cause surveys to be reset.  
 
-1. From the study page, click **“Edit Study”** in the upper left side of the screen
-2. Scroll down until you see the option to **“Set Study Timezone.”** Select the appropriate time zone and click **“Update Timezone”.**
+   1. From the study page, click **“Edit Study”** in the upper left side of the screen
+   2. Scroll down until you see the option to **“Set Study Timezone.”** Select the appropriate time zone and click **“Update Timezone”.**
 
 ### Survey Branching
 Any questions that you would like to use to determine branching logic must have a definitive answer, thus must use the following question types: 
@@ -114,8 +116,13 @@ The NOT, OR and AND blocks can be configured with multiple conditional statement
 
 Questions that use the conditional operators and thus are displayed conditionally can use any question type and therefore can be used to ask additional questions.  In the example below, if Yes is answered to the **“Always Displayed”** question, a follow-on question is asked for quantity while if No is answered, an informational box with advice is provided.  Additional conditional questions could be set up using the answers from Questions 1 and/or 2 since either result in a unique answer.
 
-##### _When will I get an error when entering branching logic? _
-You won't get errors when you save contradictory logic, like the expression "((Q1 == 0) AND (Q1 == 1))".  You will have to correct logic errors like this on your own when you notice a survey is not giving you the results you’re expecting.  Errors only appear when Beiwe can't parse the logic, for example, if you're referencing a question that doesn't exist anymore (e.g., if you referenced Q5 and then deleted it, even if there's a new Q5) or if you're referencing a question that doesn't have a numeric answer (like a checkbox question or alphanumeric response).  If the logical expression can be parsed, even if the logical expression always evaluates to False, it won't show any errors when you click **"Save and Deploy".**
+#### _When will I get an error when entering branching logic?_
+   You won't get errors when you save contradictory logic, like the expression "((Q1 == 0) AND (Q1 == 1))".  You will have to correct logic 
+   errors like this on your own when you notice a survey is not giving you the results you’re expecting.  Errors only appear when Beiwe 
+   can't parse the logic, for example, if you're referencing a question that doesn't exist anymore (e.g., if you referenced Q5 and then 
+   deleted it, even if there's a new Q5) or if you're referencing a question that doesn't have a numeric answer (like a checkbox question 
+   or alphanumeric response).  If the logical expression can be parsed, even if the logical expression always evaluates to False, it won't 
+   show any errors when you click **"Save and Deploy".**
 
 ##### _What happens to questions that aren't displayed?_
 
