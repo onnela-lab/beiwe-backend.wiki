@@ -3,7 +3,7 @@ tasks through the study portal website:
 
 1.  Create new Beiwe Patient IDs and temporary passwords to use to
     register your study participants
-2.  Create, edit, and deploy surveys
+2.  Create, edit, and deploy written surveys
 3.  Create, edit, and deploy audio surveys
 4.  Download study data
 
@@ -26,15 +26,15 @@ Setting Up Your Study
 
 To create or edit a new written survey:
 
-1.  Choose the name of your study from the View Study drop down menu in
-    the top left side of the screen, scroll down under the Patient
-    section and click **"Create New Survey"** to create a survey. If you
+1.  Choose the name of your study from the list on the "Manage Studies" screen or click "View Study" in
+    the top left side of the screen. Scroll down past the Patient
+    section to the "Surveys" section and click **"Create New Survey"** to create a survey. If you
     have multiple surveys for a study, they will appear in a list.
 2.  To add a question to the survey, click the **"Add Question"** button
     at the bottom of the page.
 3.  To create and edit questions, fill in the appropriate fields in the
-    pop-up, including Question Text, Question Type, and then click the
-    **"Save"** button.
+    pop-up, including Question Text, Question Type, and Display Logic. Thus, click the
+    **"Add Question"** button.
 4.  Edit the timing of the surveys by using the scheduling system and
     clicking the **"Add Time"** button to set the time.
 5.  After any change, click the **"Save and Deploy"** button to save the
