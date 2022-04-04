@@ -108,7 +108,7 @@ allows the following actions:
     feature. However, we ask that you please call us before selecting
     this option.
 
-#### Frequently Asked Questions:
+#### Frequently Asked Questions
 Q: How often should I connect to a Wi-Fi network?
 
 * A: Beiwe relies on a Wi-Fi network to upload the data from your phone.  Please connect to a reliable Wi-Fi network daily for a minimum of an hour to ensure a Wi-Fi connection is available during Beiwe’s scheduled upload time. 
