@@ -37,9 +37,9 @@ will remember.
 #### Completing Surveys
 
 • You will be notified of surveys in Beiwe in one of three ways:
-* A number will appear in the upper right hand corner of the Beiwe app icon indicating that one or more surveys are waiting
-* Your login screen will indicate that one or more surveys are waiting for you, or
-* The Apple Notifications screen will list Beiwe surveys waiting for completion.
+  * A number will appear in the upper right hand corner of the Beiwe app icon indicating that one or more surveys are waiting
+  * Your login screen will indicate that one or more surveys are waiting for you, or
+  * The Apple Notifications screen will list Beiwe surveys waiting for completion.
 
 Complete awaiting surveys by clicking directly on the notification, not opening the app.
 
