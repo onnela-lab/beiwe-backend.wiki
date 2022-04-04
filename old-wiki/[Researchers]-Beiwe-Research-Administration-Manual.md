@@ -1,6 +1,6 @@
-As a Research Collaborator you have the ability to do the following
-tasks through the study portal website:
+Welcome to the Beiwe Research Platform Administration Guide for Collaborators.  This manual reviews how collaborators will utilize the Beiwe Research Platform’s backend or “Study Portal” (https://studies.beiwe.org) to setup and review your study, add participants to your study and download your data. You will use studies.beiwe.org throughout the course of your research. 
 
+As a Beiwe user, you have the ability to do the following tasks through the study portal website:
 1.  Create new Beiwe Patient IDs and temporary passwords to use to
     register your study participants
 2.  Create, edit, and deploy written surveys
