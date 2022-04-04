@@ -111,15 +111,16 @@ allows the following actions:
 #### Frequently Asked Questions:
 Q: How often should I connect to a Wi-Fi network?
 
-A: Beiwe relies on a Wi-Fi network to upload the data from your phone.  Please connect to a reliable Wi-Fi network daily for a minimum of an hour to ensure a Wi-Fi connection is available during Beiwe’s scheduled upload time. 
+* A: Beiwe relies on a Wi-Fi network to upload the data from your phone.  Please connect to a reliable Wi-Fi network daily for a minimum of an hour to ensure a Wi-Fi connection is available during Beiwe’s scheduled upload time. 
 
 Q: What should I do if I forget my password?
 
-A: Click the “Forgot Password” button on the login screen.  This will take you to a page with the “Call Study Staff” button along with your patient ID for the study which the Study Staff will need when you call.  Press the “Call Study Staff” button.  Use your patient ID when you call. The Study Staff will give you a temporary password to enter on this screen along with a new permanent password.  You are required to choose a permanent password which must be six characters or longer and to verify it on the next line.  Choose a password that you will remember.
+* A: Click the “Forgot Password” button on the login screen.  This will take you to a page with the “Call Study Staff” button along with your patient ID for the study which the Study Staff will need when you call.  Press the “Call Study Staff” button.  Use your patient ID when you call. The Study Staff will give you a temporary password to enter on this screen along with a new permanent password.  You are required to choose a permanent password which must be six characters or longer and to verify it on the next line.  Choose a password that you will remember.
 
 Q: What happens if I travel to another time zone while participating in this study? 
 
-A: Beiwe is scheduled to deliver surveys at particular times.  The surveys will arrive at the same time in your new time zone.  For example, if the survey is scheduled for delivery at 9am, it will arrive at 9am regardless of what time zone you are on.  
+* A: Beiwe is scheduled to deliver surveys at particular times.  The surveys will arrive at the same time in your new time zone.  For example, if the survey is scheduled for delivery at 9am, it will arrive at 9am regardless of what time zone you are on.  
 
 Q: What will happen at the end of the study?
-A: Talk to your study staff, you will need to uninstall the Beiwe application from your phone once the study is over. 
+
+* A: Talk to your study staff, you will need to uninstall the Beiwe application from your phone once the study is over. 
