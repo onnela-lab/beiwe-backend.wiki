@@ -89,9 +89,9 @@ Set the time zone for a survey, on which all surveys will be sent out. Note: It 
 
 ### Survey Branching
 Any questions that you would like to use to determine branching logic must have a definitive answer, thus must use the following question types: 
-     * slider questions, 
-     * radio button questions, and
-     * numeric open response questions.
+*slider questions, 
+*radio button questions, and
+*numeric open response questions.
 
 Beiwe’s remaining question types, such as information or checkbox, do not result in a unique outcome thus cannot be used for branching decisions. However, they can be used in the normal flow of your surveys without being referred to later. Set up your questions as you always have:
      * Enter your question text
@@ -118,22 +118,22 @@ Questions that use the conditional operators and thus are displayed conditionall
 
 #### _When will I get an error when entering branching logic?_
 > You won't get errors when you save contradictory logic, like the expression "((Q1 == 0) AND (Q1 == 1))".  You will have to correct logic errors like this on your own when you notice a survey is not giving you the results you’re expecting.  Errors only appear when Beiwe 
-   can't parse the logic, for example, if you're referencing a question that doesn't exist anymore (e.g., if you referenced Q5 and then 
-   deleted it, even if there's a new Q5) or if you're referencing a question that doesn't have a numeric answer (like a checkbox question 
-   or alphanumeric response).  If the logical expression can be parsed, even if the logical expression always evaluates to False, it won't 
-   show any errors when you click **"Save and Deploy".**
+can't parse the logic, for example, if you're referencing a question that doesn't exist anymore (e.g., if you referenced Q5 and then 
+deleted it, even if there's a new Q5) or if you're referencing a question that doesn't have a numeric answer (like a checkbox question 
+or alphanumeric response).  If the logical expression can be parsed, even if the logical expression always evaluates to False, it won't 
+show any errors when you click **"Save and Deploy".**
 
 ##### _What happens to questions that aren't displayed?_
 
-If any comparative operator (<, <=, ==, >=, or >) references a question that wasn't answered, the expression should evaluate as False. For example, if you're evaluating (Q3 < 1) AND (4 > 3) and Q3 wasn't answered, it should evaluate as (False) AND (4 > 3). If you're evaluating NOT(Q3 == 1) and Q3 wasn't answered, that should evaluate as NOT(False), which equals True. 
+> If any comparative operator (<, <=, ==, >=, or >) references a question that wasn't answered, the expression should evaluate as False. For example, if you're evaluating (Q3 < 1) AND (4 > 3) and Q3 wasn't answered, it should evaluate as (False) AND (4 > 3). If you're evaluating NOT(Q3 == 1) and Q3 wasn't answered, that should evaluate as NOT(False), which equals True. 
 
-If Q3 never displayed, it cannot have been answered. If Q3 displayed, and the participant answered it, and then the participant went back in the survey and changed a previous answer so that Q3 shouldn't have displayed, the answer to Q3 is still there to be operated on. So if you want Q4 to never display if Q3 didn't display either, you could add a copy of the Q3 display logic to Q4's display logic inside an AND block.
+> If Q3 never displayed, it cannot have been answered. If Q3 displayed, and the participant answered it, and then the participant went back in the survey and changed a previous answer so that Q3 shouldn't have displayed, the answer to Q3 is still there to be operated on. So if you want Q4 to never display if Q3 didn't display either, you could add a copy of the Q3 display logic to Q4's display logic inside an AND block.
 
 ##### _Entering long text responses: How to write responses so the app shows a new line._
-You need to use two newlines when entering your text in the **“Question Text”** box in order to get a paragraph break to display in the app.  A single newline is ignored.
+> You need to use two newlines when entering your text in the **“Question Text”** box in order to get a paragraph break to display in the app. A single newline is ignored.
 
 ##### _Beiwe Randomize feature_
-Beiwe’s randomize feature does not work with survey branching. If you click the **“Randomize”** box when configuring your survey, it will disable any branching questions in the survey. 
+> Beiwe’s randomize feature does not work with survey branching. If you click the **“Randomize”** box when configuring your survey, it will disable any branching questions in the survey. 
 
 #### Special Characters in Surveys (Unicode)
 
