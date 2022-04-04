@@ -126,16 +126,16 @@ deleted it, even if there's a new Q5) or if you're referencing a question that d
 or alphanumeric response).  If the logical expression can be parsed, even if the logical expression always evaluates to False, it won't 
 show any errors when you click **"Save and Deploy".**
 
-##### _What happens to questions that aren't displayed?_
+#### _What happens to questions that aren't displayed?_
 
   * If any comparative operator (<, <=, ==, >=, or >) references a question that wasn't answered, the expression should evaluate as False. For example, if you're evaluating (Q3 < 1) AND (4 > 3) and Q3 wasn't answered, it should evaluate as (False) AND (4 > 3). If you're evaluating NOT(Q3 == 1) and Q3 wasn't answered, that should evaluate as NOT(False), which equals True. 
 
   * If Q3 never displayed, it cannot have been answered. If Q3 displayed, and the participant answered it, and then the participant went back in the survey and changed a previous answer so that Q3 shouldn't have displayed, the answer to Q3 is still there to be operated on. So if you want Q4 to never display if Q3 didn't display either, you could add a copy of the Q3 display logic to Q4's display logic inside an AND block.
 
-##### _Entering long text responses: How to write responses so the app shows a new line._
+#### _Entering long text responses: How to write responses so the app shows a new line._
   * You need to use two newlines when entering your text in the **“Question Text”** box in order to get a paragraph break to display in the app. A single newline is ignored.
 
-##### _Beiwe Randomize feature_
+#### _Beiwe Randomize feature_
   * Beiwe’s randomize feature does not work with survey branching. If you click the **“Randomize”** box when configuring your survey, it will disable any branching questions in the survey. 
 
 #### Special Characters in Surveys (Unicode)
