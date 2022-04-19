@@ -34,6 +34,8 @@ curl "https://studies.beiwe.org/api/v0/studies/<study_object_id>/summary-statist
 
 Note that using `> my_filename.json` stores the output of the cURL in a file rather than printing them to your terminal. 
 
+It is possible to complete curl requests in a variety of languages, such as R, Python, and Matlab. [This website](https://curlconverter.com) is a helpful tool for getting started.
+
 ### Filtering
 You can filter by date, participant ID, and which fields you want.  This will make the query run faster.  If the API query takes longer than 60 seconds to run, you'll get a 504 timeout error instead of a response.  Add filters as GET parameters to the URL, using standard URL parameter format (add the first param to the URL like this: `?<parameter_name>=<parameter_value>`, and all subsequent parameters like this: `&<parameter_name>=<parameter_value>`.
 * **Start date:** `start_date`.  Must be in YYYY-MM-DD format.  Example: `?start_date=2021-03-15`
