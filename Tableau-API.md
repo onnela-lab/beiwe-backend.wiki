@@ -42,6 +42,7 @@ You can filter by date, participant ID, and which fields you want.  This will ma
 * **End date:** `end_date`.  Must be in YYYY-MM-DD format.  Example: `?end_date=2021-04-01`
 * **Participant IDs:** `participant_ids`.  Comma-separated list, with no other characters wrapping the list or each item.  Example for two participant IDs: `?participant_ids=ouq7r382,r3h9qp2o`.
 * **Fields:** `fields`.  Comma-separated list.  Example: `&fields=date,participant_id,accelerometer_bytes,distance_from_home`
+* **Limit:** `limit`.  An integer value. The query will return only the first N matches of results, where N is the limit.
 
 **Example usage:** let's say we want to get data from the study with ID "R69zae1Y7Lw6yuwVUR4BOALY", for March 15, 2021 through April 1, 2021, for participant "ouq7r382", and we only want the values of "accelerometer_bytes" and "distance_from_home".  Here's how to make that API call with cURL:
 ```
