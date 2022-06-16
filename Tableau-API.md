@@ -44,10 +44,17 @@ You can filter by date, participant ID, and which fields you want.  This will ma
 * **Fields:** `fields`.  Comma-separated list.  Example: `&fields=date,participant_id,accelerometer_bytes,distance_from_home`
 * **Limit:** `limit`.  An integer value. The query will return only the first N matches of results, where N is the limit.
 
-**Example usage:** let's say we want to get data from the study with ID "R69zae1Y7Lw6yuwVUR4BOALY", for March 15, 2021 through April 1, 2021, for participant "ouq7r382", and we only want the values of "accelerometer_bytes" and "distance_from_home".  Here's how to make that API call with cURL:
+**Example usage:** let's say we want to get data from the study with ID "R69zae1Y7Lw6yuwVUR4BOALY", for March 15, 2021 through April 1, 2021, for participant "ouq7r382", and we only want the values of "beiwe_accelerometer_bytes" and "distance_from_home".  Here's how to make that API call with cURL:
 ```
-curl "https://studies.beiwe.org/api/v0/studies/R69zae1Y7Lw6yuwVUR4BOALY/summary-statistics/daily?start_date=2021-03-15&end_date=2021-04-01&participant_ids=ouq7r382&fields=date,participant_id,accelerometer_bytes,distance_from_home" -H "X-Access-Key-Id: abcd..." -H "X-Access-Key-Secret: efgh..." > my_filename.json
+curl "https://studies.beiwe.org/api/v0/studies/R69zae1Y7Lw6yuwVUR4BOALY/summary-statistics/daily?start_date=2021-03-15&end_date=2021-04-01&participant_ids=ouq7r382&fields=date,participant_id,beiwe_accelerometer_bytes,distance_from_home" -H "X-Access-Key-Id: abcd..." -H "X-Access-Key-Secret: efgh..." > my_filename.json
 ```
+
+You can also use filtering with the Tableau web data connector (WDC). Just add the filtering fields after the end of the URL, as in:
+
+`https://studies.beiwe.org/api/v0/studies/4J9BnPs2Y8T6EuNXhcYnMOaX/summary-statistics/daily/wdc?fields=date,participant_id,beiwe_accelerometer_bytes`
+
+
+
 
 After storing data in a .json file, you can connect to the file from Tableau. Select .json under "from a file", then navigate to your json file.
 
@@ -74,7 +81,7 @@ There are two types of summary statistics:
 [{'date': '2021-09-28',
   'participant_id': 'ouq7r382',
   'study_id': 'R69zae1Y7Lw6yuwVUR4BOALY',
-  'accelerometer_bytes': 29003797,
+  'beiwe_accelerometer_bytes': 29003797,
   'gps_bytes': 836203,
   'distance_traveled': 179.668,
   'home_duration': 14.4905700000127,
