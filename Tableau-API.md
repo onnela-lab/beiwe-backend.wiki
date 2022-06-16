@@ -41,12 +41,12 @@ You can filter by date, participant ID, and which fields you want.  This will ma
 * **Start date:** `start_date`.  Must be in YYYY-MM-DD format.  Example: `?start_date=2021-03-15`
 * **End date:** `end_date`.  Must be in YYYY-MM-DD format.  Example: `?end_date=2021-04-01`
 * **Participant IDs:** `participant_ids`.  Comma-separated list, with no other characters wrapping the list or each item.  Example for two participant IDs: `?participant_ids=ouq7r382,r3h9qp2o`.
-* **Fields:** `fields`.  Comma-separated list.  Example: `&fields=date,participant_id,accelerometer_bytes,distance_from_home`
+* **Fields:** `fields`.  Comma-separated list.  Example: `&fields=date,participant_id,beiwe_accelerometer_bytes,jasmine_distance_from_home`
 * **Limit:** `limit`.  An integer value. The query will return only the first N matches of results, where N is the limit.
 
-**Example usage:** let's say we want to get data from the study with ID "R69zae1Y7Lw6yuwVUR4BOALY", for March 15, 2021 through April 1, 2021, for participant "ouq7r382", and we only want the values of "beiwe_accelerometer_bytes" and "distance_from_home".  Here's how to make that API call with cURL:
+**Example usage:** let's say we want to get data from the study with ID "R69zae1Y7Lw6yuwVUR4BOALY", for March 15, 2021 through April 1, 2021, for participant "ouq7r382", and we only want the values of "beiwe_accelerometer_bytes" and "jasmine_distance_from_home".  Here's how to make that API call with cURL:
 ```
-curl "https://studies.beiwe.org/api/v0/studies/R69zae1Y7Lw6yuwVUR4BOALY/summary-statistics/daily?start_date=2021-03-15&end_date=2021-04-01&participant_ids=ouq7r382&fields=date,participant_id,beiwe_accelerometer_bytes,distance_from_home" -H "X-Access-Key-Id: abcd..." -H "X-Access-Key-Secret: efgh..." > my_filename.json
+curl "https://studies.beiwe.org/api/v0/studies/R69zae1Y7Lw6yuwVUR4BOALY/summary-statistics/daily?start_date=2021-03-15&end_date=2021-04-01&participant_ids=ouq7r382&fields=date,participant_id,beiwe_accelerometer_bytes,jasmine_distance_from_home" -H "X-Access-Key-Id: abcd..." -H "X-Access-Key-Secret: efgh..." > my_filename.json
 ```
 
 You can also use filtering with the Tableau web data connector (WDC). Just add the filtering fields after the end of the URL, as in:
