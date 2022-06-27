@@ -1,5 +1,11 @@
 ### Why aren't we receiving any data?
 
+Most disruptions in data upload are due to one of four problems:
+1. The user does not have the correct permissions enabled
+2. The user is not connecting frequently to WiFi, or their WiFi network is unstable
+3. The user is using a power saving mode on their phone
+4. The user does not have any free storage space on their phone, and Beiwe is unable to save any data on the phone.
+
 #### Android
 
 If there's no data from an Android phone go through the following steps with the user:
