@@ -26,7 +26,8 @@ If there's no data from an iOS phone go through the following steps with the use
 
 #### Android
 
-Check Settings **>** Application Manager **>** Beiwe and ensure notifications are enabled.  Notifications must be turned on for Beiwe and are required for the survey to be present. The user must click on the actual notification to access the survey. Turning on Do Not Disturb is another form of disabling notifications. 
+Check Settings **>** Application Manager **>** Beiwe and ensure notifications are enabled.  Notifications must be turned on for Beiwe and are required for the survey to be present. The user must click on the actual notification to access the survey (notice that this is different from the iOS ap, and users will not see surveys when opening the app). Turning on Do Not Disturb is another form of disabling notifications. 
+
 
 #### iOS
 
