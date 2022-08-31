@@ -1,6 +1,6 @@
 
 === Accelerometer Data ===
-The app records the phone's accelerometer data, which indicate movement of the phone and can be used as an estimate of how long a participant sat still, when a participant was walking, how many steps the participant took while walking, etc.
+The app records the phone's accelerometer data, which indicate movement of the phone and can be used as an estimate of how long a participant sat still, when a participant was walking, how many steps the participant took while walking, etc. The units of accelerometer data are in either meters per second squared or gravity units, depending on how the phone's accelerometer device reports units. 
 {| class="wikitable"
 |timestamp
 |UTC time
@@ -290,7 +290,7 @@ Beiwe can be configured to collect the uncalibrated magnetic field of the phone 
 |}
 
 === DeviceMotion (Apple iOS Only) ===
-Bewie collects this calculated information to determine information about the motion of the participants’ phone. The acceleration, magnetometer, and gyro sensors influence each other and are used to determine things such as what part of the phones acceleration is due to gravity, and what part is due to the user exerting force on the phone.
+Bewie collects this calculated information to determine information about the motion of the participants’ phone. The acceleration, magnetometer, and gyro sensors influence each other and are used to determine things such as what part of the phones acceleration is due to gravity, and what part is due to the user exerting force on the phone. Some variables in DeviceMotion (roll, pitch, and yaw) are not found in any other data streams, but other variables are duplicated from accelerometer, gyroscope, and magnetometer data streams. 
 {| class="wikitable"
 |timestamp
 |UTC time
