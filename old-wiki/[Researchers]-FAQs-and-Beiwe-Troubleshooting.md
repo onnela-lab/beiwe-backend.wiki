@@ -24,14 +24,18 @@ If there's no data from an iOS phone go through the following steps with the use
 
 ### Why isn't our subject receiving any survey notifications?
 
+For both iOS and Android phones, a subject must have an internet connection (either WiFi or Cellular) for the notification to be delivered. If a participant is not connected to the internet (for example, because they traveled to a remote area, they turned cellular data off for Beiwe, or they turned their phone on Airplane mode), they will not receive the survey notification until they connect to internet again. 
+
+For help with troubleshooting, each participant's page on the Beiwe administrator website shows the times when survey notifications were sent. Please note that these times are relevant to the times when notifications were sent to Google's Firebase server (which then tries to send the notifications to the user) and not when notifications were sent or received by the user's device. A button to manually send notifications is also included on this page so that study staff can send a notification while in a meeting with a study participant. 
+
 #### Android
 
-Check Settings **>** Application Manager **>** Beiwe and ensure notifications are enabled.  Notifications must be turned on for Beiwe and are required for the survey to be present. The user must click on the actual notification to access the survey (notice that this is different from the iOS ap, and users will not see surveys when opening the app). Turning on Do Not Disturb is another form of disabling notifications. 
-
+Check Settings **>** Application Manager **>** Beiwe and ensure notifications are enabled.  Notifications must be turned on for Beiwe and are required for the survey to be present. The user must click on the actual notification to access the survey (notice that this is different from the iOS app; Android users will not see available surveys when opening the app from the Home Screen). Turning on Do Not Disturb is another form of disabling notifications. 
 
 #### iOS
 
 Notifications are likely turned off.  Check Settings **>** Notifications **>** Beiwe and ensure that notifications are enabled. For Beiwe iOS, notifications are not required to take surveys. The user can simply login to Beiwe and the surveys should be available.
+
 
 ### How easy/customizable are Beiwe surveys to configure and use?
 Surveys are very easy to set up in the Beiwe backend.  Beiwe supports five question types: Informational Text, Slider, Radio Button, Checkbox and Free Response (Numeric, single-line text, multi-line text). 
