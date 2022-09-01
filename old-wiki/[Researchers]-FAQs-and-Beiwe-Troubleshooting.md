@@ -30,7 +30,9 @@ For help with troubleshooting, each participant's page on the Beiwe administrato
 
 #### Android
 
-Check Settings **>** Application Manager **>** Beiwe and ensure notifications are enabled.  Notifications must be turned on for Beiwe and are required for the survey to be present. The user must click on the actual notification to access the survey (notice that this is different from the iOS app; Android users will not see available surveys when opening the app from the Home Screen). Turning on Do Not Disturb is another form of disabling notifications. 
+Check Settings **>** Application Manager **>** Beiwe and ensure notifications are enabled.  Notifications must be turned on for Beiwe and are required for the survey to be present. The user must click on the actual notification to access the survey (notice that this is different from the iOS app; Android users will not see available surveys when opening the app from the Home Screen). Turning on Do Not Disturb is another form of disabling notifications.
+
+The Android OS has many ways to silence notifications, deliver them quietly, or deliver them below other notifications. To ensure that participants receive notifications, ensure that their phone is configured to display Beiwe notifications as "loudly" as possible.  
 
 #### iOS
 
