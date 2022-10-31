@@ -257,8 +257,10 @@ Beiwe can report proximity information from iOS devices. Proximity indicates whe
 |NotNearUser
 |}
 
-=== Gyro (Apple iOS Only) ===
+=== Gyro (Apple iOS and select Android phone models) ===
 Beiwe reports rotation or twist on a phone via the gyroscope (gyro). This data can be used together with other collected data to determine various activities. The sign follows the right hand rule: If the right hand is wrapped around the axis such that the tip of the thumb points toward positive, a positive rotation is one toward the tips of the other four fingers.
+
+Note: Some android phone models may not include a gyroscope sensor. You can check if a given phone has a gyroscope sensor at a website such as [this one](https://www.devicespecifications.com)
 {| class="wikitable"
 |timestamp
 |UTC time
