@@ -1,6 +1,8 @@
 
 === Accelerometer Data ===
 The app records the phone's accelerometer data, which indicate movement of the phone and can be used as an estimate of how long a participant sat still, when a participant was walking, how many steps the participant took while walking, etc. The units of accelerometer data are in either meters per second squared or gravity units, depending on how the phone's accelerometer device reports units. 
+
+
 {| class="wikitable"
 |timestamp
 |UTC time
@@ -16,6 +18,8 @@ The app records the phone's accelerometer data, which indicate movement of the p
 | -0.60576
 | -0.78812
 |}
+
+
 
 === GPS Data ===
 The Beiwe app can record the phone's GPS location in latitude and longitude, as well as the precision of that measure. The GPS is often accurate to within about 10-20 meters. It can be used to construct a map of where a participant traveled and when a participant was at different places, although it cannot identify the mode of travel. The rate of GPS sampling is customizable to each study, or GPS sampling can be disabled for a particular study if GPS data is not part of the research questions/goals.
@@ -351,4 +355,28 @@ Beiwe reports whether and how the phone is connected to the internet, either via
 |1.5E+12
 |2017-06-04T02:21:56.482
 |cellular
+|}
+
+
+=== Accuracy Column (Present in Android data) ===
+In Android columns, an "Accuracy" column is provided for data streams such as accelerometer and gyroscope. Accuracy values can be interpreted using the following table: 
+
+{| class="wikitable"
+|Accuracy Value
+|Interpretation
+|-
+|unknown
+|Android does not see fit to provide an accuracy reading
+|-
+| 0
+| Unreliable: The values returned by this sensor cannot be trusted, calibration is needed or the environment doesn't allow readings
+|-
+| 1
+| Low: This sensor is reporting data with low accuracy, calibration with the environment is needed
+|-
+| 2
+| Medium: This sensor is reporting data with an average level of accuracy, calibration with the environment may improve the readings
+|-
+| 3
+| High: This sensor is reporting data with maximum accuracy
 |}
