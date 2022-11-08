@@ -129,7 +129,7 @@ This script takes the raw downloaded GPS data from the Beiwe portal site, impute
 ### Additional Questions - Onnela Lab Collaborators
 
 If you have additional questions that aren't addressed here, Onnela Lab collaborators can
-email Onnela Lab Research Coordinator, Kenzie Carlson at kcarlson@hsph.harvard.edu. When emailing please provide the following information: phone type and brand, operating system type and number, GPS setting on phone, Wi-Fi setting on phone, notifications setting on the phone, patient ID and study name. 
+email Onnela Lab Research Coordinator, Hassan Dawood at hdawood@hsph.harvard.edu. When emailing please provide the following information: phone type and brand, operating system type and number, GPS setting on phone, Wi-Fi setting on phone, notifications setting on the phone, patient ID and study name. 
 
 The Onnela Lab does not support the open source software but makes it available for your use. Some open source users have found support by using the Github issues feature for questions in the appropriate Github repository.
 
