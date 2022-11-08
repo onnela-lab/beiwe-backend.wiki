@@ -1,10 +1,15 @@
 ### Why aren't we receiving any data?
 
-Most disruptions in data upload are due to one of four problems:
-1. The user does not have the correct permissions enabled
-2. The user is not connecting frequently to WiFi, or their WiFi network is unstable
-3. The user is using a power saving mode on their phone
-4. The user does not have any free storage space on their phone, and Beiwe is unable to save any data on the phone.
+We are aware of several factors which can cause users to stop uploading passive data:
+1. The user does not have the correct permissions enabled.  
+i. iPhone users should have their GPS permission set to "Always", and they should have background app refresh on. 
+ii. Android users should have their GPS permission set to "Always" if available (and "While Using the App" if "Always" is not available on their phone). In addition, they should have any permission on their phone set to "Allow". 
+2. The user hasn't opened the app on their phone in over a week.  
+3. The user is not connecting frequently to WiFi, or their WiFi network is unstable.  
+4. The user is using a power saving mode on their phone.   
+5. The user is force-closing the Beiwe app after opening it.   
+6. The user does not have any free storage space on their phone, and Beiwe is unable to save any data on the phone.
+7. The user accidentally clicked the "Leave Study" button in the app.  
 
 #### Android
 
