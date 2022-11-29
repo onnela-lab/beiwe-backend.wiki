@@ -1,3 +1,7 @@
+## This page is out of date.  Due to fundamentally unclear details about the way firebase credentialing actually, especially w/r APNS, you will have to contact biblicabeiwe@gmail.com and request credential files.
+
+(Everything below this line is informative but will not result in functional push notifications.)
+
 ## What Is Firebase and Why do I need it?
 Firebase is one of the push notification platforms for iOS and Android.  Push notifications are sent from the data processing servers that you launch using the launch script in the `cluster_management` folder of the Beiwe Backend.  You need to set up a Firebase account, generate and download credentials, and then upload them by logging in as a Site Admin user (usually the `default_admin` user) and clicking Manage Firebase Credentials at the top of the site.
 
