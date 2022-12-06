@@ -8,8 +8,9 @@ We are aware of several factors which can cause users to stop uploading passive 
 3. The user is not connecting frequently to WiFi, or their WiFi network is unstable.  
 4. The user is using a power saving mode on their phone.   
 5. The user is force-closing the Beiwe app after opening it.   
-6. The user does not have any free storage space on their phone, and Beiwe is unable to save any data on the phone.
-7. The user accidentally clicked the "Leave Study" button in the app.  
+6. The user does not have any free storage space on their phone, and Beiwe is unable to save any data on the phone.  
+7. The user is using a VPN on their phone.
+8. The user accidentally clicked the "Leave Study" button in the app.  
 
 #### Android
 
