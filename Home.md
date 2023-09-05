@@ -47,14 +47,13 @@ Support data steams based on operating system.
 
 * [**API for Tableau**](https://github.com/onnela-lab/beiwe-backend/wiki/Tableau-API), which provides **Forest-output Summary Statistics and Data Quantity Statistics**
 
+
+
 # Documentation for Software Developers and SysAdmins
 ### Deployment instructions
 
 * [**Deployment instructions for a scalable Beiwe Cluster (recommended)**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment):
 Somewhat more complex than the single server AMI, but strongly recommended.
-
-* [**Deployment instructions for individual servers**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions---Single-Server-AMI):
-How to set up your own Beiwe deployment on Amazon Web Services as a single server.
 
 * [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
 Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment) with extra help materials for non-IT-users setting up Beiwe (single server or cluster of servers) for the first time. 
@@ -69,6 +68,10 @@ The Python 3.8 update requires deploying and swapping to a new Elastic Beanstalk
 Instructions on how to update a scalable Beiwe cluster from Python 2.7 to 3.6.
 
 * [**Adding Forest**](https://github.com/onnela-lab/beiwe-backend/wiki/Forest-setup) to your deployment
+
+* (DEPRECATED) [**Deployment instructions for individual servers**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions---Single-Server-AMI):
+How to set up your own Beiwe deployment on Amazon Web Services as a single server.
+
 
 ### Troubleshooting
 * [**Celery troubleshooting**](https://github.com/onnela-lab/beiwe-backend/wiki/Celery-troubleshooting) for problems with **data download/data processing, sending push notifications, or running Forest**
