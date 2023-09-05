@@ -1,5 +1,5 @@
 # This is a deprecated platform for hosting the Beiwe-Backend.
-_The AMIs are out of date and may be deleted at any time. This page is present only for legacy documentation for# existing users of the AMI._
+_The AMIs are out of date and have been deleted. This page is present only for legacy documentation for existing users of the AMI._
 
 ***
 
