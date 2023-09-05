@@ -25,8 +25,6 @@ This manual is for the installation and use of the Beiwe Android app.
 * [**Beiwe App Participant Manual for iOS**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-iOS-Beiwe-App-Participant-Manual):
 This manual is for the installation and use of the Beiwe iOS app. 
 
-* [**Release Notes and ChangeLog**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Release-Notes-and-Changelog)
-
 * [**Summary Statistics**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Summary-Statistics):
 Summary statistics examples and descriptions. 
 
