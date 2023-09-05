@@ -59,7 +59,7 @@ Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](ht
 Further directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
 
 * [**Upgrading from Python 3.6 to 3.8**](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-to-Python-3.8):
-The Python 3.8 update requires deploying and swapping to a new Elastic Beanstalk Environment technology stack, directions are here. (Relevant if your environment existed before January 2022 you need to do this.)
+The Python 3.8 update requires deploying and swapping to a new Elastic Beanstalk Environment technology stack, directions are here. (Relevant if your environment existed before January 2022.)
 
 * [**Adding Forest**](https://github.com/onnela-lab/beiwe-backend/wiki/Forest-setup) to your deployment
 
