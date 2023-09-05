@@ -53,7 +53,7 @@ Support data steams based on operating system.
 * [**Deployment instructions for a scalable Beiwe Cluster**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment)
 
 * [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
-Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment) with extra help materials for non-IT-users setting up Beiwe (single server or cluster of servers) for the first time. 
+Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment) with extra help materials for non-IT-users setting up Beiwe.
 
 * [**Tips For Local Beiwe Development**](https://github.com/onnela-lab/beiwe-backend/wiki/Tips-For-Local-Beiwe-Development):
 Further directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
@@ -62,9 +62,6 @@ Further directions for setting up to run the Beiwe Backend codebase on your comp
 The Python 3.8 update requires deploying and swapping to a new Elastic Beanstalk Environment technology stack, directions are here. (Relevant if your environment existed before January 2022.)
 
 * [**Adding Forest**](https://github.com/onnela-lab/beiwe-backend/wiki/Forest-setup) to your deployment
-
-* (DEPRECATED) [**Deployment instructions for individual servers**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-instructions---Single-Server-AMI):
-How to set up your own Beiwe deployment on Amazon Web Services as a single server.
 
 
 ### Troubleshooting
