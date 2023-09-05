@@ -50,8 +50,7 @@ Support data steams based on operating system.
 # Documentation for Software Developers and SysAdmins
 ### Deployment instructions
 
-* [**Deployment instructions for a scalable Beiwe Cluster (recommended)**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment):
-Somewhat more complex than the single server AMI, but strongly recommended.
+* [**Deployment instructions for a scalable Beiwe Cluster**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment)
 
 * [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
 Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment) with extra help materials for non-IT-users setting up Beiwe (single server or cluster of servers) for the first time. 
