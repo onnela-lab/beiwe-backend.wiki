@@ -1,6 +1,10 @@
 Instructions for upgrading a scalable Beiwe cluster deployment from Python 2.7 to 3.6
 
-Note that the work for Python 3 is still in testing.  There are currently some special git branches that must be used that are not included below.
+# This document is very old
+Python 2.7 was end-of-life'd on January 1st, 2020, and Python 3.6 on 2021-12-23. This page is around for reference only.
+
+If you need to update a very old version of the beiwe-backend you should probably run a manual database dump and restore onto a newly deployed Elastic Beanstalk Beiwe cluster.
+
 
 ## Setup
 
