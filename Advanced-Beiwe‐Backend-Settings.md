@@ -1,0 +1,6 @@
+The Beiwe-Backend contains some advanced settings that can be set by changing the values of various environment variables. There are two places to make these changes, one will apply to your data-processing servers, the other to your web-facing Elastic Beanstalk servers.
+
+## Elastic Beanstalk
+1. Log in to the [AWS Console](https://signin.aws.amazon.com/console), navigate to the Elastic Beanstalk console in the appropriate region. It will look similar to this:
+![Screenshot_20230905_084826](https://github.com/onnela-lab/beiwe-backend/assets/1715982/4d9a85a8-d2fb-49f9-a183-ebe6372af6a8)
+2.
