@@ -1,3 +1,6 @@
+# This document is out of date and will likely not be updated.
+***
+
 Current Beiwe app versions:
 ---
 App Name  |   	OS|	App Version|	Downloadable from |	Server    |    Supported OS      |
