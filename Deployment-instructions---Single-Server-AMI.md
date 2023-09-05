@@ -1,3 +1,8 @@
+# This is a deprecated platform for hosting the Beiwe-Backend.
+_The AMIs are out of date and may be deleted at any time. This page is present only for legacy documentation for# existing users of the AMI._
+
+***
+
 _**Note: if you're looking for instructions on how to update a Beiwe cluster from Python 2.7 to 3.6, read the page [Upgrading from Python 2 to 3](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-from-Python-2-to-3).**_
 
 *These instructions assume that your computer runs Linux, MacOS, the Windows Subsystem for Linux, or the Cygwin posix environment on Windows.  If you are have the expertise to run the Beiwe Backend directly on Windows and encounter an issue that may be a compatibility please report it as a bug with the proper caveat, we will try and assist you.*
