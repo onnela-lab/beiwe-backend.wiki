@@ -2,5 +2,8 @@ The Beiwe-Backend contains some advanced settings that can be set by changing th
 
 ## Elastic Beanstalk
 1. Log in to the [AWS Console](https://signin.aws.amazon.com/console), navigate to the Elastic Beanstalk console in the appropriate region. It will look similar to this:
-![Screenshot_20230905_084826](https://github.com/onnela-lab/beiwe-backend/assets/1715982/4d9a85a8-d2fb-49f9-a183-ebe6372af6a8)
-2.
+<img src="https://github.com/onnela-lab/beiwe-backend/assets/1715982/4d9a85a8-d2fb-49f9-a183-ebe6372af6a8" width="50%" height="50%">
+
+
+2. Click on the appropriate Elastic Beanstalk Environment to bring you to its main console page. On the left-hand side click on configuration. 
+<img src="https://github.com/onnela-lab/beiwe-backend/assets/1715982/47978441-f18a-4698-97b0-01b85c75b795" width="50%" height="50%">
