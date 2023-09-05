@@ -55,6 +55,8 @@ Support data steams based on operating system.
 * [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
 Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment) with extra help materials for non-IT-users setting up Beiwe.
 
+* [**Advanced Configuration Options**](https://github.com/onnela-lab/beiwe-backend/wiki/Advanced-Beiwe%E2%80%90Backend-Settings) for Beiwe web-facing servers and data processing servers.
+
 * [**Tips For Local Beiwe Development**](https://github.com/onnela-lab/beiwe-backend/wiki/Tips-For-Local-Beiwe-Development):
 Further directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
 
