@@ -32,9 +32,14 @@ os.environ['RDS_DB_NAME'] = 'this_is_your_database_server_name'
 os.environ['RDS_HOSTNAME'] = 'the_url_to_your_database'
 os.environ['RDS_PASSWORD'] = 'dont_share_ever'
 os.environ['RDS_USERNAME'] = 'nor_this_one'
-
 ```
 
 This is a Python file that injects environment variables into the environment, it is run very early during the beiwe-backend loading process. To add a value simply copy that `os.environ['key_name'] = 'key_value'` syntax.
 
 You can either edit this file on your computer and deploy a new data processing server, or you can ssh onto your existing data processing server and edit the same file located at `/home/ubuntu/beiwe-backend/config/remote_db_env.py`. If you do this you will need to run the `processing-restart` command to restart the beiwe-backend code running on that server.
+
+***
+
+## Advanced Setting Documentation
+
+The advanced settings are documented in the settigns.py file in the config folder of the beiwe-backend repository, [this is a direct link to the most up-to-date version of that file](https://github.com/onnela-lab/beiwe-backend/blob/main/config/settings.py). This file is likely more up-to-date than this page, but is intended for developers. If you believe that there is a lack of clarity or this page needs to be updated please [create an issue referencing this page](https://github.com/onnela-lab/beiwe-backend/issues).
