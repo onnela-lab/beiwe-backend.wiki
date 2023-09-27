@@ -246,7 +246,7 @@ Beiwe records metadata on all text messages sent from and received by the phone.
 |}
 
 === Proximity (Apple iOS Only) ===
-Beiwe can report proximity information from iOS devices. Proximity indicates when the device's proximity sensor is "near" (usually _very_ near, centimeters) the user. This sensor should be present on all iOS devices capable of running the Beiwe app, but its implementation and exact location may differ between models and generations. Historically the sensor is next-to/integrated-with the selfie camera. Access to this data stream is architecturally limited to times when the Beiwe app is in the foreground.
+Beiwe can report proximity information from iOS devices. Proximity indicates when the device's proximity sensor is "near" (usually very near, centimeters) the user. This is the sensor that turns off the phone screen when you put the phone up to your ear during a call. You will not see this consistently and you won't see it at all if the person never put the phone to their ear during a phone call (ex. they may be using a headset or speakerphone). This sensor should be present on all iOS devices capable of running the Beiwe app, but its implementation and exact location may differ between models and generations. Historically the sensor is next-to/integrated-with the selfie camera. Access to this data stream is architecturally limited to times when the Beiwe app is in the foreground.
 {| class="wikitable"
 |timestamp
 |UTC time
@@ -338,7 +338,8 @@ Bewie collects this calculated information to determine information about the mo
 |}
 
 === Reachability (Apple iOS Only) ===
-Beiwe reports whether and how the phone is connected to the internet, either via Wi-Fi or a cellular data connection or if the Internet is not reachable.
+Beiwe reports whether and how the phone is connected to the internet, either via Wi-Fi or a cellular data connection or if the Internet is not reachable. Events are reported when the phone changes it's connection. For example, switching to WiFi, switching to cellular, or switching to airplane mode. If a user remains in one of those states for a day (for example, they are on cellular the whole day without ever switching to WiFi or airplane mode) you will not see Reachability data that day. It is common to see gaps in Reachability data.
+
 {| class="wikitable"
 |timestamp
 |UTC time
