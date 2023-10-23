@@ -10,69 +10,94 @@
 |
 |-
 |
-|Time  spent at home
-|Time  spent at home over the course of a day.
-|Home  is the most frequently visited significant location for a person between the  hours of 8pm and 8am each day over the course of follow up. Measured in  minutes.
+|Observed duration
+|The total time when the GPS is on.
+|This variable quantifies the missingness and the uncertainty in all other estimates.
 |-
 |
-|Distance  travelled
-|Total  distance travelled over the course of a day.
-|Measures  in meters.
+|Observed duration in day
+|The total time when the GPS is on from 8AM to 8PM.
+|This variable quantifies the missingness in daytime and the majority of uncertainty in all other estimates.
 |-
 |
-|Radius  of gyration
-|Average  radius that a person travels from their center over the course of a day.
-|After  converting GPS to xy coordinates, a person's centroid is determined by  averaging the xy coordinates for each place visited over the course of a day,  with weights proportional to the amount of time spent in the location. Next,  the radius of gyration is calculated using a weighted average of the distance  between each place and the centroid, where weights are measured in the same  way. Measured in meters.
+|Observed duration at night
+|The total time when the GPS is on from 8PM to 8AM.
+|This variable quantifies the missingness at night and the minority of uncertainty in all other estimates since the user is most likely at home.
 |-
 |
-|Maximum  diameter
-|Largest  distance between any two places that a person visited in a day.
-|Measured  in meters.
+|Home time
+|Time spent at home over the course of a day (in hours).
+|“Home” is the most frequently visited significant location for a person between the hours of 8pm and 8am each day over the course of follow up.
 |-
 |
-|Maximum  distance from home
-|Largest  distance between any places that a person visited in a day and their home.
-|Measured  in meters.
+|Distance traveled
+|Total distance travelled over the course of a day (in km).
+|The sum of lengths of all flights. A flight is defined to be a longest straight-line trip of a particle from one location to another without a directional change or pause.
 |-
 |
-|Number  of significant locations
-|Number  of significant visited at any point over the course of a day.
-|Significant  locations are determined using K-means clustering on locations that a patient  visits over the course of follow up. Set K=K+1 and repeat clustering until  two significant locations are within 100 meters of one another. Then use the  results from the previous step (K-1) as the total number of significant  locations.
+|Radius of gyration
+|Average radius that a person travels from their center over the course of a day (in km).
+|Centroid = the average of each ‘place visited’ (see definition ‘significant location’) over the course of a day, with weights proportional to the amount of time spent in the location. The radius of gyration is calculated using a time-weighted average of the distance between each place and the centroid, where weights are measured in the same way.
 |-
 |
-|Average  flight length
-|Average  of the length of all flights (straight line movement) that took place over  the course of a day.
-|GPS  is converted into a sequence of flights (straight line movement) and pauses  (time spent stationary).  The average  length of flights (in meters) of the day is reported.
+|Maximum diameter
+|Largest distance between any two places that a person visited in a day (in km).
+|
 |-
 |
-|Standard  deviation of flight length
-|Standard  deviation of the length of all flights (straight line movement) that took  place over the course of a day.
-|GPS  is converted into a sequence of flights (straight line movement) and pauses  (time spent stationary). The standard deviation of flights (in meters) of the  day is reported.
+|Maximum distance from home
+|Largest distance between any places that a person visited in a day and their home (in km).
+|
 |-
 |
-|Average  flight duration
-|Average  of the duration of all flights (straight line movement) that took place over  the course of a day.
-|GPS  is converted into a sequence of flights (straight line movement) and pauses  (time spent stationary). The average duration of flights (in seconds) over  the course of a day is reported.
+|Number of significant locations
+|Number of significant visited at any point over the course of a day.
+|Significant locations are distinct pauses which are at least 15 minutes long and 50 meters apart. They are determined using K-means clustering on locations that a patient visits over the course of follow up. Set K=K+1 and repeat clustering until two significant locations are within 100 meters of one another. Then use the results from the previous step (K-1) as the total number of significant locations.
 |-
 |
-|Standard  deviation of flight duration
-|Standard  deviation of the duration of all flights (straight line movement) that took  place over the course of a day.
-|GPS  is converted into a sequence of flights (straight line movement) and pauses  (time spent stationary). The standard deviation of duration of flights (in  seconds) over the course of a day is reported.
+|Total flight time
+|Total time spent in flight over the course of a day (in hours).
+|A flight is defined to be a longest straight-line trip of a particle from one location to another without a directional change or pause.
 |-
 |
-|Fraction  of the day spent stationary
-|Fraction  of the day spent not moving.
-|GPS  is converted into a sequence of flights (straight line movement) and pauses  (time spent stationary). The fraction of the day in a pause is reported.
+|Average flight length
+|Average of the length of all flights (straight line movement) that took place over the course of a day (in km).
+|GPS is converted into a sequence of flights (straight line movement) and pauses (time spent stationary). A flight is defined to be a longest straight-line trip of a particle from one location to another without a directional change or pause. Note that a long flight could be composed of several short flights with different directions, but when calculating the average, it is the mean of those short flights.
+|-
+|
+|Standard deviation of flight length
+|Standard deviation of the length of all flights (straight line movement) that took place over the course of a day (in km).
+|GPS is converted into a sequence of flights (straight line movement) and pauses (time spent stationary). The standard deviation of flights of the day is reported.
+|-
+|
+|Average flight duration
+|Average of the duration of all flights (straight line movement) that took place over the course of a day (in hours).
+|GPS is converted into a sequence of flights (straight line movement) and pauses (time spent stationary). The average of the duration of flights of the day is reported.
+|-
+|
+|Standard deviation of flight duration
+|Standard deviation of the duration of all flights (straight line movement) that took place over the course of a day (in hours).
+|GPS is converted into a sequence of flights (straight line movement) and pauses (time spent stationary). The standard deviation of the duration of flights of the day is reported.
+|-
+|
+|Total pause time
+|Total time spent in pause over the course of a day (in hours).
+|A pause is defined to be a longest time spent stationary without a directional change or flight.
+|-
+|
+|Average pause duration
+|Average of the duration of all pauses that took place over the course of a day (in hour).
+|We consider that a participant has a pause if the distance that he has moved during a 30-s period is less than r m. By default, r=10..
+|-
+|
+|Standard deviation of pause duration
+|Standard deviation of the duration of all pauses that took place over the course of a day (in hour).
+|GPS is converted into a sequence of flights (straight line movement) and pauses (time spent stationary). The standard deviation of duration of pauses over the course of a day is reported.
 |-
 |
 |Significant  location entropy
 |Entropy  measure based on the proportion of time spent at significant locations over  the course of a day.
 |Letting  p_i be the proportion of the day spent at significant location I, significant  location entropy is calculated as -\sum_{i} p_i\log(p_i), where the sum  occurs over all non-zero p_i for that day.
-|-
-|
-|Minutes  of GPS data missing
-|Number  of minutes of GPS data missing over the course of a day.
-|Measured  in minutes.
 |-
 |
 |Physical  circadian rhythm
