@@ -33,7 +33,7 @@ You *need* to run your Beiwe deployment with a domain name; you can either buy o
 4. Save the "DSN" and "DSN (Public)" values- you'll need them in a later step.
 
 ### Configure your application
-1. `git clone` the `beiwe-backend` repository to your local computer.  `git checkout` the `master` branch, and navigate to the `cluster-management/general_configuration` directory.
+1. `git clone` the `beiwe-backend` repository to your local computer.  `git checkout` the `main` branch, and navigate to the `cluster-management/general_configuration` directory.
 2. Make sure you are using Python 3.6 inside the `beiwe-backend` directory.  If you have a different version of Python installed on your computer you can try out [pyenv](https://github.com/pyenv/pyenv) to build python 3.6.  *Note that depending on your operating system you may need to try the `python3` executable, and possibly use `pip3` command for installing software dependencies.  Note also that system versions of python are subject to change between os releases.  Beiwe should be compatible with all python versions more recent than 3.6.*
 3. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the appropriate values:
     * `AWS_ACCESS_KEY_ID` is the "Access key ID" from the IAM user you created in the step above.
