@@ -34,7 +34,10 @@ You *need* to run your Beiwe deployment with a domain name; you can either buy o
 
 ### Configure your application
 1. `git clone` the `beiwe-backend` repository to your local computer.  `git checkout` the `main` branch, and navigate to the `cluster-management/general_configuration` directory.
-2. Make sure you are using Python 3.6 inside the `beiwe-backend` directory.  If you have a different version of Python installed on your computer you can try out [pyenv](https://github.com/pyenv/pyenv) to build python 3.6.  *Note that depending on your operating system you may need to try the `python3` executable, and possibly use `pip3` command for installing software dependencies.  Note also that system versions of python are subject to change between os releases.  Beiwe should be compatible with all python versions more recent than 3.6.*
+2. Make sure you are using Python 3.8 inside the `beiwe-backend` directory.  
+    * _Note: Python 3.8 goes out of support in October 2024 (2024-10), we will be upgrading before that and providing guides like we did for previous platform version upgrades. (and please file a bug report if this documentation is out of date!)_
+    * Most OSes have fully retired Python 2, but if you are stuck on an old platform you may need to try `python3` for your python executable and possibly the `pip3` command to instal software dependencies.
+    * It is _*very strongly recommended that you use a modern platform and a python virtual environment to install packages.*_ This guide is not the place to go into detail, python virtual environments can be easily searched for online.
 3. Copy the file `aws_credentials.example.json` to create a new file called `aws_credentials.json`.  Open the new file `aws_credentials.json` and fill in the appropriate values:
     * `AWS_ACCESS_KEY_ID` is the "Access key ID" from the IAM user you created in the step above.
     * `AWS_SECRET_ACCESS_KEY` is the "Secret access key" from the IAM user you created in the step above.
@@ -44,13 +47,11 @@ You *need* to run your Beiwe deployment with a domain name; you can either buy o
     * `VPC_ID`: when you select an AWS region, AWS automatically creates one Virtual Private Cloud (VPC) for you.  To find its ID, go to "Services" > "Networking & Content Delivery" > "VPC".  Under "Resources", you should see a link for "1 VPC" (or a higher number, if you have manually created additional VPCs); click on that link, and then get your VPC ID from the table; it should be formatted like `vpc-6789abcd`.
     * `AWS_REGION` is Amazon's lowercase, hyphenated name for the region you're using.  For example, if your region is "US East (Ohio)", this value should be `us-east-2`; if your region is "Asia Pacific (Sydney)", this value should be `ap-southeast-2`.  You can look up the lowercase, hyphenated names here: http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region
     * `SYSTEM_ADMINISTRATOR_EMAIL` is the email address that *AWS* (not Sentry) will administrative alerts, performance alarm notifications, deployment operation events, etc.  This can be whatever you choose, but it should be an email address that the system administrator checks regularly.
-5. Make sure you have `pip`, the Python package manager (https://pip.pypa.io/en/stable/), installed on your local computer.  (depending on your operating system version, you may need to use `pip3`)  Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run the command below. *Update: the --user flag is strongly recommended when using the os-provided python instance. Installing packages directly into your operating system by using the sudo command has the potential to cause inexplicable problems in the future.*
+5. Make sure you have `pip`, the CLI Python package manager (https://pip.pypa.io/en/stable/), available on your computer. Then, in your local copy of the `beiwe-backend` repo, `cd` into the `cluster_management/` directory and run the command below.
+    * If you are using an os-provided Python 3 instance and are not using a Virtual Environment for package installation you should add the --user flag to this command. Installing packages directly into your operating system requires the use of `sudo`, may simply not work, will cause `pip` to complain, and has the capability of _breaking other software on your computer that has expectations about system software packages_.* To reiterate, we recommended that you use a modern platform and a python virtual environment to install packages.
+    
     ```
-    $ pip install --user -r launch_requirements.txt
-    ```
-    If you have difficulty pointing to a particular instance of pip/python you can try the following. First, find the raw path to the desired python executable. The following command manually invokes the pip package in that Python instance's package environment. (Remember to add `--user` if this is a system-provided python instance.)
-    ```
-    $ /the/whole/path/to/python -m pip install -r launch_requirements.txt
+    $ pip install -r launch_requirements.txt
     ```
 
 6. Still in the `cluster_management/` directory, run:
