@@ -2,6 +2,23 @@
 
 This Wiki page will be updated whenever a deploy operation may require special attention from a system administrator.  New directions will be placed at the top, all entries will be given a date.  If you are coming to this page and your deployment is seriously out of date you will have to work out all the steps that apply to you.  If there is an issue with the directions please post an (issue)[https://github.com/onnela-lab/beiwe-backend/issues?q=is%3Aissue+is%3Aopen].  All actions and directions written here have been debugged on my (Eli's) own deployments, which are always up-to-date.
 
+### March ~19 2024
+
+It is infrastructure upgrade week! I have been updating all sorts of packages and updating the launch script.  This work has so far been successful and will be on its way to the `main` branch soon.
+
+The data processing servers have been on Ubuntu 18.04, which is now out of support. Unfortunately that LTS timeline did not perfectly overlap with the Ubuntu 24.04 release so it has gotten a little messy.  We are waiting on that release, but there were other related platform updates from the several years of built up changes that are included in the short term release 23.10 and that work has been completed.
+- tracking issue is here https://github.com/onnela-lab/beiwe-backend/issues/331
+- for 24.04 here https://github.com/onnela-lab/beiwe-backend/issues/369
+
+Celery needed a polish, it also has another release mid April that I will probably just roll right in because there shouldn't be any breaking changes.
+- https://github.com/onnela-lab/beiwe-backend/issues/353
+
+Update to data processing architecture push notifications - this has not started, not thrilled about it though.
+- https://github.com/onnela-lab/beiwe-backend/issues/340
+
+
+### Welp, forgot about this page during the 2022 infrastructure upgrade week.
+
 ### Thursday 13 Feb 2020
 
 Minor updates and clarifications to the Mon 06 Jan 2020 post, removed warning that the page is not up to date.
