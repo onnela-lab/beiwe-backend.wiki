@@ -126,26 +126,6 @@ Note: a Load Balancer's IP address is not stable. You need to use its URL, which
 
 
 ### Configuring SSL
-*Because Beiwe often deals with sensitive data covered under HIPAA, it's important to add an SSL certificate so that web traffic is encrypted with HTTPS.*
+*Because Beiwe often deals with sensitive data potentially covered under HIPAA regulations it is important to add an SSL certificate so that web traffic is encrypted with HTTPS. This is so important that Beiwe will not run without one except inside development environments.*
 
-1. You can use your own SSL certificate, or one provided by your organization, or a free SSL certificate from Amazon Certificate Manager (ACM).  If using ACM, use the web interface to request an SSL certificate for your deployment ([see documentation here](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request.html)).  Amazon Certificate Manager [will check that you control the domain by sending verification emails](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate.html) to the email addresses in the domain's WHOIS listing, so make sure you can receive emails from at least one of those addresses.
-
-2. Once you have an SSL certificate attached to your domain, force all HTTP traffic to be redirected to HTTPS.  In the `beiwe-backend` repo, uncomment the last several lines of `.ebextensions/01.config` (it may already be uncommented in the repo as an SSL certificate is required for Beiwe to work):
-    ```
-    # uncomment this section to force SSL connections 
-    files:
-    "/etc/httpd/conf.d/ssl_rewrite.conf":
-        mode: "000644"
-        owner: root
-        group: root
-        content: |
-            RewriteEngine On
-            <If "-n '%{HTTP:X-Forwarded-Proto}' && %{HTTP:X-Forwarded-Proto} != 'https'">
-            RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R,L]
-            </If>
-    ```
-
-3. To push the changes you've made in `.ebextensions/01.config`, run:
-    ```
-    $ eb deploy
-    ```
+You can use your own SSL certificate, or one provided by your organization, or a free SSL certificate from Amazon Certificate Manager (ACM).  If using ACM, use the web interface to request an SSL certificate for your deployment ([see documentation here](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request.html)).  Amazon Certificate Manager [will check that you control the domain by sending verification emails](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate.html) to the email addresses in the domain's WHOIS listing, so make sure you can receive emails from at least one of those addresses.
