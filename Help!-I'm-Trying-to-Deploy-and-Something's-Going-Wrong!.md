@@ -16,6 +16,9 @@ Celery needed a polish, it also has another release mid April that I will probab
 Update to data processing architecture push notifications - this has not started, not thrilled about it though.
 - https://github.com/onnela-lab/beiwe-backend/issues/340
 
+Upgrading to Python 3.11. This is the most complex item, and is described fully in the issue.
+- tracking issue https://github.com/onnela-lab/beiwe-backend/issues/370
+
 
 ### Welp, forgot about this page during the 2022 infrastructure upgrade week.
 
