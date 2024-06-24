@@ -9,7 +9,7 @@ expect similar behavior with other sensor types. Your experience will vary.
  
 Due to the sheer extent and variation of Android devices - hardware sensors, device manufacturer customization, battery life and power-saving details - our best advice is that you need to go out and test a few Android devices before deciding on values for your study. That said, you should be able to get sufficient quality data from any modern device.
 
-Here is an example our Android developer says about his experience when running tests on a Pixel 6 with Android 13:
+Here is an example from our Android developer his experience when running tests on a Pixel 6 with Android 13:
 
 _Only a handful of "real frequencies" exist: 1-2ms, 2-3ms, 4-5ms, 8-9ms, 18-19ms, 36-37ms, ~72ms, ~144ms, and ~288ms. The faster time brackets tend to be more reliable, but the mapping of any specific input value to expected output behavior is quite annoying. 9ms results in the 4-5ms frequency, 10ms results in the 8-9ms frequency, and any value above 18ms would mostly run at 18-19ms with occasional jumps to a slower bracket. Sometimes that jump was random, sometimes it coincided with device usage. 288ms seemed to be a power saving mode._
 
