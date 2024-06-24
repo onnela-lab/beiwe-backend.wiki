@@ -2,6 +2,13 @@
 
 This Wiki page will be updated whenever a deploy operation may require special attention from a system administrator.  New directions will be placed at the top, all entries will be given a date.  If you are coming to this page and your deployment is seriously out of date you will have to work out all the steps that apply to you.  If there is an issue with the directions please post an (issue)[https://github.com/onnela-lab/beiwe-backend/issues?q=is%3Aissue+is%3Aopen].  All actions and directions written here have been debugged on my (Eli's) own deployments, which are always up-to-date.
 
+### June 6 2024
+
+All migration work was completed roughly around early may.
+If you have any existing servers deployed using Ubuntu 23.10 you should use the launch script to terminate servers and launch a new manager. Make sure to pull the repo on the `main` branch and update your Elastic Beanstalk deployment beforehand using the `eb deploy` command. (the new manager and worker servers will deploy with the most recent version of the repository.)
+
+Next infrastructure work will be a python 3.11 platform update, which we will do "before October" unless something dire occurs to block it.
+
 ### March ~19 2024
 
 It is infrastructure upgrade week! I have been updating all sorts of packages and updating the launch script.  This work has so far been successful and will be on its way to the `main` branch soon.
