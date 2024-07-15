@@ -129,3 +129,17 @@ Note: a Load Balancer's IP address is not stable. You need to use its URL, which
 *Because Beiwe often deals with sensitive data potentially covered under HIPAA regulations it is important to add an SSL certificate so that web traffic is encrypted with HTTPS. This is so important that Beiwe will not run without one except inside development environments.*
 
 You can use your own SSL certificate, or one provided by your organization, or a free SSL certificate from Amazon Certificate Manager (ACM).  If using ACM, use the web interface to request an SSL certificate for your deployment ([see documentation here](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request.html)).  Amazon Certificate Manager [will check that you control the domain by sending verification emails](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate.html) to the email addresses in the domain's WHOIS listing, so make sure you can receive emails from at least one of those addresses.
+
+Once you have configured your SSL Certificate you navigate to the EC2 service on the AWS online management console. On the left, find the Elastic Load Balancer section, and select your load balancer. 
+
+It looks like this, except your 443 port forwarding will be missing or disabled:
+
+![aws 1](https://github.com/user-attachments/assets/ee730774-e79a-4805-bc14-5fdfa1dee7e5)
+
+Add a forwarding rule to your load balancer like this one:
+
+![aws 2](https://github.com/user-attachments/assets/b4618211-a6ab-41d5-aa8e-9c5e08151a50)
+
+Provided your server configuration `DOMAIN_NAME` matches the address entered in the browser to navigate to the website it _should just work_ and you will be presented with the login screen.
+
+If it is your first time logging in you will need to enter the default admin username `default_admin` and the default password `abcABC123!@#`.  You should then, of course, immediately change your password.
