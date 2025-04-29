@@ -50,7 +50,7 @@ If you are using a custom cert or an existing uploaded cert select that option i
 
 If you are configuring last-leg encryption you will have to configure that anew for the Python 3.8 environment, and forward to port 443.  (Old methods of configuring last-leg encryption are not compatible with the new server stack.)
 
-If you are customizing the Cipher suite (also called the Security Policy) please read step 8.
+If you are customizing the Cipher suite (also called the Security Policy) please read step 7.
 
 ### DNS
 
@@ -58,8 +58,11 @@ If your DNS entries for both EB Environments are contained within Route53 on the
 
 If your DNS configuration is external you will need to manually change the target of the DNS record.  You can find details for this here: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-beanstalk-environment.html
 
-Reminder: AWS has a magic DNS hack that they call an "alias". It handles certain configuration complexities, like pointing an A-record DNS entry to a load balancer; non-AWS DNS providers probably will not have this capability.
+Updating DNS can be a little terrifying. Be aware that many institutions have their own requirements or management process for DNS configurations, so you may want to reach out to institutional support if you have it for compliance reasons, or just to get assistance with the jargon.  Onnela Lab cannot provide direct support on external custom DNS configurations.
 
+Hint: If you are using Rout53, AWS has a magic DNS hack that they call an "alias". It handles certain configuration complexities, like pointing an A-record DNS entry at a load balancer, and providing your load balancers directly in an easy-and-correct dropdown menu so you don't need to hunt for typos. Non-AWS DNS providers may or may not have an equivalent mechanism for this type of "abstracted" configuration.
+
+Hint 2: There is also a
 
 ### 6. Deploy to the new Python 3.12 Environment.
 
