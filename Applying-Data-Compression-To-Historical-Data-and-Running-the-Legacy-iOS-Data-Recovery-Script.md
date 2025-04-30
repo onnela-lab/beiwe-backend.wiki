@@ -1,5 +1,6 @@
 # Applying Data Compression To Historical Data
 
+**FYI: I have not yet pushed all updates from staged-updates to the main branch. I had to go in and double check details as I wrote this up, I think we are ready with the merge, its just the end of a long day and I don't want to suddenly realize I was wrong.  Release imanent, just not today.**
 
 ## Executive Summary
 
