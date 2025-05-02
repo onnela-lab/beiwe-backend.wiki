@@ -1,6 +1,8 @@
 # Applying Data Compression To Historical Data
 
-**FYI: I have not yet pushed all updates from staged-updates to the main branch. I had to go in and double check details as I wrote this up, I think we are ready with the merge, its just the end of a long day and I don't want to suddenly realize I was wrong.  Release imanent, just not today.**
+~~**FYI: I have not yet pushed all updates from staged-updates to the main branch. I had to go in and double check details as I wrote this up, I think we are ready with the merge, its just the end of a long day and I don't want to suddenly realize I was wrong.  Release imanent, just not today.**~~
+
+This is currently blocked by an issue where unintentional KMS charges would cause a cost spike.  If this is resolvable, the best/only time to fix this will be during the compression script as it rewrites every file on S3.
 
 ## Executive Summary
 
