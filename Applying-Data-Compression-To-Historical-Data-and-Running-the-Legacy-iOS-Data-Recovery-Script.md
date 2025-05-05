@@ -2,7 +2,7 @@
 
 ~~**FYI: I have not yet pushed all updates from staged-updates to the main branch. I had to go in and double check details as I wrote this up, I think we are ready with the merge, its just the end of a long day and I don't want to suddenly realize I was wrong.  Release imanent, just not today.**~~
 
-This is currently blocked by an issue where unintentional KMS charges would cause a cost spike.  If this is resolvable, the best/only time to fix this will be during the compression script as it rewrites every file on S3.
+## This is currently blocked by an issue where unintentional KMS charges would cause a cost spike.  If this is resolvable, the best/only time to fix this will be during the compression script as it rewrites every file on S3.
 
 ## Executive Summary
 
@@ -33,7 +33,26 @@ Building the aforementioned database table of files is somewhat storage-intense 
   - Best practice is to do these as two separate operations, each of which should cause RDS to create automatic backup-restore points.
   - AWS' RDS has an "Automatic Minor Version Upgrade" option -- it appears to silently-just-not-work-at-all with Postgres.
   - Beiwe-backend does not make use of complex Postgres-specific features and should be compatible will all versions of Postgres.
-- Watch the GitHub issues page for Announcement posts, I hope to have a feature dynamically enabling Amazon Glacier on ~up-to-half of bulk Beiwe data later this year, it will depend on the database table being populated here.
+
+Review and analyze your S3 encryption options:
+- The Beiwe deployment script enables an AWS S3 feature called KMS (Key Management Service) that enables an extra, invisible layer of encryption, but results in some cost overhead that are noticeable here.
+  - KMS is a layer that protects the raw encryption keys used by AWS, but is also fully automated.
+  - This is enabled in an abundance of caution for common health data security compliance purposes.
+  - Beiwe already encrypts all participant data before it ever touches S3.
+- Normally this feature is invisible in your costs because accessing the KMS Key it is only used in read and write operations.
+- Under normal use of the Beiwe Platform this only happens at upload and download time.  Well, the compressing process downloads and uploads _all data._
+- On one of our platform instances with ~21TB of data (_compressed to ~4.8TB of data!_) the KMS usage during recompression was ~$700 over the normal month's operating costs.
+  - (This cost will be swiftly recouped by the the reduced storage options.)
+- If you want to disable the AWS KMS encryption on the bucket you can do so on the AWS online console by:
+  - Go to S3 > click on your Beiwe bucket, it will start with the word Beiwe > the Properties tab > Default encryption, then click the edit button.
+  - Set encryption mode to "Server-side encryption with Amazon S3 managed keys (SSE-S3)"
+    - _(Yes, that really is the text of option to disable this S3-side encryption._)
+  - Set "Bucket Key" to Disable.
+    - _(If you change the first option it will set this one to "Enable" even if it was previously disabled, so double check.)_
+
+
+As always, please Watch the GitHub issues page for Announcement posts. I hope to have a feature dynamically enabling Amazon Glacier on ~up-to-half of bulk Beiwe data later this year.
+
 
 ## Step 0
 
@@ -53,7 +72,7 @@ You've got to be updated to the Python 3.12 version of the AWS Elastic Beanstalk
   - This issue has been resolved for over a year.
   - You only need to run this script if you want to recover data from iOS app versions _before_ the 2.5.X release, which was released in Early 2024.
 
-### This script will take quite a while to run, possibly several days.
+### This script will take quite a while to run, possibly days or weeks.
 
 - Make sure you have deployed a new Data Processing Manager server with the same version of the code as you have on your EB servers.
 - In the setup process process for updating to python 3.12 you may not have shut down your python 3.8 manager/worker servers, so double check that to ensure you are using an appropriate server and don't have old servers still up.
