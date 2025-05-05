@@ -1,8 +1,8 @@
 # Applying Data Compression To Historical Data
 
-~~**FYI: I have not yet pushed all updates from staged-updates to the main branch. I had to go in and double check details as I wrote this up, I think we are ready with the merge, its just the end of a long day and I don't want to suddenly realize I was wrong.  Release imanent, just not today.**~~
+~~FYI: I have not yet pushed all updates from staged-updates to the main branch. I had to go in and double check details as I wrote this up, I think we are ready with the merge, its just the end of a long day and I don't want to suddenly realize I was wrong.  Release imanent, just not today.~~
 
-## This is currently blocked by an issue where unintentional KMS charges would cause a cost spike.  If this is resolvable, the best/only time to fix this will be during the compression script as it rewrites every file on S3.
+**There was an issue (guidance below, see details about KMS) that has delayed release to Main, but we are back on for an immanent release.**
 
 ## Executive Summary
 
@@ -36,9 +36,11 @@ Building the aforementioned database table of files is somewhat storage-intense 
 
 Review and analyze your S3 encryption options:
 - The Beiwe deployment script enables an AWS S3 feature called KMS (Key Management Service) that enables an extra, invisible layer of encryption, but results in some cost overhead that are noticeable here.
-  - KMS is a layer that protects the raw encryption keys used by AWS, but is also fully automated.
-  - This is enabled in an abundance of caution for common health data security compliance purposes.
-  - Beiwe already encrypts all participant data before it ever touches S3.
+  - In this developer's professional opinion: KMS is a layer that protects only the raw encryption keys used inside AWS, by AWS.
+    - KMS a fully-automated data security service. If a Beiwe server is compromised KMS does not do anything to protect against data exfiltration. It is therefore of questionable utility.
+  - KMS is enabled in an abundance of caution for common health data security compliance purposes.
+  - This may or may not be relevant to your use case, but as a platform we have a duty to push aggressive defaults.
+  - **To be very very clear:** Beiwe already encrypts all participant data before it ever touches S3. It is only decrypted when in active use by the system, or when being transitioned from one mode of encryption to another.
 - Normally this feature is invisible in your costs because accessing the KMS Key it is only used in read and write operations.
 - Under normal use of the Beiwe Platform this only happens at upload and download time.  Well, the compressing process downloads and uploads _all data._
 - On one of our platform instances with ~21TB of data (_compressed to ~4.8TB of data!_) the KMS usage during recompression was ~$700 over the normal month's operating costs.
