@@ -35,14 +35,15 @@ Building the aforementioned database table of files is somewhat storage-intense 
   - Beiwe-backend does not make use of complex Postgres-specific features and should be compatible will all versions of Postgres.
 
 Review and analyze your S3 encryption options:
-- The Beiwe deployment script enables an AWS S3 feature called KMS (Key Management Service) that enables an extra, invisible layer of encryption, but results in some cost overhead that are noticeable here.
+- The Beiwe deployment script enables an AWS S3 feature called KMS (Key Management Service) that enables an extra layer of encryption, but results in some cost overhead that become noticeable here.
   - In this developer's professional opinion: KMS is a layer that protects only the raw encryption keys used inside AWS, by AWS.
     - KMS a fully-automated data security service. If a Beiwe server is compromised KMS does not do anything to protect against data exfiltration. It is therefore of questionable utility.
-  - KMS is enabled in an abundance of caution for common health data security compliance purposes.
+  - KMS is enabled in an abundance of caution for common Health Data security compliance purposes.
   - This may or may not be relevant to your use case, but as a platform we have a duty to push aggressive defaults.
-  - **To be very very clear:** Beiwe already encrypts all participant data before it ever touches S3. It is only decrypted when in active use by the system, or when being transitioned from one mode of encryption to another.
+  - **To be very very clear:** Beiwe already encrypts all participant data before it ever touches S3.
 - Normally this feature is invisible in your costs because accessing the KMS Key it is only used in read and write operations.
 - Under normal use of the Beiwe Platform this only happens at upload and download time.  Well, the compressing process downloads and uploads _all data._
+  - Disabling KMS will only apply on existing data if it is replaced. Reads (downloads) don't replace it. Compressing all historical will replace it.
 - On one of our platform instances with ~21TB of data (_compressed to ~4.8TB of data!_) the KMS usage during recompression was ~$700 over the normal month's operating costs.
   - (This cost will be swiftly recouped by the the reduced storage options.)
 - If you want to disable the AWS KMS encryption on the bucket you can do so on the AWS online console by:
