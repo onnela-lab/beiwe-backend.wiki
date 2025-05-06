@@ -2,7 +2,7 @@
 
 ~~FYI: I have not yet pushed all updates from staged-updates to the main branch. I had to go in and double check details as I wrote this up, I think we are ready with the merge, its just the end of a long day and I don't want to suddenly realize I was wrong.  Release imanent, just not today.~~
 
-**There was an issue (guidance below, see details about KMS) that has delayed release to Main, but we are back on for an immanent release.**
+~~There was an issue (guidance below, see details about KMS) that has delayed release to Main, but we are back on for an immanent release.~~
 
 ## Executive Summary
 
@@ -14,50 +14,50 @@
 ## So what is this guide about then?
 
 This feature comes with some unavoidable sysadmin tasks.
-- In the past Beiwe has not collected the datapoints needed to report on details like stats about your raw data, we are introducing that here.
-- Adding these details occurs at-compressing-time, so the best way to fill it is to compress your backlog historical data.
+- In the past Beiwe has not collected the data needed to report on details like stats about your raw data, we are introducing that here.
+- These details are generated at-compressing-time, the best way to fill it is to compress your backlog historical data.
 - We also need to deal with the conclusion to the iOS data corruption saga
   - fortunately we are now at least 1.3 years out from the source bug in the iOS app, and we have a data recovery script.
+- This is an opportunity to look into an optional cost optimization that should be determined on a per-deployment basis.
 
-## Before Starting
+## So, Before Starting
 
-Building the aforementioned database table of files is somewhat storage-intense - there's no way around this, you will have _a lot_ of files. Potentially many millions.
+Building that big database table of files is somewhat storage-intense - there's no way around this, you will have _a lot_ of files.
 
 - Very roughly - I recommend doubling your current database storage it is already half used.
-  - There is content of the database that can be cleared out if you very much need it, if you desire this help please post an issue.
 - Check the storage usage on your RDS server.
   - There are ample resources out there on how to view this data that are more elegant and up-to-date than I can keep up with here.
   - AWS' own documentation on how to upgrade storage for your RDS server [can be found here](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.ModifyingExisting.html).
-- Note that during this process the database will probably go down for a bit, causing downtime on the site.
 - You should also update the database software while you are in there.
   - Best practice is to do these as two separate operations, each of which should cause RDS to create automatic backup-restore points.
   - AWS' RDS has an "Automatic Minor Version Upgrade" option -- it appears to silently-just-not-work-at-all with Postgres.
   - Beiwe-backend does not make use of complex Postgres-specific features and should be compatible will all versions of Postgres.
+- Note that during these processes the database will probably go down for a bit, causing downtime on the site, temporarily blocking upload of data.
 
-Review and analyze your S3 encryption options:
-- The Beiwe deployment script enables an AWS S3 feature called KMS (Key Management Service) that enables an extra layer of encryption, but results in some cost overhead that become noticeable here.
+Review and analyze your S3 encryption settings
+- The Beiwe deployment script enables an AWS S3 feature called KMS (Key Management Service) that enables an extra layer of encryption, but results in some cost overhead.
   - In this developer's professional opinion: KMS is a layer that protects only the raw encryption keys used inside AWS, by AWS.
-    - KMS a fully-automated data security service. If a Beiwe server is compromised KMS does not do anything to protect against data exfiltration. It is therefore of questionable utility.
-  - KMS is enabled in an abundance of caution for common Health Data security compliance purposes.
-  - This may or may not be relevant to your use case, but as a platform we have a duty to push aggressive defaults.
+    - KMS is 100% automated. If a Beiwe server is compromised KMS does not do anything to protect against data exfiltration. It is therefore of questionable utility.
+  - KMS is enabled in an abundance of caution for _common Health Data security compliance purposes_.
+  - This may or may not be relevant to your use case.
   - **To be very very clear:** Beiwe already encrypts all participant data before it ever touches S3.
-- Normally this feature is invisible in your costs because accessing the KMS Key it is only used in read and write operations.
+- Normally this feature is limited in your costs because accessing the KMS Key it is only used in read and write operations on S3.
 - Under normal use of the Beiwe Platform this only happens at upload and download time.  Well, the compressing process downloads and uploads _all data._
   - Disabling KMS will only apply on existing data if it is replaced. Reads (downloads) don't replace it. Compressing all historical will replace it.
-- On one of our platform instances with ~21TB of data (_compressed to ~4.8TB of data!_) the KMS usage during recompression was ~$700 over the normal month's operating costs.
+- On one of our platform instances with ~21TB of data (_compressed to ~4.8TB of data!_) across ~140 million objects, the KMS usage during recompression was ~$700 over a normal month's operating costs.
   - (This cost will be swiftly recouped by the the reduced storage options.)
-- If you want to disable the AWS KMS encryption on the bucket you can do so on the AWS online console by:
+- If you want to disable the AWS KMS encryption on the bucket you can do so on the AWS Online Console by:
   - Go to S3 > click on your Beiwe bucket, it will start with the word Beiwe > the Properties tab > Default encryption, then click the edit button.
   - Set encryption mode to "Server-side encryption with Amazon S3 managed keys (SSE-S3)"
-    - _(Yes, that really is the text of option to disable this S3-side encryption._)
+    - _(Yes, that really is the text of option to **disable** this S3-side encryption._)
   - Set "Bucket Key" to Disable.
-    - _(If you change the first option it will set this one to "Enable" even if it was previously disabled, so double check.)_
+    - _(If you change the first option it **will** set this one to "Enable" even if it was previously disabled, so double check.)_
 
 
 As always, please Watch the GitHub issues page for Announcement posts. I hope to have a feature dynamically enabling Amazon Glacier on ~up-to-half of bulk Beiwe data later this year.
 
 
-## Step 0
+## Almosst Ready, just one more thing
 
 You've got to be updated to the Python 3.12 version of the AWS Elastic Beanstalk environment of your Beiwe Platform instance.
 - [We have a should-be-comprehensive guide here](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-Elastic-Beanstalk-from-Python-3.8-to-3.12]).
