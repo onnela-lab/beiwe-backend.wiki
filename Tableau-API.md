@@ -22,9 +22,9 @@ To set up a web data connector in Tableau, click on "More" under "To a Server" i
 
 Then, enter the URL corresponding to your study, substituting <server> and <study_object_id>.
 
-For example, to access the data for a study with ID "4J9BnPs2Y8T6EuNXhcYnMOaX" on the studies deployment, you would use:
+For example, to access Summary Statistics data for a study with ID "4J9BnPs2Y8T6EuNXhcYnMOaX" on the "studies.beiwe.org" deployment, you would use:
 
-`https://studies.beiwe.org/api/v0/studies/4J9BnPs2Y8T6EuNXhcYnMOaX/summary-statistics/daily/wdc`
+"https://studies.beiwe.org>/tableau/summary-statistics-wdc/v1/4J9BnPs2Y8T6EuNXhcYnMOaX"
 
 After entering this URL, you will need to enter your Tableau Access Key and Secret Key. 
 
