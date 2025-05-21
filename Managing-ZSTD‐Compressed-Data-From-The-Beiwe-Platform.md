@@ -71,7 +71,7 @@ or this one-liner using the `find` tool:
 # Decompress data in Python
 If you are working inside Python you will save storage space and execution time by decompressing on the fly.
 
-The basic pattern is very simple:
+#### The basic pattern is very simple:
 ``` python
 import pyzstd
 with open("some_file_path.zst", 'rb') as f:                    # Open in read mode as a binary files; with statement for safety.
@@ -79,7 +79,7 @@ with open("some_file_path.zst", 'rb') as f:                    # Open in read mo
 print(decompressed_bytes_output)                               # Do Your Thing.
 ```
 
-
+#### Here's a more complex example of how to walk through a file tree, read in compressed files and implement some minor logic
 
 ``` python
 import os
