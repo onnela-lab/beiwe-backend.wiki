@@ -24,7 +24,7 @@ This feature comes with some unavoidable sysadmin tasks.
 
 Building that big database table of files is somewhat storage-intense - there's no way around this, you will have _a lot_ of files.
 
-- Very roughly - I recommend doubling your current database storage it is already half used.
+- Very roughly - I recommend doubling your current database storage if it is already half used.
 - Check the storage usage on your RDS server.
   - There are ample resources out there on how to view this data that are more elegant and up-to-date than I can keep up with here.
   - AWS' own documentation on how to upgrade storage for your RDS server [can be found here](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.ModifyingExisting.html).
