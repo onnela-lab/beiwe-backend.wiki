@@ -53,16 +53,16 @@ This manual reviews types of data collected and security measures in place on th
 * [**Beiwe Research Administration Website Manual**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Beiwe-Research-Administration-Manual):
 This manual is for study staff to learn how to operate the Beiwe back end, set up surveys -and enroll patients.
 
-* [**Data Monitoring Using the Dashboard**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Monitoring-Data-Using-the-Dashboard): Instructions on how to monitor your data quality. 
+* [**Data Monitoring Using the Dashboard**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Monitoring-Data-Using-the-Dashboard): Instructions on how to monitor your data quality.
 
 * [**Beiwe App Participant Manual for Android**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Android-Beiwe-App-Participant-Manual):
-This manual is for the installation and use of the Beiwe Android app. 
+This manual is for the installation and use of the Beiwe Android app.
 
 * [**Beiwe App Participant Manual for iOS**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-iOS-Beiwe-App-Participant-Manual):
-This manual is for the installation and use of the Beiwe iOS app. 
+This manual is for the installation and use of the Beiwe iOS app.
 
 * [**Summary Statistics**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Summary-Statistics):
-Summary statistics examples and descriptions. 
+Summary statistics examples and descriptions.
 
 * [**Beiwe Troubleshooting and FAQs**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-FAQs-and-Beiwe-Troubleshooting):
 Common troubleshooting solutions.
@@ -71,10 +71,10 @@ Common troubleshooting solutions.
 Library for writing applications that interact with the Beiwe Research Platform.
 
 * [**Passive Data**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Passive-Data):
-Passive data descriptions, with examples, collected by Beiwe. 
+Passive data descriptions, with examples, collected by Beiwe.
 
 * [**Active Data**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Active-Data):
-Active data descriptions, with examples, collected by Beiwe. 
+Active data descriptions, with examples, collected by Beiwe.
 
 * [**Supported Data Streams**](https://github.com/onnela-lab/beiwe-backend/wiki/[Researchers]-Supported-Data-Streams):
 Support data steams based on operating system.
@@ -89,7 +89,7 @@ Support data steams based on operating system.
 Details on how the Beiwe Android app creates data files and uploads them to the server.
 
 * [**Data batching and indexing details**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-batching-and-indexing-details):
-Description of what Beiwe does to raw data files (uploaded from the Android and iOS apps) to sort data by timestamp, reformat columns, etc.  This happens _before_ the Data Analysis Pipeline runs.
+Description of what Beiwe does to raw data files (uploaded from the Android and iOS apps) before it reaches you.
 
 * [**Scalability**](https://github.com/onnela-lab/beiwe-backend/wiki/Scalability):
 Description of Beiwe's server architecture and how that architecture is designed for scalability and downtime tolerance.
