@@ -4,6 +4,28 @@ If you find a mistake, would like wiki editing privileges, or have identified an
 
 Please make sure to include direct links to any pages you reference.
 
+# Documentation for Software Developers and SysAdmins
+### Deployment instructions
+
+* [**Deployment instructions for a scalable Beiwe Cluster**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment)
+
+* [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
+Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment) with extra help materials for non-IT-users setting up Beiwe.
+
+* [**Advanced Configuration Options**](https://github.com/onnela-lab/beiwe-backend/wiki/Advanced-Beiwe%E2%80%90Backend-Settings) for Beiwe web-facing servers and data processing servers.
+
+* [**Tips For Local Beiwe Development**](https://github.com/onnela-lab/beiwe-backend/wiki/Tips-For-Local-Beiwe-Development):
+Further directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
+
+* [**Upgrading Elastic Beanstalk from Python 3.8 to 3.12**](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-Elastic-Beanstalk-from-Python-3.8-to-3.12):
+The Python 3.12 update requires deploying and swapping to a new Elastic Beanstalk Environment technology stack, directions are here. (Relevant if your environment existed before or during January 2025.)
+
+* [**Applying Data Compression To Historical Data and Running the Legacy iOS Data Recovery Script**](https://github.com/onnela-lab/beiwe-backend/wiki/Applying-Data-Compression-To-Historical-Data-and-Running-the-Legacy-iOS-Data-Recovery-Script)
+Existing deployments should read these directions about running some important scripts.
+
+* [**Adding Forest**](https://github.com/onnela-lab/beiwe-backend/wiki/Forest-setup) to your deployment
+
+
 # Documentation for Researchers
 
 Are you a researcher or study administrator using the Beiwe platform?  We merged the old wiki into this one to consolidate documentation in a single place.
@@ -44,29 +66,6 @@ Active data descriptions, with examples, collected by Beiwe.
 Support data steams based on operating system.
 
 * [**API for Tableau**](https://github.com/onnela-lab/beiwe-backend/wiki/Tableau-API), which provides **Forest-output Summary Statistics and Data Quantity Statistics**
-
-
-
-# Documentation for Software Developers and SysAdmins
-### Deployment instructions
-
-* [**Deployment instructions for a scalable Beiwe Cluster**](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment)
-
-* [**Extra deployment instructions for non-IT-users**](https://github.com/onnela-lab/beiwe-backend/wiki/Beiwe-deployment-extra-information-for-non-IT-users):
-Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](https://github.com/onnela-lab/beiwe-backend/wiki/Deployment-Instructions---Scalable-Deployment) with extra help materials for non-IT-users setting up Beiwe.
-
-* [**Advanced Configuration Options**](https://github.com/onnela-lab/beiwe-backend/wiki/Advanced-Beiwe%E2%80%90Backend-Settings) for Beiwe web-facing servers and data processing servers.
-
-* [**Tips For Local Beiwe Development**](https://github.com/onnela-lab/beiwe-backend/wiki/Tips-For-Local-Beiwe-Development):
-Further directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
-
-* [**Upgrading Elastic Beanstalk from Python 3.8 to 3.12**](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-Elastic-Beanstalk-from-Python-3.8-to-3.12):
-The Python 3.12 update requires deploying and swapping to a new Elastic Beanstalk Environment technology stack, directions are here. (Relevant if your environment existed before or during January 2025.)
-
-* [**Applying Data Compression To Historical Data and Running the Legacy iOS Data Recovery Script**](https://github.com/onnela-lab/beiwe-backend/wiki/Applying-Data-Compression-To-Historical-Data-and-Running-the-Legacy-iOS-Data-Recovery-Script)
-Existing deployments should read these directions about running some important scripts.
-
-* [**Adding Forest**](https://github.com/onnela-lab/beiwe-backend/wiki/Forest-setup) to your deployment
 
 
 ### Troubleshooting
