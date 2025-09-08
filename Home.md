@@ -25,6 +25,20 @@ Existing deployments should read these directions about running some important s
 
 * [**Adding Forest**](https://github.com/onnela-lab/beiwe-backend/wiki/Forest-setup) to your deployment
 
+### Troubleshooting
+* [**Celery troubleshooting**](https://github.com/onnela-lab/beiwe-backend/wiki/Celery-troubleshooting) for problems with **data download/data processing, sending push notifications, or running Forest**
+
+* [**Help! I'm Trying to Deploy and Something's Going Wrong!**](https://github.com/onnela-lab/beiwe-backend/wiki/Help!-I'm-Trying-to-Deploy-and-Something's-Going-Wrong!):
+A periodically updated list of actions that system administrators will have to take in order to upgrade to newer versions of the Beiwe Backend.
+
+### Push notifications
+
+* [**Credential setup for push notifications**](https://github.com/onnela-lab/beiwe-backend/wiki/Firebase-Configuration) for your Beiwe Server.  These credentials are necessary to use advanced scheduling features.  Note that study participants who registered before these credentials are present will need to re-register.
+
+### Data download API
+* [**Data Download API**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Download-API) for raw/batched data
+
+
 
 # Documentation for Researchers
 
@@ -68,18 +82,6 @@ Support data steams based on operating system.
 * [**API for Tableau**](https://github.com/onnela-lab/beiwe-backend/wiki/Tableau-API), which provides **Forest-output Summary Statistics and Data Quantity Statistics**
 
 
-### Troubleshooting
-* [**Celery troubleshooting**](https://github.com/onnela-lab/beiwe-backend/wiki/Celery-troubleshooting) for problems with **data download/data processing, sending push notifications, or running Forest**
-
-* [**Help! I'm Trying to Deploy and Something's Going Wrong!**](https://github.com/onnela-lab/beiwe-backend/wiki/Help!-I'm-Trying-to-Deploy-and-Something's-Going-Wrong!):
-A periodically updated list of actions that system administrators will have to take in order to upgrade to newer versions of the Beiwe Backend.
-
-### Push notifications
-
-* [**Credential setup for push notifications**](https://github.com/onnela-lab/beiwe-backend/wiki/Firebase-Configuration) for your Beiwe Server.  These credentials are necessary to use advanced scheduling features.  Note that study participants who registered before these credentials are present will need to re-register.
-
-### Data download API
-* [**Data Download API**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Download-API) for raw/batched data
 
 ### Miscellaneous
 
