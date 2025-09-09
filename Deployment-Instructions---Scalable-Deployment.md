@@ -134,11 +134,11 @@ Once you have configured your SSL Certificate you navigate to the EC2 service on
 
 It looks like this, except your 443 port forwarding will be missing or disabled:
 
-![aws 1](https://github.com/user-attachments/assets/ee730774-e79a-4805-bc14-5fdfa1dee7e5)
+<img width="1361" height="731" alt="screenshot 1" src="https://github.com/user-attachments/assets/ca65a459-32e9-4c06-a802-203a82f272d2" />
 
 Add a forwarding rule to your load balancer like this one:
 
-![aws 2](https://github.com/user-attachments/assets/b4618211-a6ab-41d5-aa8e-9c5e08151a50)
+<img width="1348" height="760" alt="screenshot 2" src="https://github.com/user-attachments/assets/dd3c1361-41c4-49f3-a918-c3fa784534d9" />
 
 Provided your server configuration `DOMAIN_NAME` matches the address entered in the browser to navigate to the website it _should just work_ and you will be presented with the login screen.
 
