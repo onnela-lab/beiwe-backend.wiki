@@ -14,7 +14,7 @@ Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](ht
 
 * [**Advanced Configuration Options**](https://github.com/onnela-lab/beiwe-backend/wiki/Advanced-Beiwe%E2%80%90Backend-Settings) for Beiwe web-facing servers and data processing servers.
 
-* [*Quick Directions to (Re)Enable Last-Leg Encryption on Older Deployments*](https://github.com/onnela-lab/beiwe-backend/wiki/Enabling-%22Last-Leg-Encryption%22-On-Older-deployments.) Applies to all Elastic Beanstalk environments deployed before 2025-09-09.
+* [**Directions to (Re)Enable Last-Leg Encryption on Older Deployments**](https://github.com/onnela-lab/beiwe-backend/wiki/Enabling-%22Last-Leg-Encryption%22-On-Older-deployments.) Applies to all Elastic Beanstalk environments deployed before 2025-09-09.
 
 * [**Tips For Local Beiwe Development**](https://github.com/onnela-lab/beiwe-backend/wiki/Tips-For-Local-Beiwe-Development):
 Further directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
