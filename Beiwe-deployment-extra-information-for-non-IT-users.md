@@ -2,6 +2,7 @@
 
 *Note that the Beiwe Cluster setup only supports Linux, MacOS, and Windows Subsystem for Linux. There are no plans to support running directly on Windows. To install linux subsystem on a Windows 10 OS, [click here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) for a guide.* 
 
+(Also, these screenshots might be getting a bit stale, please let us know by creating an issue if they need to be updated.)
 
 # Robust, scalable setup (configuring a server cluster)
 
