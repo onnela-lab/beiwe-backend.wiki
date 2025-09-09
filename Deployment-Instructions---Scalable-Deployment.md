@@ -139,16 +139,14 @@ Once you have configured your SSL Certificate you navigate to the EC2 service on
 - This is a security related setting that is important to have right!
 
 
-The configuration page looks like this, except your 443 port forwarding section will be missing or disabled:
+#### The configuration page looks like this, except your 443 port forwarding section will be missing or disabled:
+
+<img alt="screenshot 1" src="https://github.com/user-attachments/assets/ca65a459-32e9-4c06-a802-203a82f272d2" />
 
 
-<img width="1361" height="731" alt="screenshot 1" src="https://github.com/user-attachments/assets/ca65a459-32e9-4c06-a802-203a82f272d2" />
+#### Add a forwarding rule to your load balancer like this one:
 
-
-Add a forwarding rule to your load balancer like this one:
-
-
-<img width="1348" height="760" alt="screenshot 2" src="https://github.com/user-attachments/assets/dd3c1361-41c4-49f3-a918-c3fa784534d9" />
+<img alt="screenshot 2" src="https://github.com/user-attachments/assets/dd3c1361-41c4-49f3-a918-c3fa784534d9" />
 
 
 Provided your server configuration `DOMAIN_NAME` matches the address entered in the browser to navigate to the website it _should just work_ and you will be presented with the login screen.
