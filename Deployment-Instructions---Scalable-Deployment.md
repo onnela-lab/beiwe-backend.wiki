@@ -132,13 +132,24 @@ You can use your own SSL certificate, or one provided by your organization, or a
 
 Once you have configured your SSL Certificate you navigate to the EC2 service on the AWS online management console. On the left, find the Elastic Load Balancer section, and select your load balancer. 
 
-It looks like this, except your 443 port forwarding will be missing or disabled:
+#### Note on Ports: 
+- Defaults filled in on the ports may not be correct.
+- Make sure to map port 443 to port 443, with the protocol as HTTPS.
+- Make sure to map port 80 to port 80, with the protocol as HTTP.
+- This is a security related setting that is important to have right!
+
+
+The configuration page looks like this, except your 443 port forwarding section will be missing or disabled:
+
 
 <img width="1361" height="731" alt="screenshot 1" src="https://github.com/user-attachments/assets/ca65a459-32e9-4c06-a802-203a82f272d2" />
 
+
 Add a forwarding rule to your load balancer like this one:
 
+
 <img width="1348" height="760" alt="screenshot 2" src="https://github.com/user-attachments/assets/dd3c1361-41c4-49f3-a918-c3fa784534d9" />
+
 
 Provided your server configuration `DOMAIN_NAME` matches the address entered in the browser to navigate to the website it _should just work_ and you will be presented with the login screen.
 
