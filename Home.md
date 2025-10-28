@@ -16,9 +16,6 @@ Complementary guide to [Deployment instructions for a scalable Beiwe Cluster](ht
 
 * [**Directions to (Re)Enable Last-Leg Encryption on Older Deployments**](https://github.com/onnela-lab/beiwe-backend/wiki/Enabling-%22Last-Leg-Encryption%22-On-Older-deployments.) Applies to all Elastic Beanstalk environments deployed before 2025-09-09.
 
-* [**Tips For Local Beiwe Development**](https://github.com/onnela-lab/beiwe-backend/wiki/Tips-For-Local-Beiwe-Development):
-Further directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
-
 * [**Upgrading Elastic Beanstalk from Python 3.8 to 3.12**](https://github.com/onnela-lab/beiwe-backend/wiki/Upgrading-Elastic-Beanstalk-from-Python-3.8-to-3.12):
 The Python 3.12 update requires deploying and swapping to a new Elastic Beanstalk Environment technology stack, directions are here. (Relevant if your environment existed before or during January 2025.)
 
@@ -34,6 +31,9 @@ Existing deployments should read these directions about running some important s
 A periodically updated list of actions that system administrators will have to take in order to upgrade to newer versions of the Beiwe Backend.
 
 ### Push notifications
+
+* [**Tips For Local Beiwe Development**](https://github.com/onnela-lab/beiwe-backend/wiki/Tips-For-Local-Beiwe-Development):
+Further directions for setting up to run the Beiwe Backend codebase on your computer. This can be either totally locally or hooked into a live Beiwe cluster deployment for debugging.
 
 * [**Credential setup for push notifications**](https://github.com/onnela-lab/beiwe-backend/wiki/Firebase-Configuration) for your Beiwe Server.  These credentials are necessary to use advanced scheduling features.  Note that study participants who registered before these credentials are present will need to re-register.
 
