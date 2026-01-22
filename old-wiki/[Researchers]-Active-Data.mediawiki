@@ -1,4 +1,4 @@
-=== Survey Data ===
+= Survey Data =
 Customizable per study, the Beiwe app sends notifications to study participants to fill out daily and weekly surveys. Both surveys appear as screens within the app. The app reminds the participant to take a survey by making a notification symbol silently appear in the top bar of the phone’s main screen; tapping on the notification symbol takes the user to the available survey after entering the participant’s password. Additionally, the Apple app displays the arrival of one or more surveys with the appropriate number encircled on the upper right hand corner of the app icon.
 
 The participant does not need to take the survey immediately, and can wait until he or she is in private to do so. The survey reminder will not disappear until the participant completes the survey. Beiwe records not only the participant’s final answer to a survey question, but also the amount of time the participant took to answer each question, and any intermediate answers the participant selected.iii
@@ -44,7 +44,88 @@ The last column 'Event' gives information about what occurred at that time. Ther
 |No
 |}
 
-=== Audio Sample Data ===
+== Beiwe iOS vs. Android Survey Data Comparison ==
+
+While both platforms share a similar folder structure, they differ in how they record user interactions. '''iOS''' records fine-grained, incremental events (e.g., keystrokes), leading to high row counts, whereas '''Android''' records response-level summaries.
+
+{| style="background-color: #f9f9f9; border-left: 10px solid #36c; padding: 0.5em 1em;"
+| '''Important Note for Sycamore Users:''' Analysts using Sycamore to process Beiwe data do not need to re-implement harmonization logic, as the tool already accounts for these platform-specific differences.
+|}
+
+== File and Folder Structure ==
+Both platforms utilize a consistent directory structure for data organization:
+
+* '''survey_answers''': Directory containing raw answer values.
+* '''survey_timings''': Directory for interaction and timing logs.
+* '''Subfolders''': Each directory contains subfolders named by individual survey IDs.
+* '''Files''': Individual CSV files are generated for each unique survey instance.
+
+== Column Structure & Lifecycle Events ==
+
+=== survey_timings Columns ===
+{| class="wikitable"
+! Feature !! iOS !! Android
+|-
+| '''Shared Columns''' || <tt>timestamp</tt>, <tt>UTC time</tt>, <tt>question id</tt>, <tt>survey id</tt>, <tt>question type</tt>, <tt>question text</tt>, <tt>question answer options</tt>, <tt>answer</tt> || Same
+|-
+| '''Exclusive Columns''' || <tt>event</tt>: (present, changed, unpresent, unchanged, submitted) || N/A
+|}
+
+=== Survey Lifecycle Detection ===
+{| class="wikitable"
+! Event !! iOS Logic !! Android Logic
+|-
+| '''Survey Start''' || Inferred from the first row where <tt>event = present</tt>. || Explicit row where <tt>question id = "Survey first rendered and displayed to user"</tt>.
+|-
+| '''Survey Submission''' || Row where <tt>event = submitted</tt> (survey id is populated; question fields are empty). || Row where <tt>question id = "User hit submit"</tt>.
+|}
+
+== Key Technical Differences ==
+
+=== Free-Text Response Behavior ===
+* '''Android''': Logs the completed string once or a few times.
+* '''iOS''': Logs answers incrementally; every keystroke generates a new row. The final answer must be inferred from the last meaningful row in the sequence.
+
+=== Formatting and Normalization ===
+* '''Question Type Naming''': iOS uses <tt>lowercase_underscore_separated</tt> (e.g., <tt>free_response</tt>), while Android uses <tt>Title Case</tt> with spaces (e.g., <tt>Open Response Question</tt>).
+* '''Answer Options''': iOS separates options without spaces (<tt>Yes;No</tt>), whereas Android includes a space (<tt>Yes; No</tt>).
+* '''Missing Data''': Both platforms represent missing values as <tt>NaN</tt>.
+
+== Comprehensive Comparison Summary ==
+{| class="wikitable"
+! Category !! iOS !! Android !! Practical Implication
+|-
+| Folder structure || <tt>survey_answers</tt>, <tt>survey_timings</tt> || Same || Unified discovery logic.
+|-
+| Additional columns || Includes <tt>event</tt> || None || iOS requires event-aware logic.
+|-
+| Survey start || Inferred from first <tt>present</tt> || Explicit system row || Platform-specific detection needed.
+|-
+| Survey submission || <tt>event = submitted</tt> || <tt>question id = User hit submit</tt> || Requires normalization.
+|-
+| Free-text logging || Incremental (per keystroke) || Final response only || iOS requires reconstruction.
+|-
+| Row counts || High || Low || Raw counts are not comparable.
+|-
+| Question naming || <tt>lowercase_with_underscores</tt> || <tt>Title Case</tt> with spaces || Normalization mapping required.
+|-
+| Option spacing || <tt>Yes;No</tt> || <tt>Yes; No</tt> || String cleanup needed for matching.
+|-
+| Interactions || Available (granular) || Not available || iOS allows deeper UX analysis.
+|}
+
+== Harmonization & Analyst Implications ==
+These differences are critical when working directly with raw Beiwe CSVs. However, '''Sycamore''' automatically handles:
+* Survey start and submission detection.
+* Free-text reconstruction for iOS.
+* Question type normalization.
+* Row-level aggregation.
+
+{| style="background-color: #e7f3fe; border: 1px solid #2196F3; border-left: 6px solid #2196F3; padding: 1em; margin: 1em 0;"
+| '''Conclusion:''' When using Sycamore outputs, survey metrics are already platform-harmonized. Platform-specific handling is only required for custom analyses performed directly on raw survey files.
+|}
+
+= Audio Sample Data =
 The Beiwe app has the ability to record voice samples from participants, similar to the survey functionality described above. The participant is prompted by a notification for an audio sample, which can be scheduled by the research staff, to speak into the phone’s microphone for any amount of time to either describe how he or she is feeling, or read text that is displayed on the application page. Audio formats can be configured as either compressed or uncompressed data depending on the study aims of the collaborator. The participant’s voice is recorded as an MP4 or wav audio file so that researchers can analyze the audio file. 
 
 Voice surveys (audio recordings) are encrypted once the recording is complete, and is encrypted in transit and in rest. Voice surveys are stored on the Amazon S3 server. As with all other data collected by the Beiwe app, voice survey data is encrypted on the Amazon server, and can only be decrypted by researchers with the appropriate access credentials as assigned by Jukka-Pekka Onnela and/or authorized Onnela Lab staff.
