@@ -38,7 +38,7 @@ A periodically updated list of actions that system administrators will have to t
 
 * [**Credential setup for push notifications**](https://github.com/onnela-lab/beiwe-backend/wiki/Firebase-Configuration) for your Beiwe Server.  These credentials are necessary to use advanced scheduling features.  Note that study participants who registered before these credentials are present will need to re-register.
 
-* [**Survey Resends, The App Heartbeat, And Keepalive Notification**](https://github.com/onnela-lab/beiwe-backend/wiki/Survey-Notification-Resends,-The-App-Heartbeat,-and-KeepAlive-Notifications) - How The Beiwe Platform ensures your participants take surveys and stay running in the background.
+* [**Survey Resends, The App Heartbeat, And Keepalive Notification**](https://github.com/onnela-lab/beiwe-backend/wiki/Survey-Notification-Resends,-The-App-Heartbeat,-and-KeepAlive-Notifications) - How The Beiwe Platform ensures your participants take surveys and stays running in the background.
 
 ### Data download API
 * [**Data Download API**](https://github.com/onnela-lab/beiwe-backend/wiki/Data-Download-API) for raw/batched data
